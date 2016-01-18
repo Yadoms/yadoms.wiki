@@ -143,20 +143,10 @@ Yadoms
 
 Grab sources
 ---------------------------
-Get SVN:
 
+Get the latest sources:
 ~~~~~~~~~~~~~~~
-    sudo apt-get install subversion
-~~~~~~~~~~~~~~~
-
-Get the latest stable release:
-
-~~~~~~~~~~~~~~~
-    svn checkout svn://svn.code.sf.net/p/yadoms/code/tags/v_x.x yadoms-code
-~~~~~~~~~~~~~~~
-Or get the development trunk:
-~~~~~~~~~~~~~~~
-    svn checkout svn://svn.code.sf.net/p/yadoms/code/trunk yadoms-code
+    git clone https://github.com/Yadoms/yadoms.git yadoms
 ~~~~~~~~~~~~~~~
 
 Configure build environment
@@ -164,7 +154,7 @@ Configure build environment
 
 Create the sources/CMakeListsUserConfig.txt (from the .sample.txt) and edit it
 ~~~~~~~~~~~~~~~
-    cd yadoms-code/sources
+    cd yadoms/sources
     cp CMakeListsUserConfig.sample.txt CMakeListsUserConfig.txt
     nano CMakeListsUserConfig.txt
 ~~~~~~~~~~~~~~~
@@ -191,7 +181,7 @@ Generate makefile
 ---------------------------
 
 ~~~~~~~~~~~~~~~
-	cd yadoms-code
+	cd yadoms
 	sh cmake_raspberry.sh p
 ~~~~~~~~~~~~~~~
 
