@@ -20,6 +20,15 @@ Some macros are provided so it is easy to write it (see FakePlugin as example).
 If your plugin requires dependencies, please read this section.
 Note that cmake will only generate project files if required dependencies are found on the system. For example, smsDialer plugin requires the Gammu library. If Gammu is not found on your system, smsDialer will not be built (project files are not generated). The reason is that plugins are optional at full Yadoms project build. So in your CMakeLists.txt, you have to condition the project files generation at dependencies availability (See smsDialer plugin for example).
 
+Example of plugin with dependency check :
+
+    include(findGammu.cmake)
+    if(GAMMU_FOUND)
+       ... The CMakeList.txt normal body is here (list of source files, include directories...) ...
+    else()
+       message(WARNING "smsDialer plugin is not available. Gammu is Missing")
+    endif()
+
 # Declare your plugin
 To make your plugin usable by Yadoms, you have to provide some information :
 
