@@ -44,6 +44,7 @@ The icon is the icon.png file.
 
 The file package.json contains the plugin description and configuration schema (see FakePlugin as example).
 Let explain all fields :
+
     {
       "type": "fakePlugin",  ==> The main plugin name. Should be the same as the plugin folder name. 
       "version": "0.1",      ==> Current plugin version
