@@ -1,0 +1,30 @@
+# Yadoms core
+
+[[For Windows]]
+
+[[For Ubuntu]]
+
+[[For RaspberryPi]]
+
+[[For MacOsX]]
+
+# Libraries needed and offical versions
+
+On each platform-specific above section, you will see how to build or link with librairies needed by Yadoms. Versions given in these sections are just given for example. Official versions are here :
+
+Library | Required | Version
+------------- | ------------- | -------------
+Boost  | X | 1.60
+Poco | X | 1.6.1-all (1.6.1 Complete edition)
+Swig | | 3.0.7
+Python | | 2.7
+
+# Options
+
+Some parts of Yadoms code require some particular steps to be built. Fortunately, these parts are optional. It means that if a part is not built, associated functionality won't be available, but the rest of Yadoms will build and word.
+These parts can be for example plugins, rules interpreter...
+Here is the list of parts requiring particular build steps.
+
+[Swig] Required by all scripts interpreters
+
+[Python script interpreter] Used to run automation rules edited with Blockly or directly in Python
