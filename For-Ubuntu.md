@@ -13,17 +13,17 @@ Install package dependencies
 	sudo apt-get install libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_59_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.59.0/)
+Download [boost_1_60_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.60.0/)
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xvjf boost_1_59_0.tar.bz2
+	tar xvjf boost_1_60_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_59_0
+	cd boost_1_60_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -40,7 +40,7 @@ download and build poco (**complete edition**)
 1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-    tar xzf poco-1.6.0-all.tar.gz
+    tar xzf poco-1.6.1-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 2. Install prerequisite
@@ -59,7 +59,7 @@ Either install it from your software center, or install it manually
 3. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
-    cd poco-1.6.0-all/
+    cd poco-1.6.1-all/
     ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page  --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
@@ -94,8 +94,8 @@ SWIG
 Download swig source tarball from http://www.swig.org/download.html
 
 ~~~~~~~~~~
-tar xzf swig-3.0.5.tar.gz
-cd swig-3.0.5
+tar xzf swig-3.0.7.tar.gz
+cd swig-3.0.7
 ./configure
 make
 sudo make install
@@ -115,31 +115,6 @@ For python 2.x
 sudo apt-get install python-dev
 ~~~~~~~~~~
 
-Libquickmail
-=================
-Install the libcurl library :
-
-~~~~~~~~~~~~~~~
-    sudo apt-get install libcurl4-openssl-dev
-~~~~~~~~~~~~~~~
-
-Download the last source code from https://sourceforge.net/projects/libquickmail/
-
-extract the file :
-
-~~~~~~~~~~~~~~~
-    tar xzf libquickmail-0.1.xx.tar.xz
-~~~~~~~~~~~~~~~
-
-go to the directory:
-
-~~~~~~~~~~~~~~~
-    ./configure
-    make
-    sudo make install
-~~~~~~~~~~~~~~~
-
-
 CMake
 =====================================
 
@@ -147,7 +122,7 @@ We need CMake v3.x, which is not provided by apt-get depots.
 So download it and built it :
 
 ~~~~~~~~~~~~~~~
-	wget http://www.cmake.org/files/v3.3/cmake-3.3.1.tar.gz
+    wget http://www.cmake.org/files/v3.3/cmake-3.3.1.tar.gz
     tar zxvf cmake-3.3.1.tar.gz
     cd cmake-3.3.1
     ./bootstrap && make
@@ -157,11 +132,18 @@ So download it and built it :
 Yadoms
 =====================================
 
+Grap sources
+---------------------------
+
+~~~~~~~~~~~~~~~
+ git clone https://github.com/Yadoms/yadoms.git yadoms
+~~~~~~~~~~~~~~~
+
 Configure repo
 ---------------------------
 
 Create the sources/CMakeListsUserConfig.txt (from the CMakeListsUserConfig.sample.txt) and change paths (Boost, Poco, etc...) according to your configuration (don't forget to remove #). Example with Boost :
-set(BOOST_ROOT "/path/to/boost/boost_1_57_0")
+set(BOOST_ROOT "/path/to/boost/boost_1_60_0")
 
 Generate makefile
 ---------------------------
@@ -203,7 +185,7 @@ Import project
 Open Eclipse
 Do File->New->Makefile Project With Existing Code
 Set "Project Name" at "yadoms"
-Set "Existing Code Location" at "{path_of_yadoms}/trunk"
+Set "Existing Code Location" at "{path_of_yadoms}"
 Click "Finish"
 
 Configure build
@@ -215,7 +197,7 @@ Configure debugger
 ----------------------------
 On the "Project Explorer" window, right-click, "Properties"
 In "Run/Debug settings", select "yadoms Default", and click on "Edit..."
-In the "Main" tab : set "C/C++ Application" to "{path_of_yadoms}/trunk/builds/yadoms"
+In the "Main" tab : set "C/C++ Application" to "{path_of_yadoms}/builds/yadoms"
 
 On the module(s) you want to debug, active the debug :
 On the "Project Explorer" window, open "Prokects/CMakeFiles/{module_to_debug}.dir/flags.make" file
