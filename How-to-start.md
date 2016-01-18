@@ -37,8 +37,26 @@ To make your plugin usable by Yadoms, you have to provide some information :
 * The configuration schema
 * An icon
 
-The file package.json contains the plugin description and configuration schema (see FakePlugin as example).
+The file package.json contains the plugin description and configuration schema (see above).
 The icon is the icon.png file.
+
+# Package.json file
+
+The file package.json contains the plugin description and configuration schema (see FakePlugin as example).
+Let explain all fields :
+    {
+      "type": "fakePlugin",  ==> The main plugin name. Should be the same as the plugin folder name. 
+      "version": "0.1",      ==> Current plugin version
+      "releaseType": "beta", ==> The current release type. Can be "beta", "testing", "stable". Note that users can filter for updates with this parameter (can choose to use only stable releases for example).
+      "author": "yadoms-team",  ==> You !
+      "url": "https://github.com/Yadoms/yadoms/", ==> The URL where we can find your plugin, if you decide to share it.
+      "credits": "",                              ==> Enter here all credits information (dependencies...)
+      "supportedPlatforms": "all",                ==> Supported platforms
+      "configurationSchema": {
+         ...
+      }
+    }
+
 
 # Internationalize your plugin
 You can add a sub-directory called "locales" to manage labels translations.
