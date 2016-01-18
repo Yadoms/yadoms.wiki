@@ -1,17 +1,24 @@
-The easier solution to develop a plugin, is to get the Yadoms sources, and to develop it in the trunk/sources/plugins path.
-First create a folder with your plugin name.
+The easier solution to develop a plugin, is to get the Yadoms Plugin Development Kit (YPDK).
+Another solution is to get and build entire Yadoms project from sources, and to develop your plugin in the sources/plugins path.
+You will also find many example and resources viewing existing plugins code. In particular, FakePlugin plugin is provided as example, demonstrating almost all functionalities related to plugin.
+
+First create a folder with your plugin name in sources/plugins.
 
 To make a plugin be recognized by Yadoms, these files are required :
 
-* CMakeLists.txt : used for plugin build
-* package.json : plugin information and configuration schema
-* icon.png : plugin visual identity
+* CMakeLists.txt : used to build your plugin
+* package.json : provide informations about your plugin to Yadoms. Also provide the configuration schema of your plugin (if it needs a serial port, custom options...)
+* icon.png : the visual identity of your plugin
 
 # Build your plugin
 Yadoms and all of its components are using CMake to generate project files. You have to write the CMakeLists.txt file for your plugin.
 Yadoms build system will parse all plugin folders for the CMakeLists.txt, and call it to build project files.
-These file contains the list of source files, libraries dependancies, post-build file copies...
+These file contains the list of source files, libraries dependencies, post-build file copies...
 Some macros are provided so it is easy to write it (see FakePlugin as example).
+
+# Dependencies
+If your plugin requires dependencies, please read this section.
+Note that cmake will only generate project files if required dependencies are found on the system. For example, smsDialer plugin requires the Gammu library. If Gammu is not found on your system, smsDialer will not be built (project files are not generated). The reason is that plugins are optional at full Yadoms project build. So in your CMakeLists.txt, you have to condition the project files generation at dependencies availability (See smsDialer plugin for example).
 
 # Declare your plugin
 To make your plugin usable by Yadoms, you have to provide some information :
