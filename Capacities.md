@@ -30,11 +30,9 @@ In the textual description, we have all important words in bold
 
 From the plugin, using yPluginApi
 
-~~~~~~
-
+```cpp
 yPluginApi->declareKeyword("cpu", "tempcpu0", shared::CStandardCapacities::Temperature, EKeywordAccessMode::kReadOnly, EKeywordType::kDecimal, shared::CStandardUnits::DegreesCelcius);
-
-~~~~~~
+```
 
 
 
@@ -62,11 +60,9 @@ In the textual description, we have all important words in bold
 
 From the plugin, using yPluginApi
 
-~~~~~~
-
+```cpp
 yPluginApi->declareKeyword("cpu", "loadcpu0", "cpuload", EKeywordAccessMode::kReadOnly, EKeywordType::kInteger, shared::CStandardUnits::Percent);
-
-~~~~~~
+```
 
 
 
@@ -74,12 +70,10 @@ yPluginApi->declareKeyword("cpu", "loadcpu0", "cpuload", EKeywordAccessMode::kRe
 
 When a new data should be saved in database, the plugin should just use such a code
 
-~~~~~~
-
+```cpp
 yPluginApi->historizeData("cpu", "tempcpu0", 45.2);
 yPluginApi->historizeData("cpu", "loadcpu0", 85);
-
-~~~~~~
+```
 
 
 
@@ -104,11 +98,9 @@ In the textual description, we have all important words in bold
 
 From the plugin, using yPluginApi
 
-~~~~~~
-
+```cpp
 yPluginApi->declareKeyword("cpu", "switch01", "switch", EKeywordAccessMode::kWriteOnly, EKeywordType::kString);
-
-~~~~~~
+```
 
 
 
