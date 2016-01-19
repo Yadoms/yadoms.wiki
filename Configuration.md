@@ -22,7 +22,7 @@ The description is used to define the description of the parameter to help the u
 
 They must be directly in the parameter description in the package.json like this example 
 
-~~~~~~
+```json
 "offsetHour" : {
   "type" : "int",
   "name" : "hour offset",
@@ -31,11 +31,11 @@ They must be directly in the parameter description in the package.json like this
   "maximumValue" : "23",
   "minimumValue" : "0"
 }
-~~~~~~
+```
 
 In this case the translated fields must be found in all language files except en.json in the following format. This example can be found in the fr.json file
 
-~~~~~~
+```json
 {
    "configurationSchema" : {
       "offsetHour" : {
@@ -45,7 +45,7 @@ In this case the translated fields must be found in all language files except en
       ...
    }
 }
-~~~~~~
+```
 
 ##Common Types
 
@@ -60,9 +60,9 @@ This type describe an integer data.
 #####Type descriptor
 This field define the type as int
 
-~~~~~~
+```json
 "type" : "int"
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -71,24 +71,24 @@ This field define the type as int
 The defaultValue field permit to set the default value of the parameter it must be set between min and max allowed value if defined.
 If not set the default value is 0 rounded by max and min values.
 
-~~~~~~
+```json
 "defaultValue" : "5"
-~~~~~~
+```
 
 #####Minimum and Maximum value
 
 It define the min and max values that can be setted in the parameter.
 
-~~~~~~
+```json
 "maximumValue" : "23",
 "minimumValue" : "0"
-~~~~~~
+```
 
 ![](images/2014-03-26 13_33_30-Yadoms.png)
 
 ####Example
 
-~~~~~~
+```json
 "offsetHour" : {
   "type" : "int",
   "name" : "hour offset",
@@ -97,7 +97,7 @@ It define the min and max values that can be setted in the parameter.
   "maximumValue" : "23",
   "minimumValue" : "0"
 }
-~~~~~~
+```
 
 ###decimal
 
@@ -110,9 +110,9 @@ This type describe a decimal data like 5.3. Decimal separator can be a "." or a 
 #####Type descriptor
 This field define the type as decimal
 
-~~~~~~
+```json
 "type" : "decimal"
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -121,30 +121,30 @@ This field define the type as decimal
 The defaultValue field permit to set the default value of the parameter it must be set between min and max allowed value if defined.
 If not set the default value is 0.0 rounded by max and min values.
 
-~~~~~~
+```json
 "defaultValue" : "5.2"
-~~~~~~
+```
 
 #####Minimum and Maximum value
 
 It define the min and max values that can be setted in the parameter.
 
-~~~~~~
+```json
 "maximumValue" : "17.8",
 "minimumValue" : "0"
-~~~~~~
+```
 
 #####Precision
 
 It define the precision of the decimal number. The value correspond to the number of digits after the decimal separator.
 
-~~~~~~
+```json
 "precision" : "2"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "CurrentCoefficient" : {
   "type" : "decimal",
   "name" : "correction coefficient",
@@ -154,7 +154,7 @@ It define the precision of the decimal number. The value correspond to the numbe
   "minimumValue" : "-1.0",
   "precision" : "2"
 }
-~~~~~~
+```
 
 ###enumeration
 
@@ -167,19 +167,19 @@ This type describe a value taken from a list
 #####Type descriptor
 This field define the type as enumeration
 
-~~~~~~
+```json
 "type" : "enum"
-~~~~~~
+```
 
 #####List of values
 This field define the list of values that can be set to the parameter
 
-~~~~~~
+```json
 "values" : {
              "12H" : "12 hours",
              "24H" : "24 hours"
           }
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -188,13 +188,13 @@ This field define the list of values that can be set to the parameter
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is the first items in the values list
 
-~~~~~~
+```json
 "defaultValue" : "12H"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "timeFormat" : {
       "name" : "time format",
       "description" : "Permit to change the time format of the clock",
@@ -205,7 +205,7 @@ If not set the default value is the first items in the values list
       },
       "defaultValue" : "12H"
    }
-~~~~~~
+```
 
 ###string
 
@@ -218,9 +218,9 @@ This type describe a string data
 #####Type descriptor
 This field define the type as string
 
-~~~~~~
+```json
 "type" : "string"
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -229,25 +229,25 @@ This field define the type as string
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is an empty string.
 
-~~~~~~
+```json
 "defaultValue" : "john"
-~~~~~~
+```
 
 #####Maximum length
 
 It define the max size of the string.
 
-~~~~~~
+```json
 "maximumLength" : "30"
-~~~~~~
+```
 
 #####Required field
 
 It defined the field as required. It is not possible to validate the form without have been filling at least one character in this field.
 
-~~~~~~
+```json
 "required" : "true"
-~~~~~~
+```
 
 #####Encrypted field
 
@@ -257,23 +257,23 @@ A plugin or a widget can ask for parameters and could decrypt password if "decry
 
 If omitted, the password is decryptable.
 
-~~~~~~
+```json
 "encrypted" : "true",
 "decryptable" : "true"
-~~~~~~
+```
 
 #####Regular expression
 
 It is possible to set a regex in order to make validation of the field. The regex must be with an error message which can be translated as same as name and description fields.
 
-~~~~~~
+```json
 "regex" : "([0-9]{1,3}\\.){3}[0-9]{1,3}",
 "regexErrorMessage" : "Must be an ipv4 adress like 192.168.0.12"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "ipAddress" : {
     "type" : "string",
     "name" : "IP Address",
@@ -282,7 +282,7 @@ It is possible to set a regex in order to make validation of the field. The rege
     "regexErrorMessage" : "Must be an ipv4 adress like 192.168.0.12",
     "required" : "true"
 }
-~~~~~~
+```
 
 ###boolean
 
@@ -295,9 +295,9 @@ This type describe a boolean data
 #####Type descriptor
 This field define the type as string
 
-~~~~~~
+```json
 "type" : "bool"
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -306,20 +306,20 @@ This field define the type as string
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is false.
 
-~~~~~~
+```json
 "defaultValue" : "true"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "enabled" : {
   "type" : "bool",
   "name" : "enabled",
   "description" : "Permit to enable the widget",
   "defaultValue" : "true"
 }
-~~~~~~
+```
 
 ###device
 
@@ -332,42 +332,42 @@ This type allow developper to ask for a keyword of a device selection. He can as
 #####Type descriptor
 This field define the type as device
 
-~~~~~~
+```json
 "type" : "device"
-~~~~~~
+```
 
 #####Expected keyword access
 This field define the kind of access to the keyword that the device must have at least once. The value can be "get", "set" or "getSet".
 
-~~~~~~
+```json
 "expectedKeywordAccess" : "get"
-~~~~~~
+```
 
 #####Expected type
 This field define the type of keyword that the device must have at least once. The type can be "numeric", "string", "bool", "nodata" or "json". If this field is not present. It's must have expectedCapacity property. It can be a list.
 
-~~~~~~
+```json
 "expectedKeywordType" : "numeric"
-~~~~~~
+```
 
-~~~~~~
+```json
 "expectedKeywordType" : ["numeric", "bool"]
-~~~~~~
+```
 
 #####Expected capacity
 This field define the capacity that the device must have at least once. If this field is not present. It's must have expectedKeywordAccess property. It can be a list.
 
-~~~~~~
+```json
 "expectedCapacity" : "switch"
-~~~~~~
+```
 
-~~~~~~
+```json
 "expectedCapacity" : ["switch", "dimmable"]
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "device" : {
          "name" : "Temp Sensor",
          "description" : "Device which provide switch",
@@ -375,9 +375,9 @@ This field define the capacity that the device must have at least once. If this 
          "expectedCapacity" : ["switch", "dimmable"],
          "expectedKeywordAccess" : "get"
       }
-~~~~~~
+```
 
-~~~~~~
+```json
 "device" : {
          "name" : "Data to chart",
          "description" : "Data of a device that will be charted",
@@ -385,7 +385,7 @@ This field define the capacity that the device must have at least once. If this 
          "expectedKeywordType" : "numeric",
          "expectedKeywordAccess" : "get"
       }
-~~~~~~
+```
 
 ###color
 
@@ -398,9 +398,9 @@ This type describe a color data
 #####Type descriptor
 This field define the type as color
 
-~~~~~~
+```json
 "type" : "color"
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -409,20 +409,20 @@ This field define the type as color
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is a black color "#000000#.
 
-~~~~~~
+```json
 "defaultValue" : "#FF0000"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "plotColor" : {
                  "name" : "Color of the plot",
                  "description" : "Permit to change the color of the plot",
                  "type" : "color",
                  "defaultValue" : "#0000FF"
               }
-~~~~~~
+```
 
 ###section
 
@@ -435,15 +435,15 @@ This type allow user to make sections. They are used to group configuration item
 #####Type descriptor
 This field define the type as a section
 
-~~~~~~
+```json
 "type" : "section"
-~~~~~~
+```
 
 #####Content
 
 The content section contains all configuration fields that have to be in the section.
 
-~~~~~~
+```json
 "content" : {
             "booleanParameter" : {
                "type" : "bool",
@@ -451,7 +451,7 @@ The content section contains all configuration fields that have to be in the sec
                "description" : "Permit to enable the widget",
                "defaultValue" : "true"
             }
-~~~~~~
+```
 
 ####Optionnal fields
 
@@ -462,22 +462,22 @@ It can be used for example to have an advanced configuration section for expermi
 When the section is disabled, it collapse all the content of the section.
 If not set the default value is false.
 
-~~~~~~
+```json
 "enableWithCheckBox" : "true"
-~~~~~~
+```
 
 #####Default value for enable / disable checkbox
 
 This parameter permit set the default value of the checkbox that permit you to enable or disable the section.
 If not set the default value is false.
 
-~~~~~~
+```json
 "enableWithCheckBoxDefaultValue" : "false"
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "advancedParameters" : {
           "type" : "section",
           "name" : "Advanced parameters",
@@ -502,7 +502,7 @@ If not set the default value is false.
              }
           }
        }
-~~~~~~
+```
 
 ###Selectable sections
 
@@ -517,16 +517,16 @@ It can be used for example if you have many mean of connection to your device. T
 #####Type descriptor
 This field define the type as a radio section
 
-~~~~~~
+```json
 "type" : "radioSection"
-~~~~~~
+```
 
 #####Content
 
 The content section contains all sections that can be selected with all their content.
 Be careful ! The first level elements must be sections. If you have string or decimal parameter to ask, use a section to put all your item inside.
 
-~~~~~~
+```json
 "content" : {
              "ethernet" : {
                 "type" : "section",
@@ -553,11 +553,11 @@ Be careful ! The first level elements must be sections. If you have string or de
                 }
              }
           }
-~~~~~~
+```
 
 ####Example
 
-~~~~~~
+```json
 "connection" : {
           "type" : "radioSection",
           "name" : "Connection",
@@ -589,21 +589,21 @@ Be careful ! The first level elements must be sections. If you have string or de
              }
           }
        }
-~~~~~~
+```
 
 ##Binding
 
 Some configuration items or values are dynamic and depends on the instance of a plugin. So there is a mechanism that allow you to fill some fields of configurationSchema dynamically.
 You can bind functions of your plugin or system functions that provide dynamic content. this content is added to the configuration schema before applying it.
 
-For more information about binding see: [json-binding]
+For more information about binding see: [[json-binding]]
 
 
 ##Full configuration example
 
 This example illustrate a configuration which use most of configuration items
 
-~~~~~~
+```json
 "configurationSchema": {
        "intParameter" : {
           "type" : "int",
@@ -669,4 +669,4 @@ This example illustrate a configuration which use most of configuration items
           }
        }
     }
-~~~~~~
+```
