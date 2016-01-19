@@ -1,7 +1,7 @@
-[Formatting](https://github.com/jano42/yadoms/wiki/Formatting)
+[[Formatting]]
 
-[Header files](https://github.com/jano42/yadoms/wiki/Header-files)
+[[Header files]]
 
-[Classes](https://github.com/jano42/yadoms/wiki/Classes)
+[[Classes]]
 
-[Enums](https://github.com/jano42/yadoms/wiki/Enums)
+[[Enums]]
