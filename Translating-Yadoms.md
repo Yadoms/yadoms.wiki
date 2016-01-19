@@ -10,8 +10,7 @@ In this folder, we can find the reference file "en.json", which contains all lab
 To add a new language, simply copy the en.json file, and rename it with the ISO2 language code, (ex : fr.json for French).
 Open this new file, it's in the JSON format, containing pairs of key/value. Replace the values (don't change keys !) with the translated label.
 
-~~~~~~
-:::json
+```json
 en.json :
 
 {
@@ -26,10 +25,9 @@ en.json :
       }
    }
 }
-~~~~~~
+```
 
-
-~~~~~~
+```json
 fr.json :
 
 {
@@ -44,7 +42,7 @@ fr.json :
       }
    }
 }
-~~~~~~
+```
 
 # Check your translations
 ## Json format
