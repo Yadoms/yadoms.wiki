@@ -218,3 +218,7 @@ We recommend you to write a configuration helper, the easier way to read a value
     };
 
 Note that the keys used here ("String", "AdvancedModeChecked") must be declared in the configuration schema in the package.json file.
+
+##More help
+
+To get more help, please visit [our forum](http://yadoms.com/forum/index.php?p=/categories/plugin-development).
