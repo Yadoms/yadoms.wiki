@@ -56,7 +56,23 @@ Note that this class do only 2 things :
 ## doWork function
 The dowork function contains mainly a loop (almost infinite). This function receive an instanciation of the IYPluginApi (`context`). This object allows your plugin to interact with Yadoms.
 Your plugin will receive commands from Yadoms by the event handler (`context->getEventHandler()`). This object enables to wait for a Yadoms command without CPU load.
-A simple doWork function looks like :
+The example for MyPlugin.cpp file, containing a simple doWork function :
+
+    #include "stdafx.h"
+    #include "MyPlugin.h"
+    #include <shared/plugin/ImplementationHelper.h>
+    
+    // Use this macro to define all necessary to make your library a Yadoms valid plugin.
+    // Note that you have to provide some extra files, like package.json, and icon.png
+    IMPLEMENT_PLUGIN(CMyPlugin)
+    
+    CMyPlugin::CMyPlugin()
+    {
+    }
+    
+    CMyPlugin::~CMyPlugin()
+    {
+    }
 
     void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> context)
     {
