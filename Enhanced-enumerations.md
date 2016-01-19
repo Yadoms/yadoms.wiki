@@ -25,7 +25,7 @@ There are two steps to use our new enumerations.
 In an header file the following macro declare an enumeration named "EEventType" with 5 values.
 Each enumeration is associated to an integer (like standard c++ enumeration) starting at 0.
 
-~~~~~~
+```cpp
    DECLARE_ENUM_HEADER(EEventType,
       ((Unload))
       ((Load))
@@ -33,7 +33,7 @@ Each enumeration is associated to an integer (like standard c++ enumeration) sta
       ((Info))
       ((Error))
    )   
-~~~~~~
+```
 
 This macros declared the following objects (see 'Switch case' exemple):
 
@@ -50,7 +50,7 @@ EEventType::kError 	| 4
 
 It is also possible to specify each integer objects (see 'Switch case' exemple):
 
-~~~~~~
+```cpp
    DECLARE_ENUM_HEADER(EEventType,
       ((Unload)(-5))
       ((Load)(8))
@@ -58,7 +58,7 @@ It is also possible to specify each integer objects (see 'Switch case' exemple):
       ((Info)(1))
       ((Error)(1120))
    )   
-~~~~~~   
+``` 
 
 
 This macros declared the following objects (see 'Switch case' exemple):
@@ -79,7 +79,7 @@ In case you want to export the enumeration with keywords like extern "C" or __de
 
 In this case the YADOMS_SHARED_EXPORT is a platform specific export qualifiers.
 
-~~~~~~
+```cpp
    DECLARE_ENUM_HEADER_SHARED(EEventType, YADOMS_SHARED_EXPORT,
       ((Unload))
       ((Load))
@@ -87,7 +87,7 @@ In this case the YADOMS_SHARED_EXPORT is a platform specific export qualifiers.
       ((Info))
       ((Error))
    )     
-~~~~~~
+```
 
 # Implementation #
 
@@ -98,7 +98,7 @@ The implementation part is needed to declare strings linked to enumeration value
 The simpler way is to let the macro defining the string associated to the value.
 The generated string is the enumeration case name , lower case.
 
-~~~~~~ 
+```cpp
    DECLARE_ENUM_IMPLEMENTATION(EEventType,
       ((Unload))
       ((Load))
@@ -106,7 +106,7 @@ The generated string is the enumeration case name , lower case.
       ((Info))
       ((Error))
    )
-~~~~~~ 
+```
 
 Declared            | Associated string
 ------------------- | ----------------
@@ -125,7 +125,7 @@ With any other enumeration  EMyEnum::SomeValue_Something, would give "somevalue_
 
 It is possible to declare the enumeration strings.
 
-~~~~~~ 
+```cpp
    DECLARE_ENUM_IMPLEMENTATION(EEventType,
       ((Unload)("enum0"))
       ((Load)("enum1"))
@@ -133,7 +133,7 @@ It is possible to declare the enumeration strings.
       ((Info)("enum3"))
       ((Error)("enum4"))
    )
-~~~~~~ 
+```
 
 Declared           	| Associated string
 ------------------ 	| ----------------
@@ -148,7 +148,7 @@ EEventType::kError 	| "enum4"
 
 In case the enumeration is declared as nested, there is a dedicated macros to declare implementation
    
-~~~~~~    
+```cpp
    DECLARE_ENUM_IMPLEMENTATION_NESTED(CMyClass::EEventType, EEventType,
       ((Unload))
       ((Load))
@@ -156,7 +156,7 @@ In case the enumeration is declared as nested, there is a dedicated macros to de
       ((Info))
       ((Error))
    )   
-~~~~~~ 
+```
 
 
 # Use of those macros #
@@ -164,37 +164,37 @@ In case the enumeration is declared as nested, there is a dedicated macros to de
 
 ## Declaration ##
 
-~~~~~~ 
+```cpp
 	EEventType 	a; //the first enumeration value is used
 	EEventType 	a(0); //use the integer value
 	EEventType 	a("load"); //use the string value
 	EEventType 	b(a); //use copy constructor
 	EEventType 	b(EEventType::kLoad);
-~~~~~~ 
+```
 
 ## Affectation ##
 
-~~~~~~ 
+```cpp
 	EEventType 	a; 
 	a = 0;
 	a = "load";
 	a = EEventType::kLoad;
 	EEventType 	b = a; 
-~~~~~~ 
+```
 
 ## Explicit conversion ##
 
-~~~~~~ 
+```cpp
 	EEventType 	a; 
 	a.toString();	// return "unload"
 	a.toInteger();	// return 0
 	EEventType::kLoad.toString(); // return "load"
 	EEventType::kLoad.toInteger(); // return 1
-~~~~~~ 
+```
 
 ## Implicit conversion ##
 
-~~~~~~ 
+```cpp
 	void someMethodWithInt(int value) {...}
 	void someMethodWithString(std::string value) {...}
 	
@@ -203,14 +203,14 @@ In case the enumeration is declared as nested, there is a dedicated macros to de
 	someMethodWithInt(EEventType::kLoad);
 	someMethodWithString(a);
 	someMethodWithString(EEventType::kLoad);
-~~~~~~ 
+```
 
 ## Switch case ##
 
 This is the only restriction of using the enumeration, declared values cannot be used in case values.
 For each values, kSomething, there is the constant value kSomethingValue which can be used in case statements.
 
-~~~~~~ 
+```cpp
 	int someInt;
 	switch(someInt)
 	{
@@ -218,7 +218,7 @@ For each values, kSomething, there is the constant value kSomethingValue which c
 		case	EEventType::kLoadValue :	//compile
 		
 	}
-~~~~~~ 
+```
 
 When Visual Studio will be 100% compliant with C++11, you could update the enumeration macros, so the previous line, which acutally do not compiled, could be used.
 
@@ -226,7 +226,7 @@ When Visual Studio will be 100% compliant with C++11, you could update the enume
 
 According to the C# possibilities, there are methods to check for integer or string definition
 
-~~~~~~
+```cpp
 	if(EEventType::isDefined(4))
 	{
 	}
@@ -235,4 +235,4 @@ According to the C# possibilities, there are methods to check for integer or str
 	{
 	}
 
-~~~~~~
+```
