@@ -63,32 +63,3 @@ noPassword| Disable password protection for web access (in case of password lost
 acquisitionLifetime| Specify the acquisition lifetime in days = number of days of acquisition history kept in database | 30
 
 
-Windows
-===================
-
-On Windows system, yadoms can be run be executing the main executable file; but there is a way to register it as a windows service
-
-
-
-Here is the full list of parameters for service management:
-
-Long param | Description | Default value
----------- |------------ | -------------
---install | install Yadoms as a Windows Service.
---remove | remove Yadoms for Windows Services
---serviceStartType | When --install is specified, this option describe the service start type (2=AutoStart, 3=Manual Start, 4=Disabled) | 2 (AutoStart)
---serviceAccount | When --install is specified, this option describe the account the service will run as. | NT AUTHORITY\\LocalService
---servicePassword | When --install and --serviceAccount are specified, this option describe the account the service password | 
-
-When installing Yadoms as a service, all application command line parameters are kept for starting the service.
-i.e.:
-
-~~~~~~~~~~~~~~~~
-"yadoms.exe --install --logLevel=debug -w ../../www/"
-~~~~~~~~~~~~~~~~
-
-will register a service with 
-
-~~~~~~~~~~~~~~~~
-"yadoms.exe --logLevel=debug -w ../../www/"
-~~~~~~~~~~~~~~~~
