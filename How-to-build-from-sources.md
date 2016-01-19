@@ -25,6 +25,6 @@ Some parts of Yadoms code require some particular steps to be built. Fortunately
 These parts can be for example plugins, rules interpreter...
 Here is the list of parts requiring particular build steps.
 
-[Swig] Required by all scripts interpreters
+[[Swig]] Required by all scripts interpreters
 
-[Python script interpreter] Used to run automation rules edited with Blockly or directly in Python
+[[Python script interpreter]] Used to run automation rules edited with Blockly or directly in Python
