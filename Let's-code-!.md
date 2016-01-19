@@ -14,11 +14,13 @@ Plugin is generally composed by these files (at least !) :
 # The construct function
 This function gives Yadoms the mean to instantiate your main class.
 A macro helper is provided to declare this function. In MyPlugin.cpp, simply call this macro like :
+
     #include <shared/plugin/ImplementationHelper.h>
     IMPLEMENT_PLUGIN(CMyPlugin)
 
 # The main class CMyPlugin
 This class manage all your plugin. It must implement IPlugin (note that IPlugin is in shared::plugin namespace), like :
+
     #pragma once
     #include <shared/plugin/IPlugin.h>
     #include "MyPluginConfiguration.h"
