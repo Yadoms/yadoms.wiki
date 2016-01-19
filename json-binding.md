@@ -51,7 +51,7 @@ It is formed like that in the package.json file:
 "DynamicSection":
 {
       "name": "A dynamic section",
-      "description": "Example of section filled by "test" method fo the plugin using binding.",
+      "description": "Example of section filled by 'test' method fo the plugin using binding.",
       "type" : "section",
       "content": {"__Binding__" : {"type" : "plugin", "query" : "test"}}
 }
@@ -61,7 +61,7 @@ This section will be dynamically filled by the instance of the plugin.
 The plugin must catch the event yApi::IYadomsApi::kBindingQuery in its main eventHandler.
 The c++ code of the plugin look like:
 
-```json
+```cpp
 while(1)
       {
          // Wait for an event
