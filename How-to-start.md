@@ -22,12 +22,14 @@ Note that cmake will only generate project files if required dependencies are fo
 
 Example of plugin with dependency check :
 
+```cmake
     include(findGammu.cmake)
     if(GAMMU_FOUND)
        ... The CMakeList.txt normal body is here (list of source files, include directories...) ...
     else()
        message(WARNING "smsDialer plugin is not available. Gammu is Missing")
     endif()
+```
 
 # Declare your plugin
 To make your plugin usable by Yadoms, you have to provide some information :
@@ -45,6 +47,7 @@ The icon is the icon.png file.
 The file package.json contains the plugin description and configuration schema (see FakePlugin as example).
 Let explain all fields :
 
+```json
     {
       "type": "fakePlugin",                       ==> The main plugin name. Should be the same as the plugin folder name. 
       "version": "0.1",                           ==> Current plugin version
@@ -57,6 +60,7 @@ Let explain all fields :
          ...
       }
     }
+```
 
 See [[this page|Configuration]] for the configurationSchema section (same as for widgets).
 
