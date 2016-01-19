@@ -16,7 +16,7 @@ Here is the list of data that can be found on the websocket. All frames are expr
 
 This frame is sent from the server to the client to provide a new data. It is fired each time a device has sent a data that interest the client (see Filter Acquisition for more information).
 
-~~~~~~
+```json
 {
    "type" : "acquisitionUpdate",
    "data" : {
@@ -26,26 +26,26 @@ This frame is sent from the server to the client to provide a new data. It is fi
       "value" : "29.6"
    }
 }
-~~~~~~
+```
 
 ### Acquisition filter ###
 
 This frame is sent from the client to the server. It is used to set the filter to have notification of only needed keywords.
 
-~~~~~~
+```json
 {
    "type" : "acquisitionFilter",
    "data" : [ 2, 5 ]
 }
-~~~~~~
+```
 
 The data collection contains the list of all keywordId that are required. All other will not be pushed in the websocket.
 
 If data collection is empty all keywordId will be sent to the client.
 
-~~~~~~
+```json
 {
    "type" : "acquisitionFilter",
    "data" : []
 }
-~~~~~~
+```
