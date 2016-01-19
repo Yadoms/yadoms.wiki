@@ -1,4 +1,6 @@
 * [[How to run Yadoms]]
+    * [[Windows Service]]
+
 * [[How to build from sources]]
     * [[For Windows]]
     * [[For Ubuntu]]
