@@ -11,6 +11,14 @@ Plugin is generally composed by these files (at least !) :
 * MyPluginConfiguration.h : declaration of the configuration getter class (CMyPluginConfiguration)
 * MyPluginConfiguration.cpp : definition of CMyPluginConfiguration
 
+# Namespace
+We recommend to use an alias for the plugin API namespace (as in the reste of this example), adding this line in yout MyPlugin.h file :
+
+    // Shortcut to yPluginApi namespace
+    namespace yApi = shared::plugin::yPluginApi;
+
+In the rest of your code, you can then access to a function/object of the yPluginApi like : `yApi::IDeviceCommand`
+
 # The construct function
 This function gives Yadoms the mean to instantiate your main class.
 A macro helper is provided to declare this function. In MyPlugin.cpp, simply call this macro like :
@@ -123,5 +131,90 @@ The example for MyPlugin.cpp file, containing a simple doWork function :
        context->setPluginState(yApi::historization::EPluginState::kStopped);
     }
 
+Note that all the code must be in a `try {} catch (boost::thread_interrupted&)` block, the only way to make Yadoms stop gracefully your plugin.
+
+## The event handler
+You can use the event handler for custom events or timers.
+First declare the event IDs (note that some values are reserved for Yadoms, so custom ID values must begin with `yApi::IYPluginApi::kPluginFirstEventId`) :
+
+    enum
+    {
+       kCustomEvent1Id = yApi::IYPluginApi::kPluginFirstEventId,
+       kCustomEvent2Id
+    };
+
+We can for example create a periodic timer, sending an event every 30 seconds to event handler :
+
+    context->getEventHandler().createTimer(kCustomEvent1Id, shared::event::CEventTimer::kPeriodic, boost::posix_time::seconds(30));
+
+To receive the event, simply add, in the doWork function the case on your event ID :
+
+    void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> context)
+    {
+       try
+       {
+          ...
+          while (1)
+          {
+             // Wait for an event
+             switch(context->getEventHandler().waitForEvents())
+             {
+             case yApi::IYPluginApi::kEventDeviceCommand:
+                ...
+                break;
+             case yApi::IYPluginApi::kEventUpdateConfiguration:
+                ...
+                break;
+             
+             case kCustomEvent1Id:
+                ... Put here the code to execute every 30 seconds ...
+                break;
+             
+             default:
+                {
+                   YADOMS_LOG(error) << "Unknown or unsupported message id " << context->getEventHandler().getEventId();
+                   break;
+                }
+             }
+          }
+       }
+       catch (boost::thread_interrupted&)
+       {
+          YADOMS_LOG(information) << "Thread is stopping...";
+       }
+    }
 
 # The configuration helper
+We recommend you to write a configuration helper, the easier way to read a value from the configuration.
+
+    class CMyPluginConfiguration
+    {
+    public:
+    virtual ~CMyPluginConfiguration() {}
+    
+       //--------------------------------------------------------------
+       /// \brief		   Load configuration data
+       /// \param [in] data The data container
+       //--------------------------------------------------------------
+       void initializeWith(const shared::CDataContainer &data)
+       {
+          m_configuration.initializeWith(data);
+       }
+    
+       //--------------------------------------------------------------
+       // Your accessors
+       //--------------------------------------------------------------
+       std::string getConfiguredString() const
+       {
+          return m_configuration.get<std::string>("String");
+       }
+       std::string isAdvancedModeChecked() const
+       {
+          return m_configuration.get<bool>("AdvancedModeChecked");
+       }
+    
+    private:
+       yApi::YPluginConfiguration m_configuration;
+    };
+
+Note that the keys used here ("String", "AdvancedModeChecked") must be declared in the configuration schema in the package.json file.
