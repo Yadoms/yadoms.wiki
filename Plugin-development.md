@@ -5,6 +5,8 @@ Yadoms provides services for the plugin by a specific API (yPluginApi), like dec
 
 [[How to start]]
 
+[[Let's code !]]
+
 [[yPluginApi]]
 
 [[Capacities]]
