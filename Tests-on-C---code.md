@@ -35,10 +35,13 @@ You have to create tests files at this position : trunk/tests/sources/plugins/Fa
 
 Your Plugin directory should be include into the CMakeLists.txt file with the following line:
 
+```cmake
 add_subdirectory(FakePlugin)
+```
 
 You should have a CMakelists.txt file into your directory. This file will have the following struture:
 
+```cmake
 IF (NOT DISABLE_TEST_FAKEPLUGIN)
 
 ADD_YADOMS_SOURCES(
@@ -49,3 +52,4 @@ ADD_SOURCES( ...Add here Unit test Files...  )
 ...To be more readable each test file could be enter in a separate structure with his own source files (it is not necessary)...
 
 ENDIF()
+```
