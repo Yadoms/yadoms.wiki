@@ -23,37 +23,32 @@ Usage
 ------------------
 First, we have to instantiate the port (here a serial port) :
 
-~~~~~~
-:::cpp
+```cpp
 boost::shared_ptr<shared::communication::IAsyncPort> port(new shared::communication::CAsyncSerialPort("COM1", boost::asio::serial_port_base::baud_rate(9600)));
-~~~~~~
+```
 
 Next, subscribe to connect/disconnect events :
 
-~~~~~~
-:::cpp
+```cpp
 port->subscribeForConnectionEvents(pluginEventHandler, kEvtPortConnection);
-~~~~~~
+```
 
 And instantiate our buffer handler (here, for 10 bytes length messages) :
 
-~~~~~~
-:::cpp
+```cpp
 boost::shared_ptr<shared::communication::IReceiveBufferHandler> receiveBufferHandler(new CFixedSizeReceiveBufferHandler(pluginEventHandler, kEvtPortDataReceived, 10));
 port->setReceiveBufferHandler(receiveBufferHandler);
-~~~~~~
+```
 
 Finally, start the port :
 
-~~~~~~
-:::cpp
+```cpp
 port->start();
-~~~~~~
+```
 
 Next, in the plugin message loop, handle the 2 event types :
 
-~~~~~~
-:::cpp
+```cpp
 while(1)
 {
    switch(context->getEventHandler().waitForEvents())
@@ -71,4 +66,4 @@ while(1)
       ... Other events ...
    }
 }
-~~~~~~
+```
