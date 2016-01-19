@@ -9,16 +9,16 @@ All code have to be in the cpp file, except accessors, which are allowed in the 
 
 To prevent recursive inclusion, every .h/.hpp file must begin by :
 
-~~~~~~
+```cpp
 #pragma once
-~~~~~~
+```
 
 # Comments
 
 Every method has to be comment, with all parameters, return value, exception that can occur.
 No such comment is required in the .cpp file. Avoid comment at both side, as it becomes unmaintainable.
 
-~~~~~~
+```cpp
 //--------------------------------------------------------------
 /// \brief         Used to initialize FileUploader
 /// \param [in]    parameters : fileUploader initialization parameters
@@ -26,6 +26,6 @@ No such comment is required in the .cpp file. Avoid comment at both side, as it 
 /// \throw         CUploadServerNotJoinable exception if upload server not joinable
 //--------------------------------------------------------------
 bool initializeFileUploader(const CClass & parameters);
-~~~~~~
+```
 
 Code should never be commented. However, if it's needed to test purpose, prefix it by "TODO", to be easy to find and fix it (some IDE have a task list that list all "TODO" occurrences).
