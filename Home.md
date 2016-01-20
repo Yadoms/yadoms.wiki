@@ -2,6 +2,8 @@
 
 [[How to run Yadoms]]
 
+[[Plugins]
+
 [[How to build from sources]]
 
 [[Developping Yadoms]]
