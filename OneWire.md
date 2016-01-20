@@ -12,26 +12,26 @@ Yadoms recommends to use OWFS mode.
 
 #Supported devices
 
-Device Name | Device ID | 1-wire Family | Kernel mode | OWFS mode
---- | --- | ---
-High Precision Digital Thermometer | DS18S20 | 0x10 | x | x
-Thermochron temperature logging iButton | DS1921 | 0x21 | - | x
-Econo Digital Thermometer | DS1822 | 0x22 | - | x
-Programmable Resolution Digital Thermometer with ID | DS1825 | 0x3B | - | x
-Programmable Resolution Digital Thermometer | DS18B20 | 0x28 | - | x
-Addressable Switch | DS2405 | 0x05 | - | x
-MicroLAN Coupler | DS2409 | 0x1F | - | x
-Dual Addressable Switch with 1kbit Memory | DS2406 | 0x12 | - | x
-Hidable Dual Addressable Switch with 1kbit Memory | DS2407 | 0x12 | - | x
-8 Channels Addressable Switch | DS2408 | 0x29 | x | x
-Digital Potentiometer | DS2890 | 0x2C | - | x
-Digital Thermometer with Sequence Detect and PIO | DS28EA00 | 0x42 | - | x
-Dual Channel Addressable Switch | DS2413 | 0x3A | x | x
-EEPROM chip (4096-bit) with seven address inputs | DS28E04 | 0x1C | - | x
-4kbit RAM with Counter | DS2423 | 0x1D | - | x
-Quad A/D Converter | DS2450 | 0x20 | - | x
-Smart Battery Monitor | DS2438 | 0x26 | - | x
-High-Precision Li+ Battery Monitor | DS2760, DS2761, DS2762 | 0x30 | - | x
+| Device Name | Device ID | 1-wire Family | Kernel mode | OWFS mode |
+| ------------- |:-------------:|:-------------:|:-------------:|:-------------:|
+| High Precision Digital Thermometer | DS18S20 | 0x10 | x | x |
+| Thermochron temperature logging iButton | DS1921 | 0x21 | - | x |
+| Econo Digital Thermometer | DS1822 | 0x22 | - | x |
+| Programmable Resolution Digital Thermometer with ID | DS1825 | 0x3B | - | x |
+| Programmable Resolution Digital Thermometer | DS18B20 | 0x28 | - | x |
+| Addressable Switch | DS2405 | 0x05 | - | x |
+| MicroLAN Coupler | DS2409 | 0x1F | - | x |
+| Dual Addressable Switch with 1kbit Memory | DS2406 | 0x12 | - | x |
+| Hidable Dual Addressable Switch with 1kbit Memory | DS2407 | 0x12 | - | x |
+| 8 Channels Addressable Switch | DS2408 | 0x29 | x | x |
+| Digital Potentiometer | DS2890 | 0x2C | - | x |
+| Digital Thermometer with Sequence Detect and PIO | DS28EA00 | 0x42 | - | x |
+| Dual Channel Addressable Switch | DS2413 | 0x3A | x | x |
+| EEPROM chip (4096-bit) with seven address inputs | DS28E04 | 0x1C | - | x |
+| 4kbit RAM with Counter | DS2423 | 0x1D | - | x |
+| Quad A/D Converter | DS2450 | 0x20 | - | x |
+| Smart Battery Monitor | DS2438 | 0x26 | - | x |
+| High-Precision Li+ Battery Monitor | DS2760, DS2761, DS2762 | 0x30 | - | x |
 
 Help us to improve this table by posting on [our forum](http://yadoms.com/forum).
 
