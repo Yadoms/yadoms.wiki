@@ -88,8 +88,8 @@ Start OWFS :
 
 To make OWFS autostart with system :
 
-- creation script
-- le rendre executable
+[TODO] script
+[TODO] make executable, change owner and group to root
 
 
 > Note : on Raspberry Pi, it seems to be necessary to disable kernel using Device Tree (reboot will be required) :
