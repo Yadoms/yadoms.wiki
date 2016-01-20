@@ -58,8 +58,11 @@ Edit OWFS configuration file :
     sudo nano /etc/owfs.conf
 
 Comment line "server: FAKE = ..."
+
 Uncomment line "server: ..." and set here your adapter
+
 Uncomment line "mountpoint = /mnt/1wire"
+
 Uncomment line "allow_other"
 
 (Note : Ctrl-o to save the file, Ctrl-x to quit nano)
