@@ -1,17 +1,38 @@
 #OneWire
 
-This plugin provides support for the 1-wire network, gaining access to affordable devices.
+This plugin provides support for the 1-wire network, getting access to affordable devices.
 
 
 #Supported platforms
 
 For now, only Linux is supported, by kernel mode or OWFS mode.
-Kernel mode provides access to only a few devices, but is suitable without adapter (devices directly connected to a GPIO pin).
-OWFS mode provides access to many devices, but requires an adapter like the USB-adapter DS9490R (serial adapters also exist).
+Kernel mode provides access to only a few devices, but is suitable without adapter (devices directly connected to a GPIO pin). Due to the use of a GPIO, this mode can not be use for a big network.
+OWFS mode provides access to many devices, but requires an adapter like the USB-adapter DS9490R (serial adapters also exist). Using a specialized chip for network interface, this mode can be used for big network.
 Yadoms recommends to use OWFS mode.
 
 #Supported devices
-TODO
+
+Device Name | Device ID | 1-wire Family | Kernel mode | OWFS mode
+High Precision Digital Thermometer | DS18S20 | 0x10 | x | x
+Thermochron temperature logging iButton | DS1921 | 0x21 | - | x
+Econo Digital Thermometer | DS1822 | 0x22 | - | x
+Programmable Resolution Digital Thermometer with ID | DS1825 | 0x3B | - | x
+Programmable Resolution Digital Thermometer | DS18B20 | 0x28 | - | x
+Addressable Switch | DS2405 | 0x05 | - | x
+MicroLAN Coupler | DS2409 | 0x1F | - | x
+Dual Addressable Switch with 1kbit Memory | DS2406 | 0x12 | - | x
+Hidable Dual Addressable Switch with 1kbit Memory | DS2407 | 0x12 | - | x
+8 Channels Addressable Switch | DS2408 | 0x29 | x | x
+Digital Potentiometer | DS2890 | 0x2C | - | x
+Digital Thermometer with Sequence Detect and PIO | DS28EA00 | 0x42 | - | x
+Dual Channel Addressable Switch | DS2413 | 0x3A | x | x
+EEPROM chip (4096-bit) with seven address inputs | DS28E04 | 0x1C | - | x
+4kbit RAM with Counter | DS2423 | 0x1D | - | x
+Quad A/D Converter | DS2450 | 0x20 | - | x
+Smart Battery Monitor | DS2438 | 0x26 | - | x
+High-Precision Li+ Battery Monitor | DS2760, DS2761, DS2762 | 0x30 | - | x
+
+Help us to improve this table by posting on [our forum](http://yadoms.com/forum).
 
 #Kernel mode
 This mode requires that 1-wire kernel modules are enable :
