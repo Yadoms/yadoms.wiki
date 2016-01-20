@@ -5,11 +5,11 @@ This plugin provides support for the 1-wire network, getting access to affordabl
 
 #Supported platforms
 
-For now, only Linux is supported, by kernel mode or OWFS mode.
+For now, only Linux is supported, by kernel mode or [OWFS](http://owfs.org/) mode.
 
 Kernel mode provides access to only a few devices, but is suitable without adapter (devices directly connected to a GPIO pin). Due to the use of a GPIO, this mode can not be use for a big network.
 
-OWFS mode provides access to many devices, but requires an adapter like the USB-adapter DS9490R (serial adapters also exist). Using a specialized chip for network interface, this mode can be used for big network.
+OWFS mode provides access to many devices, but requires an adapter like the USB-adapter [DS9490](https://www.maximintegrated.com/en/products/comms/ibutton/DS9490.html) (serial adapters also exist). Using a specialized chip for network interface, this mode can be used for big network.
 
 Yadoms recommends to use OWFS mode.
 
@@ -37,6 +37,8 @@ Yadoms recommends to use OWFS mode.
 | High-Precision Li+ Battery Monitor | DS2760, DS2761, DS2762 | 0x30 | - | x |
 
 Help us to improve this table by posting on [our forum](http://yadoms.com/forum).
+
+Note that some devices are frequently used in common schematics, so helper are provided (thank to OWFS) : for example, DS2438 (battery monitor chip) is frequently used with a humidity sensor to read humidity by 1-wire network, or barometer, or solar sensor. For this chip, Yadoms provides all values : raw voltage, humidity, solar, barometer.
 
 #Kernel mode
 This mode requires that 1-wire kernel modules are enable :
