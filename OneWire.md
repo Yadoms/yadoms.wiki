@@ -57,13 +57,13 @@ Edit OWFS configuration file :
 
     sudo nano /etc/owfs.conf
 
-Comment line "server: FAKE = ..."
+Comment line `server: FAKE = ...`
 
-Uncomment line "server: ..." corresponding to your adapter
+Uncomment line `server: ...` corresponding to your adapter
 
-Uncomment line "mountpoint = /mnt/1wire"
+Uncomment line `mountpoint = /mnt/1wire`
 
-Uncomment line "allow_other"
+Uncomment line `allow_other`
 
 (Note : Ctrl-o to save the file, Ctrl-x to quit nano)
 
@@ -72,7 +72,7 @@ Edit Fuse configuration file :
 
     sudo nano /etc/fuse.conf
 
-Uncomment line "user_allow_other"
+Uncomment line `user_allow_other`
 
 Create mount point :
 
