@@ -59,7 +59,7 @@ Edit OWFS configuration file :
 
 Comment line "server: FAKE = ..."
 
-Uncomment line "server: ..." and set here your adapter
+Uncomment line "server: ..." corresponding to your adapter
 
 Uncomment line "mountpoint = /mnt/1wire"
 
