@@ -13,6 +13,7 @@ Yadoms recommends to use OWFS mode.
 #Supported devices
 
 Device Name | Device ID | 1-wire Family | Kernel mode | OWFS mode
+--- | --- | ---
 High Precision Digital Thermometer | DS18S20 | 0x10 | x | x
 Thermochron temperature logging iButton | DS1921 | 0x21 | - | x
 Econo Digital Thermometer | DS1822 | 0x22 | - | x
