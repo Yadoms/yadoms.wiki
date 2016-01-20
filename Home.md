@@ -2,7 +2,7 @@
 
 [[How to run Yadoms]]
 
-[[Plugins]
+[[Plugins]]
 
 [[How to build from sources]]
 
