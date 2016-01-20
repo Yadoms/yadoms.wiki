@@ -16,28 +16,19 @@ TODO
 #Kernel mode
 This mode requires that 1-wire kernel modules are enable :
 
-~~~~~~
-:::sh
-sudo modprobe w1-gpio
-sudo modprobe w1-therm
-~~~~~~
+    sudo modprobe w1-gpio
+    sudo modprobe w1-therm
 
 #OWFS mode
 This mode requires that [OWFS](http://owfs.org/) tools are installed on your target. Here are the steps to install :
 
 Install OWFS and Fuse :
 
-~~~~~~
-:::sh
-sudo apt-get install owfs fuse
-~~~~~~
+    sudo apt-get install owfs fuse
 
 Edit OWFS configuration file :
 
-~~~~~~
-:::sh
-sudo nano /etc/owfs.conf
-~~~~~~
+    sudo nano /etc/owfs.conf
 
 Comment line "server: FAKE = ..."
 Uncomment line "server: ..." and set here your adapter
@@ -49,39 +40,26 @@ Uncomment line "allow_other"
 
 Edit Fuse configuration file :
 
-~~~~~~
-:::sh
-sudo nano /etc/fuse.conf
-~~~~~~
+    sudo nano /etc/fuse.conf
 
 Uncomment line "user_allow_other"
 
 Create mount point :
 
-~~~~~~
-:::sh
-sudo mkdir /mnt/1wire
-~~~~~~
+    sudo mkdir /mnt/1wire
 
 Restart OWServer :
 
-~~~~~~
-:::sh
-sudo service owserver restart
-~~~~~~
+    sudo service owserver restart
 
 Start OWFS :
 
-~~~~~~
-:::sh
-sudo owfs
-~~~~~~
+    sudo owfs
 
 
 > Note : on Raspberry Pi, it seems to be necessary to disable kernel using Device Tree :
-~~~~~~
-sudo raspi-config
-select "8 Advanced Options"
-select "A5 Device Tree"
-set to "No"
-~~~~~~
+
+    sudo raspi-config
+    select "8 Advanced Options"
+    select "A5 Device Tree"
+    set to "No"
