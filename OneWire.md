@@ -8,7 +8,9 @@ This plugin provides support for the 1-wire network, getting access to affordabl
 For now, only Linux is supported, by kernel mode or OWFS mode.
 
 Kernel mode provides access to only a few devices, but is suitable without adapter (devices directly connected to a GPIO pin). Due to the use of a GPIO, this mode can not be use for a big network.
+
 OWFS mode provides access to many devices, but requires an adapter like the USB-adapter DS9490R (serial adapters also exist). Using a specialized chip for network interface, this mode can be used for big network.
+
 Yadoms recommends to use OWFS mode.
 
 #Supported devices
