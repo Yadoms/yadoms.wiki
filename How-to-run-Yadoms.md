@@ -57,7 +57,7 @@ param | Description | Default value
 port | set the web server port number | 8080
 ip | use a specific web server ip address | 0.0.0.0 (all ethernet interfaces are used)
 databaseFile | use a specific database file (absolute or relative path) | yadoms.db3
-logLevel | set log level, accepted values are : none, trace, debug, notice, information, warning, error, fatal, critical | information
+logLevel | set log level, accepted values are : **none**, **trace**, **debug**, **notice**, **information**, **warning**, **error**, **fatal**, **critical **| information
 debug| activate the debug mode | false
 noPassword| Disable password protection for web access (in case of password lost, this is a safe mode) | false
 acquisitionLifetime| Specify the acquisition lifetime in days = number of days of acquisition history kept in database | 30
