@@ -90,6 +90,6 @@ Start OWFS :
 > Note : on Raspberry Pi, it seems to be necessary to disable kernel using Device Tree :
 
     sudo raspi-config
-    select "8 Advanced Options"
-    select "A5 Device Tree"
+    select "Advanced Options"
+    select "Device Tree"
     set to "No"
