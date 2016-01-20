@@ -87,7 +87,7 @@ Start OWFS :
     sudo owfs
 
 
-> Note : on Raspberry Pi, it seems to be necessary to disable kernel using Device Tree :
+> Note : on Raspberry Pi, it seems to be necessary to disable kernel using Device Tree (reboot will be required) :
 
     sudo raspi-config
     select "Advanced Options"
