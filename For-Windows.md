@@ -33,6 +33,17 @@ There are two ways to do it:
 1. Either : create the BOOST_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : set(BOOST_ROOT "D:/projects/boost_x_yy_z")
 
+OpenSSL (optional, needed for MailSender plugin)
+---------------------
+OpenSSL must be installed before Poco.
+
+1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html . OpenSSL must be installed in C:\OpenSSL folder.
+2. Build Poco (see above).
+3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+~~~~~~~~~~~~~~~
+set(OPENSSL_ROOT_DIR "C:/OpenSSL")
+~~~~~~~~~~~~~~~
+
 Poco
 ----------------------
 
@@ -76,29 +87,18 @@ There are two ways to do it:
 1. Either : create the POCO_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
 
-OpenSSL (optional, needed for MailSender plugin)
-=================
-OpenSSL must be installed before Poco.
-
-1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html . OpenSSL must be installed in C:\OpenSSL folder.
-2. Build Poco (see above).
-3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
-~~~~~~~~~~~~~~~
-set(OPENSSL_ROOT_DIR "C:/OpenSSL")
-~~~~~~~~~~~~~~~
-
 
 Swig (optional, needed by python script interpreter)
-=================
+-----------------------------
 
 1. Download the latest version of swig (3.0.8 at the document redaction)
-http://sourceforge.net/projects/swig/files/swig/
+http://sourceforge.net/projects/swig/files/swigwin/
 
 2. Extract the package into a directory
 
-3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+3. Tell Yadoms where to find Swig setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 ~~~~~~~~~~~~~~~
-set(SWIG_ROOT "C:/swig/")
+set(SWIG_ROOT "C:/swigwin/")
 ~~~~~~~~~~~~~~~
 
 
