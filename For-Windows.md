@@ -40,6 +40,7 @@ OpenSSL must be installed before Poco.
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html . OpenSSL must be installed in C:\OpenSSL folder.
 2. Build Poco (see above).
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+
 ~~~~~~~~~~~~~~~
 set(OPENSSL_ROOT_DIR "C:/OpenSSL")
 ~~~~~~~~~~~~~~~
@@ -63,6 +64,7 @@ Zip
 Crypto
 NetSSL_OpenSSL
 ~~~~~~~~~
+
 Note that Crypto and NetSSL_OpenSSL are optional, needed for mailSender plugin. In the case you want mailSender, install OpenSSL before Poco (see below).
 
 Save and close the file
