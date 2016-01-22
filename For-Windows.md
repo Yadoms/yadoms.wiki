@@ -87,6 +87,21 @@ OpenSSL must be installed before Poco.
 set(OPENSSL_ROOT_DIR "C:/OpenSSL")
 ~~~~~~~~~~~~~~~
 
+
+Swig (optional, needed by python script interpreter)
+=================
+
+1. Download the latest version of swig (3.0.8 at the document redaction)
+http://sourceforge.net/projects/swig/files/swig/
+
+2. Extract the package into a directory
+
+3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+~~~~~~~~~~~~~~~
+set(SWIG_ROOT "C:/swig/")
+~~~~~~~~~~~~~~~
+
+
 # Build
 
 First build the Visual Studio solution, by running our batch file :
