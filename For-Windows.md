@@ -3,7 +3,7 @@
 Tool  | Version
 ------------- | -------------
 [CMake](http://www.cmake.org/)  | v3.2 and latest
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2010 (v10), 2012 (v11), 2013 (v12) or 2014 (v14)
+[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2010 (v10), 2012 (v11), 2013 (v12) or 2015 (v14)
 
 # Libraries needed
 
