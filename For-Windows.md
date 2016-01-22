@@ -87,7 +87,7 @@ There are two ways to do it:
 1. Either : create the POCO_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
 
-Swig (optional, needed by python script interpreter)
+Python (optional, needed by python script interpreter)
 -----------------------------
 
 1. Download the latest 2.7.x version of python (2.7.11 at the document redaction)
