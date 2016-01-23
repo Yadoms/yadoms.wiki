@@ -2,6 +2,8 @@ Before developping Yadoms, you have to know some things :
 
 [[Coding rules]]
 
+[[Versionning]]
+
 [[Web development]]
 
 [[Plugin development]]
