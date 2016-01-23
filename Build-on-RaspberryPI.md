@@ -2,7 +2,7 @@ Make sure you have g++ installed (4.7 minimum).
 This page assumes you use a Raspian distribution.
 Refer to the [How to build from sources] page to get official versions of dependancies.
 
-Install g++
+Install g++ (not necessary on debian Jessie)
 ==================================
 
 The debian wheezy comes with an older g++ version, so you probably need to install a new one
