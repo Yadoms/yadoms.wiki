@@ -18,6 +18,7 @@
         * [[Plugins]]
         * [[Examples]]
     * [[Widget development]]
+        * [[Sarting the developement of a new widget]]
     * [[Unit Tests]]
     * [[Configuration]]
     * [[Coding tools]]
