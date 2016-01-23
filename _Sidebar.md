@@ -9,6 +9,7 @@
 
 * [[Developping Yadoms]]
     * [[Coding rules]]
+    * [[Versionning]]
     * [[Web development]]
     * [[Plugin development]]
         * [[How to start]]
