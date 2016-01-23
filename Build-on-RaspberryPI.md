@@ -1,3 +1,4 @@
+Encure your SD card is at least 8GB or you'll can't build yadoms.
 Make sure you have g++ installed (4.7 minimum).
 This page assumes you use a Raspian distribution.
 Refer to the [How to build from sources] page to get official versions of dependancies.
