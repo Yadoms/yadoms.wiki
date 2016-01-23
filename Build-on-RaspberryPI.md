@@ -10,7 +10,7 @@ Install g++ (not necessary on debian Jessie)
 The debian wheezy comes with an older g++ version, so you probably need to install a new one
 
 ~~~~~~~~~~~~~~~
-    sudo apt-get install gcc-4.8 g++-4.8
+    sudo apt-get install gcc-4.9 g++-4.9
 ~~~~~~~~~~~~~~~
 
 
@@ -34,8 +34,10 @@ Create bootstrap
 
 Build boost
 
+Build boost specifying g++ version is you have installed manually a new one
+
 ~~~~~~~~~~~~~~~
-	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+	./b2 toolset=gcc-4.9 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
 ~~~~~~~~~~~~~~~
 
 Poco
