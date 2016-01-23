@@ -1,4 +1,4 @@
-The easier solution to develop a plugin, is to get the Yadoms Plugin Development Kit (YPDK).
+The easiest solution to develop a plugin, is to get the Yadoms Plugin Development Kit (YPDK).
 Another solution is to get and build entire Yadoms project from sources, and to develop your plugin in the sources/plugins path.
 You will also find many example and resources viewing existing plugins code. In particular, FakePlugin plugin is provided as example, demonstrating almost all functionalities related to plugin.
 
