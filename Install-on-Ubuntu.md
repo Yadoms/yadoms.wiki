@@ -1,5 +1,3 @@
-# Install Yadoms on Ubuntu
-
 Download the install package for Ubuntu and put it in a dedicated folder :
 
     mkdir yadoms
