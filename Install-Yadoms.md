@@ -1,5 +1,3 @@
-# Install Yadoms
-
 [[On Windows|Install on Windows]]
 
 [[On Ubuntu|Install on Ubuntu]]
