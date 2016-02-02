@@ -1,12 +1,14 @@
 #Welcome to Yadoms
 
-[[How to run Yadoms]]
+[[Install Yadoms]]
 
-[[Plugins]]
+[[Run Yadoms|How to run Yadoms]]
 
-[[How to build from sources]]
+[[Build Yadoms from sources|How to build from sources]]
 
-[[Developping Yadoms]]
+[[Yadoms plugins|Plugins]]
+
+[[Developing Yadoms|Developping Yadoms]]
 
 [[Translating Yadoms]]
 
