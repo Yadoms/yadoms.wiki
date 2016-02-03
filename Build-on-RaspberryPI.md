@@ -34,7 +34,7 @@ Create bootstrap
 
 Build boost
 
-For Debian Jessie (using g++ > v4.9)
+For Debian Jessie (using g++ >= v4.9)
 
 ~~~~~~~~~~~~~~~
 	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
@@ -53,6 +53,7 @@ Poco
 First install libssl, needed by our compilation of Poco :
 
 ~~~~~~~~~~~~~~~
+    sudo apt-get update
     sudo apt-get install libssl-dev
 ~~~~~~~~~~~~~~~
 
