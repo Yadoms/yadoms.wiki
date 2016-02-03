@@ -22,7 +22,7 @@ Extract it
 
 ~~~~~~~~~~~~~~~
     wget http://downloads.sourceforge.net/project/boost/boost/1.60.0/boost_1_60_0.tar.bz2
-	tar xvjf boost_1_60_0.tar.bz2
+	tar xjf boost_1_60_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
@@ -34,7 +34,14 @@ Create bootstrap
 
 Build boost
 
-Build boost specifying g++ version is you have installed manually a new one
+For Debian Jessie (using g++ > v4.9)
+
+~~~~~~~~~~~~~~~
+	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+~~~~~~~~~~~~~~~
+
+
+For raspbian Wheezy or other distros on which you have installed g++ v4.9, then build boost specifying g++ version
 
 ~~~~~~~~~~~~~~~
 	./b2 toolset=gcc-4.9 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
