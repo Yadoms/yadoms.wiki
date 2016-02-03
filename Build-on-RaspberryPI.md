@@ -123,6 +123,22 @@ Install libudev
 	sudo apt-get install libudev-dev
 ~~~~~~~~~~~~~~~
 
+
+CMake
+=====================================
+
+We need CMake v3.x, which is not provided by apt-get depots.
+So download it and built it :
+
+~~~~~~~~~~~~~~~
+	wget https://cmake.org/files/v3.4/cmake-3.4.3.tar.gz
+    tar zxvf cmake-3.4.3.tar.gz
+    cd cmake-3.4.3
+    ./bootstrap && make
+    sudo make install
+~~~~~~~~~~~~~~~
+
+
 Gammu (optional, needed for SmsDialer plugin)
 =================
 Download and build Gammu
@@ -134,20 +150,6 @@ Download and build Gammu
     cd build
     cmake .. -DBUILD_SHARED_LIBS=ON
     make
-~~~~~~~~~~~~~~~
-
-CMake
-=====================================
-
-We need CMake v3.x, which is not provided by apt-get depots.
-So download it and built it :
-
-~~~~~~~~~~~~~~~
-	wget https://cmake.org/files/v3.4/cmake-3.4.1.tar.gz
-    tar zxvf cmake-3.4.1.tar.gz
-    cd cmake-3.4.1
-    ./bootstrap && make
-    sudo make install
 ~~~~~~~~~~~~~~~
 
 Yadoms
