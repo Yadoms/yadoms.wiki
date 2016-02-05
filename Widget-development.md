@@ -62,8 +62,7 @@ This file contains many information about your widget
 Widgets are items that display information and support interaction by user.
 The size of widgets are based on blocks. One block size is 100px.
 
-
-
+![](images/widget-details1.png)
 
 indiquer taille des blocs de widgets
 
