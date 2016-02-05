@@ -63,8 +63,16 @@ Widgets are items that display information and support interaction by user.
 The size of widgets are based on blocks. One block size is 100px.
 
 ![](images/widget-details1.png)
+![](images/widget-details2.png)
+![](images/widget-details3.png)
 
-indiquer taille des blocs de widgets
+The dimensions of the view are computed following formulas:
+
+> width = (blockSize * 100) - 7
+
+
+> height = (blockSize * 100) - 32 + ((blockSize - 1) * 5)
+
 
 [[Sarting the developement of a new widget]]
 
