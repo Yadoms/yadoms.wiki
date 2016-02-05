@@ -46,8 +46,8 @@ This file contains many information about your widget
 }
 ```
 * type: typename of your widget
-* version: version of your widget. The versionning must follow [Versionning] process
-* releaseType: release type of your widget. The release type must follow [Versionning] process
+* version: version of your widget. The versionning must follow [[Versionning]] process
+* releaseType: release type of your widget. The release type must follow [[Versionning]] process
 * author: You !
 * url: Url of your documentation or your widget page
 * credits: contains credits informations about used libraries, etc.
@@ -55,7 +55,7 @@ This file contains many information about your widget
   * min: It contains x and y min dimension of your widget. By default, min dimensions are 1 x 1 blocks
   * max: It contains x and y max dimension of your widget. By default, max dimensions are not constraint
   * default: It contains x and y default dimension of your widget. By default, it takes the slower dimension as possible
-* configurationSchema: It follows [Configuration] documentation
+* configurationSchema: It follows [[Configuration]] documentation
 
 ## 2. view.html
 
