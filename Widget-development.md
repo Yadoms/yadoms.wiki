@@ -229,7 +229,7 @@ This stylesheet must be included by your view using
 ```html
 <link href="widgets/clock/widget.css" rel="stylesheet">
 ```
-This stylesheet contains all style information you need into your widget. To prevent from having same common names like "value" or something else into your class, all your css attributes must be prefixed with the class of your widget name. **Do not use id attributes in your html code. Your widget can be instanciated more than once and your css update won't work**
+This stylesheet contains all style information you need into your widget. To prevent from having same common names like "value" or something else into your class, all your css attributes must be prefixed with the class of your widget name. **Do not use id attributes in your html code. Your widget can be instanciated more than once and your css update won't work.**
 
 ```css
 .widget-clock .time-field {
