@@ -6,6 +6,8 @@ Widget is the link between user and yadoms using web interface. Using widget you
 
 Widget representation is based on knock MVVM pattern. You have to develop view and viewmodel and Yadoms finish the job!
 
+# Files
+
 A widget has following architecture:
 * package.json: This file describe your widget,
 * view.html: This file represents the view of your widget using knock out syntax,
@@ -132,13 +134,137 @@ the following example will display "time" variable into text attribute and set v
 ```html
 <div class="time-field" data-bind="text: time, style: timeFontSizeCSS"></div>
 ```
+For more information refer to knockout-js documentation at [http://knockoutjs.com/documentation/observables.html](http://knockoutjs.com/documentation/observables.html)
+
+## 3. viewModel.js
+
+This javascript file contains the viewModel of your widget. This viewmodel contains all computing that allows to display values on widget.
+
+The file is always formatted like following:
+
+```javascript
+widgetViewModelCtor =
+
+/**
+ * Create a ViewModel
+ * @constructor
+ */
+function WidgetViewModel() {
+    /**
+     * Observable data
+     */
+    var self = this;
+    this.time = ko.observable("00:00");
+
+    this.timeFontSize = ko.observable("1.5em");
+    this.timeFontSizeCSS = ko.computed(function () {
+        return { "font-size": self.timeFontSize() };
+    }, this);
+
+    /**
+     * Widget identifier
+     */
+    this.widget = null;
+
+    /**
+     * Initialization method
+     * @param widget widget class object
+     */
+    this.initialize = function (widget) {
+        this.widget = widget;
+        var target = this;
+        /* Custom code here */
+    };
+
+    /**
+    * Callback for a resized event
+    */
+    this.resized = function () {
+        var width = this.widget.width();
+        var height = this.widget.height();
+        
+        /* Custom code here */
+    };
+
+    /**
+    * Callback for a configuration changed event
+    */
+    this.configurationChanged = function () {
+        var self = this;
+
+    if ((isNullOrUndefined(this.widget)) || (isNullOrUndefinedOrEmpty(this.widget.configuration)))
+        return;
+
+        /* Custom code here */
+    }
+
+    /**
+    * New acquisition handler
+    * @param keywordId keywordId on which new acquisition was received
+    * @param data Acquisition data
+    */
+    this.onNewAcquisition = function (keywordId, data) {
+        var self = this;
+
+        /* Custom code here */
+    }
+};
+
+```
+
+This empty skeleton of widget is a class that contains mandatory methods:
+* **initialize(widget)**: This method is called when widget has been created onto the page and must be initialized. The parameter contains the instance of the widget onto the page. It must be saved to be reused all along the life of the widget.
+
+* **resized()**: This method is called when the widget has been ended resized. It is also called during the widget creation.
+
+* **configurationChanged()**: This method is called when the widget has been configured. The configuration is available using "this.widget.configuration" member. It is also called during the widget creation.
+
+* **onNewAcquisition(keywordId, data)**: This method is called when a registered keyword has generated a new data. To see how to register a keyword, see Widget Api below.
+
+## 4. widget.css
+
+This stylesheet must be included by your view using
+```html
+<link href="widgets/clock/widget.css" rel="stylesheet">
+```
+This stylesheet contains all style information you need into your widget. To prevent from having same common names like "value" or something else into your class, all your css attributes must be prefixed with the class of your widget name. **Do not use id attributes in your html code. Your widget can be instanciated more than once and your css update won't work**
+
+```css
+.widget-clock .time-field {
+    text-align: center;
+    top: 10%;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+}
+
+.widget-clock .date-field {
+    margin-left: 10px;
+}
+```
+
+##5. preview.png
+
+The preview is a little picture unde png format that represent your widget. It can be a logo or a screen capture. This picture will be displayed when choosing a new widget in the list and in the details of your widget in the confirmation dialog before adding a new widget.
+
+In the list items are displayed with a maximum width of 127px x 80px respecting image ratio and in the details page the image is displayed with a maximum height of 100px and a maximum width around 180px depending on your screen resolution (col-md-4 on bootstrap).
+So please **use a png image with maximum dimensions of 300px x 190px**.
+
+##6. locales folder
+
+This folder contains all locales files to translate your widget. The default mandatory file is en.json that contains english language text. All texts must be in this file. **Your widget mustn't contains hard coded text** except for debug and log purpose. For more information about i18n, see the section [[Translating Yadoms]]
+
+# API
+
+## Widget API
+
+## Toolbar API
+
 
 
 [[Sarting the developement of a new widget]]
 
 [[Let's code !]]
-
-[[ToolbarApi]]
 
 [[Configuration]]
 
