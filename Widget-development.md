@@ -80,6 +80,8 @@ But your view will don't make exactly a multiple of 100 size. You have to take i
 The dimensions of the view are computed following formulas:
 
 > width = (blockSize * 100) - 7
+
+
 > height = (blockSize * 100) - 32 + ((blockSize - 1) * 5)
 
 Here is a recapitulative of size applyed on most used dimensions
