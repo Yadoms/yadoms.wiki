@@ -60,18 +60,78 @@ This file contains many information about your widget
 ## 2. view.html
 
 Widgets are items that display information and support interaction by user.
-The size of widgets are based on blocks. One block size is 100px.
 
 ![](images/widget-details1.png)
+
+A widget has two main parts.
+* The header display widget title set by user in configuration and display a toolbar. This toolbar is specified by widget's code.
+* The main area where your view will be put in.
+
+The size of widgets are based on blocks. One block size is 100px.
+
 ![](images/widget-details2.png)
+
+But your view will don't make exactly a multiple of 100 size. You have to take into account different elements. Here is a schematic that show margin information. An additional margin cause a 1 px margin all aournd your view.
+
 ![](images/widget-details3.png)
 
 The dimensions of the view are computed following formulas:
 
 > width = (blockSize * 100) - 7
-
-
 > height = (blockSize * 100) - 32 + ((blockSize - 1) * 5)
+
+Here is a recapitulative of size applyed on most used dimensions
+
+<table>
+  <tr>
+    <td></td>
+    <td colspan = 5>Width of widget</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td>1 block</td>
+    <td>2 blocks</td>
+    <td>3 blocks</td>
+    <td>4 blocks</td>
+  </tr>
+  <tr>
+    <td rowspan = 4>Height of widget</td>
+    <td>1 block</td>
+    <td>93 x 68</td>
+    <td>193 x 68</td>
+    <td>293 x 68</td>
+    <td>393 x 68</td>
+  </tr>
+  <tr>
+    <td>2 blocks</td>
+    <td>93 x 173</td>
+    <td>193 x 173</td>
+    <td>293 x 173</td>
+    <td>393 x 173</td>
+  </tr>
+  <tr>
+    <td>3 blocks</td>
+    <td>93 x 278</td>
+    <td>193 x 278</td>
+    <td>293 x 278</td>
+    <td>393 x 278</td>
+  </tr>
+  <tr>
+    <td>4 blocks</td>
+    <td>93 x 353</td>
+    <td>193 x 353</td>
+    <td>293 x 353</td>
+    <td>393 x 353</td>
+  </tr>
+</table>
+
+This view follows knock out MVVM pattern. So you can use vars in your viewmodel that are directly update into your view.
+
+the following example will display "time" variable into text attribute and set varaible "timeFontSizeCSS" into style attribute of the div
+```html
+<div class="time-field" data-bind="text: time, style: timeFontSizeCSS"></div>
+```
 
 
 [[Sarting the developement of a new widget]]
