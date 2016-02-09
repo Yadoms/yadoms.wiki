@@ -1,4 +1,4 @@
-#Welcome to Yadoms
+#![wiki/images/logo.png](wiki/images/logo.png)Welcome to Yadoms
 
 [[Install Yadoms]]
 
