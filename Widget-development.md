@@ -262,7 +262,7 @@ This folder contains all locales files to translate your widget. The default man
 
 ## Toolbar API
 
-
+# Documentation
 
 [[Sarting the developement of a new widget]]
 
