@@ -1,1 +1,1 @@
-![Yadoms](wiki/images/logo.png =100x)  Yadoms
+<img src="wiki/images/logo.png" alt="Yadoms" style="width: 100px;"/> Yadoms
