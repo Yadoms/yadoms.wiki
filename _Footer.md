@@ -1,1 +1,1 @@
-<img src="wiki/images/logo.png" alt="Yadoms" style="width: 100px;"/> Yadoms
+<img src="wiki/images/logo.png" alt="Yadoms" style="width: 30px;"/> Yadoms
