@@ -1,1 +1,1 @@
-![Yadoms](/images/logo.png)  Yadoms
+![Yadoms](images/logo.png)  Yadoms
