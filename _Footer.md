@@ -1,1 +1,1 @@
-![Yadoms](images/logo.png)  Yadoms
+![Yadoms](wiki/images/logo.png)  Yadoms
