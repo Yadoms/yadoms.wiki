@@ -1,6 +1,6 @@
 #Yadoms Executable
 
-Yadoms can be run by executing the file main executable. It name is yadoms and it extension depend on the operating system.
+Yadoms can be run by executing the file main executable. Its name is yadoms and its extension depends on the operating system.
 
 #Configuration file
 
@@ -25,7 +25,7 @@ Content with default values:
 }
 ```
 
-Each value is really optionnal.
+Each value is really optional.
 
 Example :
 
@@ -42,13 +42,13 @@ Example :
 
 The configuration file must be in JSON format and valid.
 
-**If the file is invalid, yadoms won't run correctly. :heavy_exclamation_mark:**
+**If the file is invalid, Yadoms won't run correctly. :heavy_exclamation_mark:**
 
-To ensure a file is valid, you can use online json validatoer like http://jsonlint.com
+To ensure a file is valid, you can use online JSON validator like http://jsonlint.com
 
 #Parameters
 
-There is many line command optionnal arguments. You can relocate the database file, change the log level, ...
+There is many line command optional arguments. You can relocate the database file, change the log level, ...
 
 Here is the full list of parameters :
 
