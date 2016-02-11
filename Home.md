@@ -21,7 +21,7 @@ If you have an issue you can post it using github [https://github.com/Yadoms/yad
 
 ## How to translate
 
-[[Add a new language support to Yadoms|Translating Yadoms]]
+[[Add a new language to Yadoms|Translating Yadoms]]
 
 ## How to compile _-- for developers_
 
