@@ -31,8 +31,8 @@ If you have an issue you can post it using github [https://github.com/Yadoms/yad
 
 [[Software design]]
 
-[[Yadoms plugins|Plugins]]
+[[Yadoms plugins|Plugins]] (material support, functionalities expansion...)
 
-[[Yadoms widgets|Widgets]]
+[[Yadoms widgets|Widgets]] (graphical objects, like switch, gauge, chart...)
 
 [[Developing Yadoms|Developing Yadoms]]
