@@ -1,6 +1,8 @@
-Your language is not actually suported by Yadoms ? No problem, Yadoms was written as everyone can add new language (without writting code).
+Your language is not actually supported by Yadoms ? No problem, Yadoms was written as everyone can add new language (without writing code).
 
 Yadoms is modular : the core is a module, each plugin is a module, each widget, etc...
+
+Above is explained how to do, additionally you can find a [[full detailed example here|Translate-Yadoms]].
 
 # Module translation
 For each module, the internationalization (also called i18n) resides in a "locales" folder.
@@ -49,5 +51,5 @@ fr.json :
 To check that your file is well syntaxed, you can use this pretty tool : http://jsonlint.com/
 
 ## i18n-check
-To check that your translation is up-to-date (no missing label, no obsolete label, etc...), you can use the tool i18n-check, developped for Yadoms, available in {Yadoms_source_code}/ideTools/i18n-check/i18n-check/bin/Release.
+To check that your translation is up-to-date (no missing label, no obsolete label, etc...), you can use the tool i18n-check, developed for Yadoms, available in {Yadoms_source_code}/ideTools/i18n-check/i18n-check/bin/Release.
 It's a Windows only tool.
