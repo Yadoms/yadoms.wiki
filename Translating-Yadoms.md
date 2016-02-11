@@ -2,7 +2,7 @@ Your language is not actually supported by Yadoms ? No problem, Yadoms was writt
 
 Yadoms is modular : the core is a module, each plugin is a module, each widget, etc...
 
-Above is explained how to do, additionally you can find a [[full detailed example here|Translate-Yadoms]].
+Below is explained how to do, additionally you can find a [[full detailed example here|Translate-Yadoms]].
 
 # Module translation
 For each module, the internationalization (also called i18n) resides in a "locales" folder.
