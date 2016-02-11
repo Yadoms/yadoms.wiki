@@ -59,4 +59,4 @@ If you want to add a full support of your language, you have to do the same for 
 
 Some others users are probably interested by your translation, so we encourage you to publish it :
 * The better way for us is that you post a pull-request on Github
-* If you are not aware of what is a pull-request, simply send all your new JSON files on [the forum](www.yadoms.com/forum/index.php).
+* If you are not aware of what is a pull-request, simply send all your new JSON files on [the forum](http://www.yadoms.com/forum/index.php).
