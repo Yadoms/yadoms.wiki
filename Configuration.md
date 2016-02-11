@@ -183,6 +183,14 @@ This field define the list of values that can be set to the parameter
 
 ####Optionnal fields
 
+#####Sort
+Allow to sort alphabetically the enumeration (sort on the values).
+If not defined, the enumeration combobox is sorted by key
+
+```json
+"sort" : "true"
+```
+
 #####Default Value
 
 The defaultValue field permit to set the default value of the parameter.
