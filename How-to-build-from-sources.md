@@ -16,6 +16,7 @@ Library | Required | Version
 ------------- | ------------- | -------------
 Boost  | X | 1.60
 Poco | X | 1.6.1-all (1.6.1 Complete edition)
+Protobuf | X | 2.5.0
 Swig | | 3.0.7
 Python | | 2.7
 
