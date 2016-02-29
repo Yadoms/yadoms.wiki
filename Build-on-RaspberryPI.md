@@ -75,6 +75,53 @@ Build Poco :
 ~~~~~~~~~~~~~~~
 
 
+Protobuf
+==================================
+
+First install some prerequisites :
+
+~~~~~~~~~~~~~~~
+    sudo apt-get install autoconf libtool
+~~~~~~~~~~~~~~~
+
+
+Download Protobuf on https://github.com/google/protobuf/releases/download
+Extract it
+
+~~~~~~~~~~~~~~~
+    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
+    tar xzf protobuf-2.6.1.tar.gz
+~~~~~~~~~~~~~~~
+
+Build Protobuf :
+
+~~~~~~~~~~~~~~~
+    cd protobuf-2.6.1
+    ./autogen.sh
+    ./configure
+    make
+~~~~~~~~~~~~~~~
+
+Install :
+
+~~~~~~~~~~~~~~~
+    sudo make install
+    sudo ldconfig
+~~~~~~~~~~~~~~~
+
+You can test installation :
+
+~~~~~~~~~~~~~~~
+    protoc --version
+~~~~~~~~~~~~~~~
+
+should answer :
+
+~~~~~~~~~~~~~~~
+    libprotoc 2.6.1
+~~~~~~~~~~~~~~~
+
+
 
 SWIG
 =====
