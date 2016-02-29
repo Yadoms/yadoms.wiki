@@ -18,8 +18,7 @@ Refer to the [[How to build from sources]] page to get official versions of depe
 Boost
 --------------------
 
-**Boost** : download and build Boost
-1. Go to boost.org,download boost and extract it.
+Go to [boost.org](http://www.boost.org), download boost and extract it.
 
 ~~~~~~~~~~~~
 bootstrap.bat
@@ -49,9 +48,7 @@ set(OPENSSL_ROOT_DIR "C:/OpenSSL")
 Poco
 ----------------------
 
-**Poco** : download and build poco (**complete edition**)
-
-Go to http://pocoproject.org/ ,download the complete edition and extract it.
+Go to http://pocoproject.org/ , download the complete edition and extract it.
 
 Edit the file named "components". Erase all lines and write only those ones:
 
@@ -89,6 +86,43 @@ There are two ways to do it:
 
 1. Either : create the POCO_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
+
+
+Protobuf
+----------------------
+
+Download ProtoBuf sources here : [[https://developers.google.com/protocol-buffers/docs/downloads]]
+
+Unzip it
+
+Got to vsprojects folder and open protobuf.sln with your Visual Studio version (convert if necessary).
+Depending on your Visual Studio versions, it should be necessary to do these operations to make build Protobuf (also to avoid warning when linking Yadoms) :
+- Select all projects (in solution explorer window) for Debug configuration
+- In project properties, set "Configuration Properties / C/C++ / General / Debug Information Format" to "Program database (/Zi)"
+- Select all configurations
+- Set "General / Intermediate Directory" to "$(OutDir)$(ProjectName)\"
+Build the Debug and Release configurations.
+
+Then, our cmake needs to know the PROTOBUF_ROOT folder. 
+There are two ways to do it:
+
+1. Either : create the PROTOBUF_ROOT environment variable 
+2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(PROTOBUF_ROOT "D:/dev/protobuf-2.6.1")
+
+
+Python (optional, needed by python script interpreter)
+-----------------------------
+
+1. Download the latest 2.7.x version of python (2.7.11 at the document redaction)
+https://www.python.org/downloads/
+
+2. Install python
+
+3. Tell Yadoms where to find python setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+~~~~~~~~~~~~~~~
+#set(PYTHON_ROOT "C:\Python27\")
+~~~~~~~~~~~~~~~
+
 
 Python (optional, needed by python script interpreter)
 -----------------------------
