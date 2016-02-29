@@ -41,10 +41,10 @@ For Debian Jessie (using g++ >= v4.9)
 ~~~~~~~~~~~~~~~
 
 
-For raspbian Wheezy or other distros on which you have installed g++ v4.9, then build boost specifying g++ version
+For raspbian Wheezy or other distros on which you have installed g++ v4.8, then build boost specifying g++ version
 
 ~~~~~~~~~~~~~~~
-	./b2 toolset=gcc-4.9 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
 ~~~~~~~~~~~~~~~
 
 Poco
