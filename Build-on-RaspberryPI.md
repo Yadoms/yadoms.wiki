@@ -10,7 +10,7 @@ Install g++ (not necessary on debian Jessie)
 The debian wheezy comes with an older g++ version, so you probably need to install a new one
 
 ~~~~~~~~~~~~~~~
-    sudo apt-get install gcc-4.9 g++-4.9
+    sudo apt-get install gcc-4.8 g++-4.8
 ~~~~~~~~~~~~~~~
 
 
