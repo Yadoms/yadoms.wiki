@@ -230,6 +230,11 @@ Set the Poco root configuration (replace x.y.z by current version)
     set(POCO_ROOT "/home/pi/poco-x.y.z-all")
 ~~~~~~~~~~~~~~~
 
+Set the Protobuf root configuration (replace x.y.z by current version)
+~~~~~~~~~~~~~~~
+    set(PROTOBUF_ROOT "/home/pi/protobuf-x.y.z")
+~~~~~~~~~~~~~~~
+
 If needed, set the Gammu root configuration (replace x.y.z by current version)
 ~~~~~~~~~~~~~~~
     set(GAMMU_USE_PKGCONFIG OFF)
