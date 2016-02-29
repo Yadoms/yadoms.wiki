@@ -64,6 +64,11 @@ Either install it from your software center, or install it manually
     make
 ~~~~~~~~~~~~~~~
 
+Protobuf
+==================================
+
+Protobuf is already installed on the system, so there is nothing special to do here.
+
 
 libudev
 =====================================
