@@ -1,8 +1,8 @@
-Before developping Yadoms, you have to know some things :
+Before developing Yadoms, you have to know some things :
 
 [[Coding rules]]
 
-[[Versionning]]
+[[Versioning]]
 
 [[Web development]]
 
@@ -10,7 +10,7 @@ Before developping Yadoms, you have to know some things :
 
 [[Widget development]]
 
-[[Unit Tests]]
+[[Tests]]
 
 [[Configuration]]
 
