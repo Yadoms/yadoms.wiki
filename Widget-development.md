@@ -264,7 +264,7 @@ This folder contains all locales files to translate your widget. The default man
 
 # Documentation
 
-[[Sarting the developement of a new widget]]
+[[Starting the development of a new widget|Starting-a-new-widget]]
 
 [[Let's code !]]
 
