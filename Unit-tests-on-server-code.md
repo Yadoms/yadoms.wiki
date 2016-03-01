@@ -6,7 +6,7 @@ Unit Tests are develop with the Boost Unit Test Framework.
 Generate tests
 --------------
 
-The root directory is the following /trunk/tests/
+The root directory is the following /trunk/tests/unit/
 
 the structure is the following:
 - sources : all sources of tests
