@@ -4,5 +4,5 @@ Feel free to add as many tests as you want !
 
 [[User tests]]
 
-[[Unit tests on C++ code]]
+[[Unit tests on server code]]
 
