@@ -9,6 +9,10 @@
 
 * [[Developping Yadoms]]
     * [[Coding rules]]
+        * [[Formatting]]
+        * [[Header-files]]
+        * [[Classes]]
+        * [[Enums]]
     * [[Versionning]]
     * [[Web development]]
     * [[Plugin development]]
