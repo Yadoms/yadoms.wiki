@@ -1,0 +1,43 @@
+
+User tests are perform using [Selenium](http://www.seleniumhq.org/) and are written in Python (Python 2.7 must be installed).
+
+# Install test framework
+
+To install the required Python module, 2 methods are available :
+
+### Easiest method
+In a console, type :
+
+```bash
+   python -m pip install selenium psutil
+```
+   
+### Alternative method
+If first method doesn't work (behind proxy for example), you can download modules (from the https://pypi.python.org/pypi site) as .whl files, and install manually.
+For each module, type in a console :
+
+```bash
+   python -m pip install {Path_to_downloaded_file}\{Module_to_install}.whl
+```
+
+
+# Run tests
+
+First you need to be into the root of user tests :
+
+```bash
+   cd {Yadoms_trunk_path}\tests\user
+```
+
+   
+To run all tests :
+```bash
+   python -m unittest discover
+```
+   
+To run tests of a specific module :
+```bash
+   python -m dashboard.automation.testCreateRule
+```
+
+(add -v to have more information about test running)
