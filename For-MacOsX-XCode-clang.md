@@ -107,6 +107,8 @@ Extract downloaded package
     cd cmake_build
     cmake ..
     make
+    cmake -DCMAKE_BUILD_TYPE=DEBUG ..
+    make
     mkdir -p ../lib/Darwin/x86_64
     cp lib/* ../lib/Darwin/x86_64/
 ~~~~~~~~~~~~~~~
