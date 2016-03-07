@@ -21,7 +21,12 @@ After the checkout operation, you have to generate makefiles with following batc
 
 Generate tests with Visual Studio by opening the project into the "projects" directory, or enter the "make" command into linux or Raspberry.
 
-The execution file will be find into the "builds" directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command "yadomsTests.exe" or "./yadomsTests" under Linux.
+Run tests
+--------------
+
+The execution file will be into the "builds" directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command "yadomsTests.exe" or "./yadomsTests" under Linux.
+
+To debug tests under Windows/VisualStudio, set "YadomsTests" as startup project, and working directory as '${TargetDir}' (Properties of "YadomsTests" project, Debugging section).
 
 How to Add a Test
 -----------------
