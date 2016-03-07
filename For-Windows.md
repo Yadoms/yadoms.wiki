@@ -101,11 +101,13 @@ Depending on your Visual Studio versions, it should be necessary to do these ope
 - In project properties, set "Configuration Properties / C/C++ / General / Debug Information Format" to "Program database (/Zi)"
 - Select all configurations
 - Set "General / Intermediate Directory" to "$(OutDir)$(ProjectName)\"
-Build the Debug and Release configurations.
 - Prefix "Configuration Properties / C/C++ / Preprocessor / Preprocessor Definitions" with <br>
 `_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;`<br>
 So it becomes<br>
 `_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;<different options>`<br>
+
+Build the Debug and Release configurations.
+
 Then, our cmake needs to know the PROTOBUF_ROOT folder. 
 There are two ways to do it:
 
