@@ -102,13 +102,15 @@ Depending on your Visual Studio versions, it should be necessary to do these ope
 - Select all configurations
 - Set "General / Intermediate Directory" to "$(OutDir)$(ProjectName)\"
 Build the Debug and Release configurations.
-
+- Prefix "Configuration Properties / C/C++ / Preprocessor / Preprocessor Definitions" with <br>
+`_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;`<br>
+So it becomes<br>
+`_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;<different options>`<br>
 Then, our cmake needs to know the PROTOBUF_ROOT folder. 
 There are two ways to do it:
 
 1. Either : create the PROTOBUF_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(PROTOBUF_ROOT "D:/dev/protobuf-2.6.1")
-
 
 Python (optional, needed by python script interpreter)
 -----------------------------
