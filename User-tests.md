@@ -23,7 +23,7 @@ For each module, type in a console :
 ```
 
 
-## linux
+## Linux
 
 Install the required Python module :
 
@@ -36,7 +36,7 @@ Install the required Python module :
 
 # Run tests
 
-First you need to be into the root of user tests :
+First you need to be in the user tests root folder :
 
 ```bash
    cd {Yadoms_trunk_path}\tests\user
