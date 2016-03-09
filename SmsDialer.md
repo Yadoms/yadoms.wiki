@@ -4,7 +4,7 @@ The aim of this plugin is to provide a cheap mean to send/receive SMS with Yadom
 
 #Features
 
-To support many phones, this plugin is based on the [Gammu library](http://fr.wammu.eu/gammu/).
+To support many phones, this plugin is based on the [Gammu library](http://fr.wammu.eu/gammu/) (v1.34 minimum).
 It is able to :
 
 * send notifications in SMS.
@@ -16,7 +16,7 @@ To build SmsDialer, you first need to build Gammu, then add the Gammu path to yo
 
 ## Build Gammu under Windows
 
-Download Gammu, unzip it and open a console in the Gammu folder :
+[Download Gammu](http://fr.wammu.eu/download/gammu/source/), unzip it and open a console in the Gammu folder :
 ```
 cmake CMakeLists.txt
 ```
@@ -26,7 +26,8 @@ Then open Gammu.sln with Visual Studio, and build the solution (for the Debug an
 ## Build Gammu under linux
 
 Tested on Ubuntu and Raspberry-Pi.
-Download the Gammu library (see above), and extract it. Go to gammu folder, create target dir :
+
+[Download Gammu](http://fr.wammu.eu/download/gammu/source/), and extract it. Go to gammu folder, create target dir :
 ```
    mkdir build
    cd build
