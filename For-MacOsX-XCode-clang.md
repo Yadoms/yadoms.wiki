@@ -120,9 +120,20 @@ In case cmake is not defined in the path (line 4), you can use the full path whe
     make
 ~~~~~~~~~~~~~~~
 
+Protobuf
+=============
 
+Download from github https://github.com/google/protobuf/releases/tag
 
+Extract, build and install it
 
+~~~~~~~~~~~~~~~
+tar xzf protobuf-2.6.1.tar.gz
+cd protobuf-2.6.1
+./configure
+make
+sudo make install
+~~~~~~~~~~~~~~~
 
 ## Yadoms ##
 
