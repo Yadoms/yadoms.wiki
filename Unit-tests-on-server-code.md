@@ -11,7 +11,7 @@ The just add ```--with-test``` to b2 command line
 Example for Windows :
 
 ~~~~~~
-b2.exe --wtih-test --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+b2.exe --with-test --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
 ~~~~~~~
 
 
