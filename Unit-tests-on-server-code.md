@@ -3,6 +3,18 @@ Preamble
 
 Unit Tests are develop with the Boost Unit Test Framework.
 
+The the unit test boost libray must be build.
+Follow the Boost build procedure from [[How-to-build-from-sources]]
+
+The just add ```--with-test``` to b2 command line
+
+Example for Windows :
+
+~~~~~~
+b2.exe --wtih-test --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+~~~~~~~
+
+
 Generate tests
 --------------
 
