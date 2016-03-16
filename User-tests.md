@@ -11,7 +11,7 @@ To install the required Python module, 2 methods are available :
 In a console, type :
 
 ```bash
-   python -m pip install selenium psutil
+   python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting
 ```
 
 ### Alternative method
@@ -30,7 +30,7 @@ Install the required Python module :
 ```bash
    sudo apt-get install python-setuptools
    sudo easy_install pip
-   sudo python -m pip install selenium psutil
+   sudo python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting
 ```
 
 
@@ -39,16 +39,16 @@ Install the required Python module :
 First you need to be in the user tests root folder :
 
 ```bash
-   cd {Yadoms_trunk_path}\tests\user
+   cd {Yadoms_trunk_path}/tests/user
 ```
 
    
-To run all tests :
+To run the full tests suite (results are given in `report` sub-folder):
 ```bash
-   python -m unittest discover
+   python -m suite-html
 ```
    
-To run tests of a specific module :
+To run a specific test :
 ```bash
    python -m dashboard.automation.testCreateRule
 ```
