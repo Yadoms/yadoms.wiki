@@ -114,19 +114,6 @@ There are two ways to do it:
 1. Either : create the PROTOBUF_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(PROTOBUF_ROOT "D:/dev/protobuf-2.6.1")
 
-Python (optional, needed by python script interpreter)
------------------------------
-
-1. Download the latest 2.7.x version of python (2.7.11 at the document redaction)
-https://www.python.org/downloads/
-
-2. Install python
-
-3. Tell Yadoms where to find python setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
-~~~~~~~~~~~~~~~
-#set(PYTHON_ROOT "C:\Python27\")
-~~~~~~~~~~~~~~~
-
 
 Python (optional, needed by python script interpreter)
 -----------------------------
