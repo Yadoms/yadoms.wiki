@@ -70,7 +70,7 @@ Protobuf
 Protobuf compiler is already installed on the system, but we need the library :
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install libprotoc-dev
+	sudo apt-get install libprotoc-dev protobuf-compiler
 ~~~~~~~~~~~~~~~
 
 
