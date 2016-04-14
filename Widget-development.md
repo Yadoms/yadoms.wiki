@@ -196,6 +196,33 @@ the following example will display "time" variable into text attribute and set v
 ```
 For more information refer to knockout-js documentation at [http://knockoutjs.com/documentation/observables.html](http://knockoutjs.com/documentation/observables.html)
 
+Your view is contained in a <div> that have following css attributes:
+
+```css
+.panel-widget-body {
+    padding: 0;
+    overflow: hidden;
+    flex: 1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+```
+CSS flex has been used to help your to make your widget flexible to resize. Use as much as possible flex and relative size to help your widget to be resized.
+
+To make resize easier, you can use "textfit" class in your text fields. This class indicates that the text font must be changed to fit the container. With that class, your text will grow when your widget will be resized.
+
+```html
+<div class="time-field textfit" data-bind="text: time"></div>
+```
+
+If your text field can't be fitted to its parent (ie for a inline element), you can use "textfit textfit-in parent" class to indicate to take the parent height and width and not the current element
+
+```html
+<i class="textfit textfit-in-parent" data-bind="css: conditionClass"></i>
+```
+
 ## 3. viewModel.js
 
 This javascript file contains the viewModel of your widget. This viewmodel contains all computing that allows to display values on widget.
@@ -209,30 +236,25 @@ widgetViewModelCtor =
  * Create a ViewModel
  * @constructor
  */
-function WidgetViewModel() {
+function widgetViewModel() {
     /**
      * Observable data
      */
     var self = this;
     this.time = ko.observable("00:00");
-
-    this.timeFontSize = ko.observable("1.5em");
-    this.timeFontSizeCSS = ko.computed(function () {
-        return { "font-size": self.timeFontSize() };
-    }, this);
-
-    /**
-     * Widget identifier
-     */
-    this.widget = null;
+    this.date = ko.observable("");
 
     /**
      * Initialization method
      * @param widget widget class object
      */
-    this.initialize = function (widget) {
-        this.widget = widget;
-        var target = this;
+    this.initialize = function () {
+        var self = this;
+
+    //toolbar API initialization
+    self.widgetApi.toolbar({
+            activated: false
+        });
         /* Custom code here */
     };
 
@@ -240,8 +262,8 @@ function WidgetViewModel() {
     * Callback for a resized event
     */
     this.resized = function () {
-        var width = this.widget.width();
-        var height = this.widget.height();
+        var width = this.widget.getWidth();
+        var height = this.widget.getHeight();
         
         /* Custom code here */
     };
@@ -252,7 +274,7 @@ function WidgetViewModel() {
     this.configurationChanged = function () {
         var self = this;
 
-    if ((isNullOrUndefined(this.widget)) || (isNullOrUndefinedOrEmpty(this.widget.configuration)))
+    if ((isNullOrUndefined(self.widget)) || (isNullOrUndefinedOrEmpty(self.widget.configuration)))
         return;
 
         /* Custom code here */
@@ -272,8 +294,10 @@ function WidgetViewModel() {
 
 ```
 
-This empty skeleton of widget is a class that contains mandatory methods:
-* **initialize(widget)**: This method is called when widget has been created onto the page and must be initialized. The parameter contains the instance of the widget onto the page. It must be saved to be reused all along the life of the widget.
+This empty skeleton of widget is a class that contains a mandatory method:
+* **initialize()**: This method is called when widget has been created onto the page and must be initialized. The widget object is accessible from "this.widget" member.
+
+It also contains optionnal methods:
 
 * **resized()**: This method is called when the widget has been ended resized. It is also called during the widget creation.
 
@@ -281,13 +305,47 @@ This empty skeleton of widget is a class that contains mandatory methods:
 
 * **onNewAcquisition(keywordId, data)**: This method is called when a registered keyword has generated a new data. To see how to register a keyword, see Widget Api below.
 
+All of these methods must return immediately. If they contains deffered treatment they must return a promise. If this object is returned, the Application will wait for the end of the promise to continue running the widget.
+
+```javascript
+       /**
+        * Initialization method
+        */
+       this.initialize = function () {
+
+           var self = this;
+           var d = new $.Deferred();
+
+           self.widgetApi.loadLibrary([
+               "libs/highstock/js/highstock.js",
+               "libs/highstock/js/highcharts-more.js",
+               "libs/highstock/js/modules/exporting.js",
+               "libs/highcharts-export-clientside/js/highcharts-export-clientside.min.js"
+           ]).done(function () {
+
+               //toolbar initilization
+               self.widgetApi.toolbar({
+                   activated: true,
+                   displayTitle: true,
+               });
+
+               /* Custom code here */
+
+               //resolve promise
+               d.resolve();
+           });
+           //returns the promise
+           return d.promise();
+       };
+```
+
 ## 4. widget.css
 
-This stylesheet must be included by your view using
-```html
-<link href="widgets/clock/widget.css" rel="stylesheet">
-```
-This stylesheet contains all style information you need into your widget. To prevent from having same common names like "value" or something else into your class, all your css attributes must be prefixed with the class of your widget name. **Do not use id attributes in your html code. Your widget can be instanciated more than once and your css update won't work.**
+This stylesheet is automatically loaded for your widget
+
+This stylesheet contains all style information you need into your widget. To prevent from having same common names like "value" or something else into your class, all your css must be prefixed with a class named widget-[your widget name].
+
+ **Do not use id attributes in your html code. Your widget can be instanciated more than once and your css update won't work.**
 
 ```css
 .widget-clock .time-field {
@@ -318,7 +376,69 @@ This folder contains all locales files to translate your widget. The default man
 
 ## Widget API
 
-## Toolbar API
+This API help you to develop your widget.
+The widget API is accessible from "this.widgetApi" member.
+Here is the list of all method avalable in the API
+
+### find(selector)
+This method is equivalent to jquery find() method ([https://api.jquery.com/find/](https://api.jquery.com/find/)) but look only in your widget instance. 
+The query is faster and only matching selector in the current instance of your widget will be returned.
+
+### getKeywordInformation(keywordId)
+This method asks for all information about the keyword. The method returns a promise. 
+
+```javascript
+    //we get the unit of the keyword
+    self.widgetApi.getKeywordInformation(self.widget.configuration.device.keywordId)
+    .done(function (keyword) {
+        self.unit($.t(keyword.units));
+    });
+```
+
+###registerKeywordAcquisitions(keywordIds)
+This method sets all keywords you want your widget will be notified for. the parameter could be an int or an array of int for many keywords.
+**This method must be used in configurationChanged() method because the keywords to listen may have changed after the user change the configuration.** So, before entering this method, the keywords to listen for this widget instance are cleared.
+
+```javascript
+    self.widgetApi.registerKeywordAcquisitions(device.content.source.keywordId);
+```
+
+###loadLibrary(libraryNames)
+This method allow you to load any javascript library file. Library files could be "standard" libraries (see in www/libs) directory of self embedded libraries in your widget directory.
+
+```javascript
+     /**
+      * Initialization method
+      * @param widget widget class object
+      */
+    this.initialize = function () {
+        var self = this;
+        var d = new $.Deferred();
+
+        self.widgetApi.loadLibrary([
+            "widgets/counter-display/lib/odometer-0.4.6/odometer.js"
+        ]).done(function () {
+                //we configure the toolbar
+                self.widgetApi.toolbar({
+                    activated: true,
+                    displayTitle: true,
+                    batteryItem: true
+                });
+                d.resolve();
+        });
+        return d.promise();
+    };
+```
+
+###loadCss
+
+###toolbar
+
+###configureBatteryIcon
+
+###fitText
+
+###notify
 
 # Documentation
 
