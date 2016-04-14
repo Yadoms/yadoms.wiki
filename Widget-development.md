@@ -84,11 +84,13 @@ The dimensions of the view are computed following formulas:
 * With toolbar:
 
 > width = (blockSize * 100) - 5
+
 > height = (blockSize * 100) - 30
 
 * Without toolbar:
 
 > width = (blockSize * 100) - 5
+
 > height = (blockSize * 100) - 5
 
 Here is a recapitulative of size applyed on most used dimensions
@@ -136,6 +138,53 @@ Here is a recapitulative of size applyed on most used dimensions
     <td>195 x 370</td>
     <td>295 x 370</td>
     <td>395 x 370</td>
+  </tr>
+</table>
+
+
+* With toolbar 
+
+<table>
+  <tr>
+    <td></td>
+    <td colspan = 5>Width of widget</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td></td>
+    <td>1 block</td>
+    <td>2 blocks</td>
+    <td>3 blocks</td>
+    <td>4 blocks</td>
+  </tr>
+  <tr>
+    <td rowspan = 4>Height of widget</td>
+    <td>1 block</td>
+    <td>95 x 95</td>
+    <td>195 x 95</td>
+    <td>295 x 95</td>
+    <td>395 x 95</td>
+  </tr>
+  <tr>
+    <td>2 blocks</td>
+    <td>95 x 195</td>
+    <td>195 x 195</td>
+    <td>295 x 195</td>
+    <td>395 x 195</td>
+  </tr>
+  <tr>
+    <td>3 blocks</td>
+    <td>95 x 295</td>
+    <td>195 x 295</td>
+    <td>295 x 295</td>
+    <td>395 x 295</td>
+  </tr>
+  <tr>
+    <td>4 blocks</td>
+    <td>95 x 395</td>
+    <td>195 x 395</td>
+    <td>295 x 395</td>
+    <td>395 x 395</td>
   </tr>
 </table>
 
