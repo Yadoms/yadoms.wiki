@@ -28,6 +28,7 @@ This file contains many information about your widget
 	"author": "yadoms team",
 	"url": "http://www.yadoms.com/wiki/widgets/numeric-display.html",
 	"credits": "",
+        "hasTitle": true,
 	"dimensions": {
 		"min": {
 			"x": 1,
@@ -53,6 +54,7 @@ This file contains many information about your widget
 * author: You !
 * url: Url of your documentation or your widget page
 * credits: contains credits informations about used libraries, etc.
+* hasTitle: indicates if the user could define a tiltle to the widget in the configuration (default: false)
 * dimensions: This section contains all dimensions information. All dimensions are in blocks units
   * min: It contains x and y min dimension of your widget. By default, min dimensions are 1 x 1 blocks
   * max: It contains x and y max dimension of your widget. By default, max dimensions are not constraint
@@ -69,7 +71,7 @@ A widget has two main parts.
 * The header display widget title set by user in configuration and display a toolbar. This toolbar is specified by widget's code.
 * The main area where your view will be put in.
 
-The size of widgets are based on blocks. One block size is 100px.
+The size of widgets are based on blocks. One block size is around 100px. Your widget dimension is constrained on block size (ie: min 1 by 1 and max 2 by 3)
 
 ![](images/widget-details2.png)
 
@@ -79,12 +81,19 @@ But your view will don't make exactly a multiple of 100 size. You have to take i
 
 The dimensions of the view are computed following formulas:
 
-> width = (blockSize * 100) - 7
+* With toolbar:
 
+> width = (blockSize * 100) - 5
+> height = (blockSize * 100) - 30
 
-> height = (blockSize * 100) - 32 + ((blockSize - 1) * 5)
+* Without toolbar:
+
+> width = (blockSize * 100) - 5
+> height = (blockSize * 100) - 5
 
 Here is a recapitulative of size applyed on most used dimensions
+
+* With toolbar 
 
 <table>
   <tr>
@@ -102,31 +111,31 @@ Here is a recapitulative of size applyed on most used dimensions
   <tr>
     <td rowspan = 4>Height of widget</td>
     <td>1 block</td>
-    <td>93 x 68</td>
-    <td>193 x 68</td>
-    <td>293 x 68</td>
-    <td>393 x 68</td>
+    <td>95 x 70</td>
+    <td>195 x 70</td>
+    <td>295 x 70</td>
+    <td>395 x 70</td>
   </tr>
   <tr>
     <td>2 blocks</td>
-    <td>93 x 173</td>
-    <td>193 x 173</td>
-    <td>293 x 173</td>
-    <td>393 x 173</td>
+    <td>95 x 170</td>
+    <td>195 x 170</td>
+    <td>295 x 170</td>
+    <td>395 x 170</td>
   </tr>
   <tr>
     <td>3 blocks</td>
-    <td>93 x 278</td>
-    <td>193 x 278</td>
-    <td>293 x 278</td>
-    <td>393 x 278</td>
+    <td>95 x 270</td>
+    <td>195 x 270</td>
+    <td>295 x 270</td>
+    <td>395 x 270</td>
   </tr>
   <tr>
     <td>4 blocks</td>
-    <td>93 x 353</td>
-    <td>193 x 353</td>
-    <td>293 x 353</td>
-    <td>393 x 353</td>
+    <td>95 x 370</td>
+    <td>195 x 370</td>
+    <td>295 x 370</td>
+    <td>395 x 370</td>
   </tr>
 </table>
 
