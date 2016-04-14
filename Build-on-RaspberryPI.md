@@ -1,8 +1,8 @@
-Encure your SD card is at least 8GB or you'll can't build yadoms.
+Ensure your SD card is at least 16GB or you'll can't build yadoms.
 
 Make sure you have g++ installed (4.7 minimum).
 This page assumes you use a Raspian distribution.
-Refer to the [How to build from sources] page to get official versions of dependancies.
+Refer to the [[How to build from sources|How-to-build-from-sources]] page to get official versions of dependancies.
 
 Install g++ (not necessary on debian Jessie)
 ==================================
@@ -10,7 +10,7 @@ Install g++ (not necessary on debian Jessie)
 The debian wheezy comes with an older g++ version, so you probably need to install a new one
 
 ~~~~~~~~~~~~~~~
-    sudo apt-get install gcc-4.9 g++-4.9
+    sudo apt-get install gcc-4.8 g++-4.8
 ~~~~~~~~~~~~~~~
 
 
@@ -41,10 +41,10 @@ For Debian Jessie (using g++ >= v4.9)
 ~~~~~~~~~~~~~~~
 
 
-For raspbian Wheezy or other distros on which you have installed g++ v4.9, then build boost specifying g++ version
+For raspbian Wheezy or other distros on which you have installed g++ v4.8, then build boost specifying g++ version
 
 ~~~~~~~~~~~~~~~
-	./b2 toolset=gcc-4.9 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
 ~~~~~~~~~~~~~~~
 
 Poco
@@ -72,6 +72,53 @@ Build Poco :
 	cd poco-1.6.1-all
     ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
     make
+~~~~~~~~~~~~~~~
+
+
+Protobuf
+==================================
+
+First install some prerequisites :
+
+~~~~~~~~~~~~~~~
+    sudo apt-get install autoconf libtool
+~~~~~~~~~~~~~~~
+
+
+Download Protobuf on https://github.com/google/protobuf/releases/download
+Extract it
+
+~~~~~~~~~~~~~~~
+    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
+    tar xzf protobuf-2.6.1.tar.gz
+~~~~~~~~~~~~~~~
+
+Build Protobuf :
+
+~~~~~~~~~~~~~~~
+    cd protobuf-2.6.1
+    ./autogen.sh
+    ./configure
+    make
+~~~~~~~~~~~~~~~
+
+Install :
+
+~~~~~~~~~~~~~~~
+    sudo make install
+    sudo ldconfig
+~~~~~~~~~~~~~~~
+
+You can test installation :
+
+~~~~~~~~~~~~~~~
+    protoc --version
+~~~~~~~~~~~~~~~
+
+should answer :
+
+~~~~~~~~~~~~~~~
+    libprotoc 2.6.1
 ~~~~~~~~~~~~~~~
 
 
@@ -181,6 +228,11 @@ Set the Boost root configuration (replace x_yy_z by current version)
 Set the Poco root configuration (replace x.y.z by current version)
 ~~~~~~~~~~~~~~~
     set(POCO_ROOT "/home/pi/poco-x.y.z-all")
+~~~~~~~~~~~~~~~
+
+Set the Protobuf root configuration (replace x.y.z by current version)
+~~~~~~~~~~~~~~~
+    set(PROTOBUF_ROOT "/home/pi/protobuf-x.y.z")
 ~~~~~~~~~~~~~~~
 
 If needed, set the Gammu root configuration (replace x.y.z by current version)

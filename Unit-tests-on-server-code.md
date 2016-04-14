@@ -3,10 +3,22 @@ Preamble
 
 Unit Tests are develop with the Boost Unit Test Framework.
 
+The the unit test boost libray must be build.
+Follow the Boost build procedure from [[How-to-build-from-sources]]
+
+The just add ```--with-test``` to b2 command line
+
+Example for Windows :
+
+~~~~~~
+b2.exe --with-test --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+~~~~~~~
+
+
 Generate tests
 --------------
 
-The root directory is the following /trunk/tests/
+The root directory is the following /trunk/tests/unit/
 
 the structure is the following:
 - sources : all sources of tests
@@ -21,7 +33,12 @@ After the checkout operation, you have to generate makefiles with following batc
 
 Generate tests with Visual Studio by opening the project into the "projects" directory, or enter the "make" command into linux or Raspberry.
 
-The execution file will be find into the "builds" directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command "yadomsTests.exe" or "./yadomsTests" under Linux.
+Run tests
+--------------
+
+The execution file will be into the "builds" directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command "yadomsTests.exe" or "./yadomsTests" under Linux.
+
+To debug tests under Windows/VisualStudio, set "YadomsTests" as startup project, and working directory as '${TargetDir}' (Properties of "YadomsTests" project, Debugging section).
 
 How to Add a Test
 -----------------

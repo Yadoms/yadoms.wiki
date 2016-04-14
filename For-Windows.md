@@ -9,16 +9,16 @@ Tool  | Version
 
 Library | Installation/Compilation
 ------------- | -------------
-Boost  | BOOST_ROOT environment variable must point to boost path. Some libraries must be compiled, see cmake report
-Poco | POCO_ROOT environment variable must point to boost path. 
+Boost  | BOOST_ROOT environment variable must point to Boost path. Some libraries must be compiled, see Cmake report
+Poco | POCO_ROOT environment variable must point to Boost path. 
+Protobuf | PROTOBUF_ROOT environment variable must point to Protobuf path. 
 
-Refer to the [[How to build from sources]] page to get official versions of dependancies.
+Refer to the [[How to build from sources]] page to get official versions of dependencies.
 
 Boost
 --------------------
 
-**Boost** : download and build Boost
-1. Go to boost.org,download boost and extract it.
+Go to [boost.org](http://www.boost.org), download boost and extract it.
 
 ~~~~~~~~~~~~
 bootstrap.bat
@@ -48,9 +48,7 @@ set(OPENSSL_ROOT_DIR "C:/OpenSSL")
 Poco
 ----------------------
 
-**Poco** : download and build poco (**complete edition**)
-
-Go to http://pocoproject.org/ ,download the complete edition and extract it.
+Go to http://pocoproject.org/ , download the complete edition and extract it.
 
 Edit the file named "components". Erase all lines and write only those ones:
 
@@ -88,6 +86,34 @@ There are two ways to do it:
 
 1. Either : create the POCO_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
+
+
+Protobuf
+----------------------
+
+Download ProtoBuf sources here : [[https://developers.google.com/protocol-buffers/docs/downloads]]
+
+Unzip it
+
+Got to vsprojects folder and open protobuf.sln with your Visual Studio version (convert if necessary).
+Depending on your Visual Studio versions, it should be necessary to do these operations to make build Protobuf (also to avoid warning when linking Yadoms) :
+- Select all projects (in solution explorer window) for Debug configuration
+- In project properties, set "Configuration Properties / C/C++ / General / Debug Information Format" to "Program database (/Zi)"
+- Select all configurations
+- Set "General / Intermediate Directory" to "$(OutDir)$(ProjectName)\"
+- Prefix "Configuration Properties / C/C++ / Preprocessor / Preprocessor Definitions" with <br>
+`_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;`<br>
+So it becomes<br>
+`_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS=1;<different options>`<br>
+
+Build the Debug and Release configurations.
+
+Then, our cmake needs to know the PROTOBUF_ROOT folder. 
+There are two ways to do it:
+
+1. Either : create the PROTOBUF_ROOT environment variable 
+2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(PROTOBUF_ROOT "D:/dev/protobuf-2.6.1")
+
 
 Python (optional, needed by python script interpreter)
 -----------------------------

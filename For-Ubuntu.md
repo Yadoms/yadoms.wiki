@@ -64,6 +64,16 @@ Either install it from your software center, or install it manually
     make
 ~~~~~~~~~~~~~~~
 
+Protobuf
+==================================
+
+Protobuf compiler is already installed on the system, but we need the library :
+
+~~~~~~~~~~~~~~~
+	sudo apt-get install libprotoc-dev protobuf-compiler
+~~~~~~~~~~~~~~~
+
+
 
 libudev
 =====================================
