@@ -258,6 +258,14 @@ Build Yadoms
 	cd projects
 	make
 ~~~~~~~~~~~~~~~
+
+Important, if you are using a RaspberriPI 2 or more (with multi cores), you can increase the build speed by using `-j2` commutator
+
+~~~~~~~~~~~~~~~
+        make -j2
+~~~~~~~~~~~~~~~
+
+
 Wait (about 4 or 5 hours)
 
 Run Yadoms
