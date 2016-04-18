@@ -430,9 +430,92 @@ This method allow you to load any javascript library file. Library files could b
     };
 ```
 
-###loadCss
+###loadCss(cssFiles)
+This method allow you to load any style css file. Css files must be embedded into your widget directory.
 
-###toolbar
+```javascript
+     /**
+      * Initialization method
+      * @param widget widget class object
+      */
+    this.initialize = function () {
+        var self = this;
+        var d = new $.Deferred();
+
+        self.widgetApi.loadCss([
+            ""widgets/counter-display/lib/odometer-0.4.6/themes/odometer-theme-car.css""
+        ]).done(function () {
+                //we configure the toolbar
+                self.widgetApi.toolbar({
+                    activated: true,
+                    displayTitle: true,
+                    batteryItem: true
+                });
+                d.resolve();
+        });
+        return d.promise();
+    };
+```
+###toolbar(options)
+This method configure the toolbar of your widget. options is a json field that have following structure:
+
+```javascript
+var options = {
+    activated: true,
+    displayTitle: true,
+    items: [....],
+    batteryItem: true
+};
+```
+
+All items are optionnals.
++-------------------------+---------------+-------------+---------------+
+|                         | data type     | description | default value |
++-------------------------+---------------+-------------+---------------+
+|activated | boolean | Indicates if the toolbar is visible or not | false|
+|displayTitle| boolean | Indicates if the title is displayed or not | true |
+|items| array | Contains the list of items to display in the toolbar | [] |
+|batteryItem| boolean | Indicates if the standard battery icon is displayed or not (You must call configureBatteryIcon() method in your configurationChanged() method implementation | false |
++-------------------------+---------------+-------------+---------------+
+
+####Items
+This array contains whole items you want to see in your toolbar. There is two kinds of items: custom or separator.
+Separator item has no parameters and indicate the you just want to add a vertical separation between many other items.
+Custom item takes in parameter the html code you want to insert. To keep homogeneous widgets, you can use following css classes: 
+* widget-toolbar-button and widget-toolbar-pressed-button for buttons
+* widget-toolbar-element for text elements
+
+```javascript
+
+self.widgetApi.toolbar({
+                   activated: true,
+                   displayTitle: true,
+                   items: [
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"HOUR\"><span data-i18n=\"widgets/chart:navigator.hour\"/></div>" },
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"DAY\"><span data-i18n=\"widgets/chart:navigator.day\"/></div>"},
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"WEEK\"><span data-i18n=\"widgets/chart:navigator.week\"/></div>"},
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"MONTH\"><span data-i18n=\"widgets/chart:navigator.month\"/></div>"},
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"HALF_YEAR\"><span data-i18n=\"widgets/chart:navigator.half_year\"/></div>"},
+                   { custom: "<div class=\"widget-toolbar-button range-btn\" interval=\"YEAR\"><span data-i18n=\"widgets/chart:navigator.year\"/></div>" },
+                   { separator: ""},
+                   { custom: "<div class=\"widget-toolbar-button export-btn dropdown\">" +
+                                "<a id=\"chartExportMenu" + self.widget.id + "\" data-target=\"#\" class=\"widget-toolbar-button export-btn dropdown\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">" +
+                                    "<span class=\"fa fa-bars\"/>" +
+                                "</a>" +
+                                "<ul class=\"dropdown-menu\" aria-labelledby=\"chartExportMenu" + self.widget.id + "\">" +
+                                    "<li><span class=\"print-command\" data-i18n=\"widgets/chart:export.print\"></span></li>" +
+                                    "<li role=\"separator\" class=\"divider\"></li>" +
+                                    "<li><span class=\"export-command\" data-i18n=\"widgets/chart:export.png\" mime-type=\"image/png\"></span></li>" +
+                                    "<li><span class=\"export-command\" data-i18n=\"widgets/chart:export.jpeg\" mime-type=\"image/jpeg\"></span></li>" +
+                                    "<li><span class=\"export-command\" data-i18n=\"widgets/chart:export.svg\" mime-type=\"image/svg+xml\"></span></li>" +
+                                    "<li><span class=\"export-command\" data-i18n=\"widgets/chart:export.csv\" mime-type=\"text/csv\"></span></li>" +
+                                    "<li><span class=\"export-command\" data-i18n=\"widgets/chart:export.xls\" mime-type=\"application/vnd.ms-excel\"></span></li>" +
+                                "</ul>" +
+                             "</div>"
+                       }
+                   ]
+               });
+```
 
 ###configureBatteryIcon
 
