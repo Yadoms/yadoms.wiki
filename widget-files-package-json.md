@@ -31,8 +31,8 @@ This file contains many information about your widget
 }
 ```
 * type: typename of your widget
-* version: version of your widget. The versionning must follow [[Versionning]] process
-* releaseType: release type of your widget. The release type must follow [[Versionning]] process
+* version: version of your widget. The versionning must follow [[Versioning]] process
+* releaseType: release type of your widget. The release type must follow [[Versioning]] process
 * author: You !
 * url: Url of your documentation or your widget page
 * credits: contains credits informations about used libraries, etc.
