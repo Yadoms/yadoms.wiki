@@ -468,15 +468,14 @@ var options = {
 };
 ```
 
-All items are optionnals.
-+-------------------------+---------------+-------------+---------------+
-|                         | data type     | description | default value |
-+-------------------------+---------------+-------------+---------------+
+All fields are optionnals.
+
+| field                   | data type     | description | default value |
+|-------------------------|---------------|-------------|---------------|
 |activated | boolean | Indicates if the toolbar is visible or not | false|
 |displayTitle| boolean | Indicates if the title is displayed or not | true |
 |items| array | Contains the list of items to display in the toolbar | [] |
 |batteryItem| boolean | Indicates if the standard battery icon is displayed or not (You must call configureBatteryIcon() method in your configurationChanged() method implementation | false |
-+-------------------------+---------------+-------------+---------------+
 
 ####Items
 This array contains whole items you want to see in your toolbar. There is two kinds of items: custom or separator.
@@ -517,11 +516,27 @@ self.widgetApi.toolbar({
                });
 ```
 
-###configureBatteryIcon
+This code sample will generate following result
 
-###fitText
+![](images/widget-toolbar-preview.png)
 
-###notify
+###configureBatteryIcon(deviceId)
+**This method must be used in configurationChanged() method**
+It is used to tell which device could maybe contain a "battery" capacity. If this device has it, the widget Api will automatically grab it and display a battery icon of the top left of the toolbar. the battery icon depends on the real battery keyword value.
+
+###fitText()
+This method ask to the widget Api to re-compute the font size of each text element in your widget. This is done on each major changes of your widget, but if you have any timer or something else that could change text in your widget, you can call it manually using this method.
+
+###notify(message, gravity, timeout)
+This method is used to show a yadoms notification. A message is displayed with a gravity during a certain amount of time.
+Yadoms is using noty engine. More information about a noty can be found here: [http://ned.im/noty](http://ned.im/noty)
+*message: Text of the notification (mandatory). It could contains some html code in case of more complex noty
+
+*gravity: Gravity of the message (default: information). Values: "information", "alert", "success", "error", "warning", "confirm"
+
+*timeout: Timeout in ms of your notification. (default: 4s). It will automatically disappear after timeout. Use -1 to prevent timeout
+
+The method returns a noty object that you could use as is.
 
 # Documentation
 
