@@ -21,11 +21,11 @@ This API help you to develop your widget.
 The widget API is accessible from "this.widgetApi" member.
 Here is the list of all method avalable in the API
 
-### find(selector)
+* ### find(selector)
 This method is equivalent to jquery find() method ([https://api.jquery.com/find/](https://api.jquery.com/find/)) but look only in your widget instance. 
 The query is faster and only matching selector in the current instance of your widget will be returned.
 
-### getKeywordInformation(keywordId)
+* ### getKeywordInformation(keywordId)
 This method asks for all information about the keyword. The method returns a promise. 
 
 ```javascript
@@ -36,7 +36,7 @@ This method asks for all information about the keyword. The method returns a pro
     });
 ```
 
-###registerKeywordAcquisitions(keywordIds)
+* ###registerKeywordAcquisitions(keywordIds)
 This method sets all keywords you want your widget will be notified for. the parameter could be an int or an array of int for many keywords.
 **This method must be used in configurationChanged() method because the keywords to listen may have changed after the user change the configuration.** So, before entering this method, the keywords to listen for this widget instance are cleared.
 
@@ -44,7 +44,7 @@ This method sets all keywords you want your widget will be notified for. the par
     self.widgetApi.registerKeywordAcquisitions(device.content.source.keywordId);
 ```
 
-###loadLibrary(libraryNames)
+* ###loadLibrary(libraryNames)
 This method allow you to load any javascript library file. Library files could be "standard" libraries (see in www/libs) directory of self embedded libraries in your widget directory.
 
 ```javascript
@@ -71,7 +71,7 @@ This method allow you to load any javascript library file. Library files could b
     };
 ```
 
-###loadCss(cssFiles)
+* ###loadCss(cssFiles)
 This method allow you to load any style css file. Css files must be embedded into your widget directory.
 
 ```javascript
@@ -97,7 +97,7 @@ This method allow you to load any style css file. Css files must be embedded int
         return d.promise();
     };
 ```
-###toolbar(options)
+* ###toolbar(options)
 This method configure the toolbar of your widget. options is a json field that have following structure:
 
 ```javascript
@@ -161,14 +161,14 @@ This code sample will generate following result
 
 ![](images/widget-toolbar-preview.png)
 
-###configureBatteryIcon(deviceId)
+* ###configureBatteryIcon(deviceId)
 **This method must be used in configurationChanged() method**
 It is used to tell which device could maybe contain a "battery" capacity. If this device has it, the widget Api will automatically grab it and display a battery icon of the top left of the toolbar. the battery icon depends on the real battery keyword value.
 
-###fitText()
+* ###fitText()
 This method ask to the widget Api to re-compute the font size of each text element in your widget. This is done on each major changes of your widget, but if you have any timer or something else that could change text in your widget, you can call it manually using this method.
 
-###notify(message, gravity, timeout)
+* ###notify(message, gravity, timeout)
 This method is used to show a yadoms notification. A message is displayed with a gravity during a certain amount of time.
 Yadoms is using noty engine. More information about a noty can be found here: [http://ned.im/noty](http://ned.im/noty)
 *message: Text of the notification (mandatory). It could contains some html code in case of more complex noty
