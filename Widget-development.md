@@ -6,15 +6,13 @@ Widget is the link between user and yadoms using web interface. Using widget you
 
 Widget representation is based on knock MVVM pattern. You have to develop view and viewmodel and Yadoms finish the job!
 
-# Files
-
-A widget has following architecture:
-* package.json: This file describe your widget,
-* view.html: This file represents the view of your widget using knock out syntax,
-* viewModel.js: This file represent the viewmodel of your widget using knock out syntax,
-* widget.css: This file contains all stylesheet information,
-* preview.png: This file contains a little preview image of your widget,
-* locales folder: This folder contains all i18n files.
+     * [[Widget files]]
+            * [[package.json|widget-files-package-json]]
+            * [[view.html|widget-files-view-html]]
+            * [[viewModel.js|widget-files-view-model-js]]
+            * [[widget.css|widget-files-widget-css]]
+            * [[preview.png|widget-files-preview-png]]
+            * [[locales|widget-files-locales]]
 
 ## 1. package.json
 
