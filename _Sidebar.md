@@ -30,7 +30,6 @@
             * [[widget.css|widget-files-widget-css]]
             * [[preview.png|widget-files-preview-png]]
             * [[locales|widget-files-locales]]
-
         * [[Starting a new widget]]
     * [[Tests]]
         * [[User tests|User-tests]]
