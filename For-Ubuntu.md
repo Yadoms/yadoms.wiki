@@ -173,6 +173,14 @@ Build Yadoms
 	make
 ~~~~~~~~~~~~~~~
 
+
+Important, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator
+
+~~~~~~~~~~~~~~~
+        make -j2
+~~~~~~~~~~~~~~~
+
+
 Run Yadoms
 ----------------------------
 
