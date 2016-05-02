@@ -65,7 +65,8 @@ NetSSL_OpenSSL
 
 Note that Crypto and NetSSL_OpenSSL are optional, needed for mailSender plugin. In the case you want mailSender, install OpenSSL before Poco (see below).
 
-Save and close the file
+Save and close the file.
+
 Build Poco libraries by launching build_vs{XXX}.cmd ( {XXX} is the compiler version you want to use, build_vs120.cmd for VisualStudio 2013)
 
 
