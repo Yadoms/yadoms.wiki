@@ -67,12 +67,44 @@ Either install it from your software center, or install it manually
 Protobuf
 ==================================
 
-Protobuf compiler is already installed on the system, but we need the library :
+Protobuf compiler is already installed on the system, but its version is too old for us.
+To install newer version, we need first to uninstall the existing one :
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install libprotoc-dev protobuf-compiler
+	sudo apt-get purge libprotoc-dev protobuf-compiler
 ~~~~~~~~~~~~~~~
 
+Download and build Protobuf compiler :
+
+~~~~~~~~~~~~~~~
+	sudo apt-get install autoconf libtool
+	wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
+	tar -vxzf ./protobuf-2.6.1.tar.gz
+	cd protobuf-2.6.1
+	./autogen.sh
+	./configure
+	make
+	sudo make install
+~~~~~~~~~~~~~~~
+
+Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
+
+~~~~~~~~~~~~~~~
+	ln -s /usr/local/bin/protoc /usr/bin/protoc
+~~~~~~~~~~~~~~~
+
+Finish install and check installation :
+
+~~~~~~~~~~~~~~~
+	sudo ldconfig
+	protoc --version
+~~~~~~~~~~~~~~~
+
+Should echo :
+
+~~~~~~~~~~~~~~~
+libprotoc 2.6.1
+~~~~~~~~~~~~~~~
 
 
 libudev
