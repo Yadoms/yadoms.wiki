@@ -6,11 +6,7 @@ All plugins are describes below:
 
 [[FreeMobileSMS]]
 
-[[LinuxSystemInformation]]
-
 [[MegatecUps]]
-
-[[RaspberryPiSystemInformation]]
 
 [[Rfxcom]]
 
@@ -18,8 +14,8 @@ All plugins are describes below:
 
 [[SmsDialer]]
 
-[[WeatherUnderground]]
+[[SystemInformation]]
 
-[[WindowsSystemInformation]]
+[[WeatherUnderground]]
 
 [[Zwave]]
