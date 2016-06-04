@@ -40,7 +40,7 @@ download and build poco (**complete edition**)
 1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-    tar xzf poco-1.6.1-all.tar.gz
+    tar xzf poco-1.7.3-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 2. Install prerequisite
@@ -59,7 +59,7 @@ Either install it from your software center, or install it manually
 3. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
-    cd poco-1.6.1-all/
+    cd poco-1.7.3-all/
     ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page  --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
