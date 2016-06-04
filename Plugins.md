@@ -6,6 +6,8 @@ All plugins are describes below:
 
 [[FreeMobileSMS]]
 
+[[MailSender]]
+
 [[MegatecUps]]
 
 [[Rfxcom]]
