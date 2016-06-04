@@ -2,7 +2,7 @@
 
 Tool  | Version
 ------------- | -------------
-[CMake](http://www.cmake.org/)  | v3.2 and latest
+[CMake](http://www.cmake.org/)  | v3.2 and v3.3
 [Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12) or 2015 (v14)
 
 # Libraries needed
@@ -86,7 +86,7 @@ Then, our cmake needs to know the POCO_ROOT folder.
 There are two ways to do it:
 
 1. Either : create the POCO_ROOT environment variable 
-2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
+2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.7.3-all")
 
 
 Protobuf
