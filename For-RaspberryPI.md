@@ -4,12 +4,9 @@ There are two choice, either directly build on Raspberry PI, or cross compile ya
 
 [[Build on RaspberryPI]]
 
-[[Cross compile for raspberry PI]]
-
-
 Remote debugging
 =====================
 
-In case you want to debug directly on raspberry with using IDE such as Eclsipe:
+In case you want to debug directly on raspberry with using IDE such as Eclipse:
 
 [[Cross Remote Debug for Raspberry PI]]
