@@ -1,4 +1,4 @@
-All plugins are describes below:
+All plugins are described below:
 
 [[OneWire]]
 
