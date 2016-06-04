@@ -1,4 +1,4 @@
-All widgets are describes below:
+All widgets are described below:
 
 [[chart]]
 
