@@ -45,12 +45,12 @@ First you need to be in the user tests root folder :
    
 To run the full tests suite (results are given in `report` sub-folder):
 ```bash
-   python suite-html
+   python suite-html.py
 ```
    
 To run a specific test :
 ```bash
-   python dashboard.automation.testCreateRule
+   python dashboard.automation.testCreateRule.py
 ```
 
 (add -v to have more information about test running)
