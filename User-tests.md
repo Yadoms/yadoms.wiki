@@ -48,9 +48,9 @@ To run the full tests suite (results are given in `report` sub-folder):
    python suite-html.py
 ```
    
-To run a specific test :
+To run a specific test (adapt path separators to your system) :
 ```bash
-   python dashboard.automation.testCreateRule.py
+   python dashboard\automation\testCreateRule.py
 ```
 
 (add -v to have more information about test running)
