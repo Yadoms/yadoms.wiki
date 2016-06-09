@@ -188,7 +188,7 @@ So download it and built it :
 
 Gammu (optional, needed for SmsDialer plugin)
 =================
-Download and build Gammu
+Download Gammu from http://fr.wammu.eu/download/gammu/source/ and build
 ~~~~~~~~~~~~~~~
     wget http://dl.cihar.com/gammu/releases/gammu-1.36.8.tar.gz
     tar zxvf gammu-1.36.8.tar.gz
