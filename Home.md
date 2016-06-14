@@ -19,6 +19,10 @@ If you have an issue you can post it using github [https://github.com/Yadoms/yad
 
 [[Use Yadoms|How to use Yadoms]]
 
+## Supported devices
+
+[[Actually supported devices list|Supported devices]]
+
 ## How to translate
 
 [[Add a new language to Yadoms|Translating Yadoms]]
