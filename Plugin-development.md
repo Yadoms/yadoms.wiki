@@ -9,6 +9,8 @@ A plugin is composed of an executable file, a description file, and some resourc
 
 [[Let's code !]]
 
+[[Debug plugin]]
+
 [[yPluginApi]]
 
 [[Capacities]]
