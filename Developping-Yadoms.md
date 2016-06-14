@@ -1,6 +1,6 @@
 Before developing Yadoms, you have to know some things :
 
-[[Coding rules]]
+[[Cpp Coding rules]]
 
 [[Versioning]]
 
