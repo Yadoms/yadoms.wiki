@@ -8,7 +8,7 @@
     * [[For MacOsX]]
 
 * [[Developping Yadoms]]
-    * [[Coding rules]]
+    * [[Cpp Coding rules]]
         * [[Formatting]]
         * [[Header-files]]
         * [[Classes]]
