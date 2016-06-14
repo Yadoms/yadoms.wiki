@@ -1,9 +1,9 @@
 Here are exposed the main principles to write the code of your plugin. In example below, we suppose that the created plugin name is `MyPlugin`.
 Here is only discussed on the C++ plugin code. See [[How to start]] for more information.
 
-Your plugin will take place in a executable, written in C++ language. Yadoms will start, stop and dials with this executable. A plugin can have several instances. This executable depends on (=link with) these libraries :
+Your plugin will be an executable, written in C++ language. Yadoms will start, stop and dial with it. A plugin can have several instances. This executable depends on (=link with) these libraries :
 * plugin_cpp_api
-* yadoms-shared (optional, but recommended)
+* yadoms-shared
 
 To make Yadoms recognize your plugin, your code must contain :
 * A class implementing the `plugin_cpp_api::IPlugin` interface, which will do the main plugin job.
@@ -73,7 +73,7 @@ Note that this class do only 2 things :
 * Store the plugin configuration
 
 ## doWork function
-The dowork function contains the plugin main loop. This function receives an instanciation of the IYPluginApi (`api`). This object allows your plugin to interact with Yadoms.
+The dowork function contains the plugin main loop. This function receives an instantiation of the IYPluginApi (`api`). This object allows your plugin to interact with Yadoms.
 Your plugin will receive commands from Yadoms by the event handler (`api->getEventHandler()`). This object enables to wait for a Yadoms command without CPU load.
 The example for MyPlugin.cpp file, containing a simple doWork function :
 
