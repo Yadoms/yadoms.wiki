@@ -1,8 +1,7 @@
 This page explain how to cross compile yadoms on a linux computer and deploy executable to RaspberryPI.
 This wiki page has been tested with
 
-* Ubuntu 14.04.1 LTS 32 bits
-* RaspberryPI with debian wheezy
+* Ubuntu 16.04 LTS
 
 Before starting
 ==================================
@@ -21,14 +20,9 @@ Install cross compiler
 Before you start you need to make sure the following is installed:
 
 ~~~~~~~~~~~~~~~
-apt-get install git rsync cmake libssl-dev
+apt-get install git
 ~~~~~~~~~~~~~~~
 
-If your Linux is 64 bits
-
-~~~~~~~~~~~~~~~
-apt-get install lib32stdc++6 lib32z1
-~~~~~~~~~~~~~~~
 
 Start with making a folder in your home directory called raspberrypi.
 Go in to this folder and pull down the ENTIRE tools folder you mentioned above:
@@ -37,50 +31,26 @@ Go in to this folder and pull down the ENTIRE tools folder you mentioned above:
 git clone git://github.com/raspberrypi/tools.git
 ~~~~~~~~~~~~~~~
 
-You wanted to use the following of the 3 ones, gcc-linaro-arm-linux-gnueabihf-raspbian, if I did not read wrong.
+The tools repository contains many toolchains.
 Go into your home directory , edit the file ~/.bashrc and add the following file at end:
 
 ~~~~~~~~~~~~~~~
-export PATH=$PATH:$HOME/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin
+export PATH=$PATH:$HOME/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin
 ~~~~~~~~~~~~~~~
 
 Now you can either log out and log back in (i.e. restart your terminal session), or run . ~/.bashrc in your terminal to pick up the PATH addition in your current terminal session.
 Now, verify that you can access the compiler arm-linux-gnueabihf-gcc -v. You should get something like this:
 
 ~~~~~~~~~~~~~~~
-arm-linux-gnueabihf-gcc –v
+arm-linux-gnueabihf-gcc --version
 ~~~~~~~~~~~~~~~
 
 
 ~~~~~~~~~~~~~~~
-Using built-in specs.
-COLLECT_GCC=arm-linux-gnueabihf-gcc
-COLLECT_LTO_WRAPPER=/home/tudhalyas/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin/../libexec/gcc/arm-linux-gnueabihf/4.7.2/lto-wrapper
-Target: arm-linux-gnueabihf
-Configured with: /cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf-raspbian-linux/.b
- uild/src/gcc-linaro-4.7-2012.08/configure --build=i686-build_pc-linux-gnu --host=i686-build_pc-
- linux-gnu --target=arm-linux-gnueabihf --prefix=/cbuild/slaves/oort61/crosstool-ng/builds/arm-l
- inux-gnueabihf-raspbian-linux/install --with-sysroot=/cbuild/slaves/oort61/crosstool-ng/builds/
- arm-linux-gnueabihf-raspbian-linux/install/arm-linux-gnueabihf/libc --enable-languages=c,c++,fo
- rtran --disable-multilib --with-arch=armv6 --with-tune=arm1176jz-s --with-fpu=vfp --with-float=
- hard --with-pkgversion='crosstool-NG linaro-1.13.1+bzr2458 - Linaro GCC 2012.08' --with-bugurl=
- https://bugs.launchpad.net/gcc-linaro --enable-__cxa_atexit --enable-libmudflap --enable-libgom
- p --enable-libssp --with-gmp=/cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf-rasp
- bian-linux/.build/arm-linux-gnueabihf/build/static --with-mpfr=/cbuild/slaves/oort61/crosstool-
- ng/builds/arm-linux-gnueabihf-raspbian-linux/.build/arm-linux-gnueabihf/build/static --with-mpc
- =/cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf-raspbian-linux/.build/arm-linux-
- gnueabihf/build/static --with-ppl=/cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf
- -raspbian-linux/.build/arm-linux-gnueabihf/build/static --with-cloog=/cbuild/slaves/oort61/cros
- stool-ng/builds/arm-linux-gnueabihf-raspbian-linux/.build/arm-linux-gnueabihf/build/static --wi
- th-libelf=/cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf-raspbian-linux/.build/a
- rm-linux-gnueabihf/build/static --with-host-libstdcxx='-L/cbuild/slaves/oort61/crosstool-ng/bui
- lds/arm-linux-gnueabihf-raspbian-linux/.build/arm-linux-gnueabihf/build/static/lib -lpwl' --ena
- ble-threads=posix --disable-libstdcxx-pch --enable-linker-build-id --enable-plugin --enable-gol
- d --with-local-prefix=/cbuild/slaves/oort61/crosstool-ng/builds/arm-linux-gnueabihf-raspbian-li
- nux/install/arm-linux-gnueabihf/libc --enable-c99 --enable-long-long
-Thread model: posix
-gcc version 4.7.2 20120731 (prerelease) (crosstool-NG linaro-1.13.1+bzr2458 - Linaro GCC 2012.08
- ) 
+arm-linux-gnueabihf-gcc (crosstool-NG crosstool-ng-1.22.0-88-g8460611) 4.9.3
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ~~~~~~~~~~~~~~~
 
 
@@ -218,110 +188,124 @@ Configure POCO
 make -s
 ~~~~~~~~~~~~~~~
 
-Cross compile Python (optional but recommended; only if you want to make python ScriptInterpreter)
-============
 
-First, download and extract python2.7.x
-
-~~~~~~~~~~
-tar xzf Python-2.7.11.tgz 
-
-~~~~~~~~~~
-
-Once extracted; go into Python2.7.x folder, then cross compile it with
-
-~~~~~~~~~~
-cd Python-2.7.11/
-
-CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/python --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
-
-make
-~~~~~~~~~~
 
 PCRE
-=====================================
+===============
 
-In order to build Swig you must have pcre
+`````
+./configure --host=arm-linux-gnueabihf CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/home/jeanmichel/Bureau/raspberry/pcre-8.37/rpi
+make
+sudo make install
+`````
 
-~~~~~~~~~~
-svn co svn://vcs.exim.org/pcre2/code/trunk pcre
-~~~~~~~~~~
+
+Protobuf
+===============
+
+In order to build with protobuf, you need to build and install it for host; then cross compile it.
+
+Host protobug is used to generate header file (with protoc)
+Cross compiled version is used to link yadoms
+
+For host
+-----------
+
+`````
+	sudo apt-get install autoconf libtool
+    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
+    tar -vxzf ./protobuf-2.6.1.tar.gz
+    cd protobuf-2.6.1
+    ./autogen.sh
+    ./configure
+    make
+    sudo make install
+`````
 
 
-To be continued ...
-=====================================
+Cross compilation
+-----------------
+
+`````
+./configure --host=arm-linux CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/home/jeanmichel/Bureau/raspberry/protobuf-2.6.1/rpi
+make
+sudo make install
+`````
+
+
+   
+
+Python
+===============
+   
+sudo apt-get install python python-dev
+
+   
+download python   
+---------------
+
+tar xzf Python-2.7.11.tgz
+
+Build for system
+----------------
+
+	cd Python-2.7.11/
+	./configure
+	make python Parser/pgen
+	mv python hostpython
+	mv Parser/pgen Parser/hostpgen	
+	make distclean
+
+Cross compile
+-------------
+   
+CC=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/home/jeanmichel/Bureau/raspberry/pythonBuild --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
+make
+sudo make install
+
+
+
+Postgresql (optional)
+============
+
+`````
+wget https://ftp.postgresql.org/pub/source/v9.4.2/postgresql-9.4.2.tar.bz2
+tar xjf https://ftp.postgresql.org/pub/source/v9.4.2/postgresql-9.4.2.tar.bz2
+cd postgresql-9.4.2
+CC=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/home/jeanmichel/Bureau/raspberry/pgsqlBuild --without-readline --without-zlib --disable-spinlocks
+make
+sudo make install
+`````
+
 
 Swig
 =====================================
-Download swig source tarball from http://www.swig.org/download.html
 
-tar xzf swig-3.0.8.tar.gz
-cd swig-3.0.8
-CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/opt/yadoms/swig-3.0.8/pi
+Install swig on the host
 
+~~~~~~~~~~~~~~~
+sudo apt-get install swig
+~~~~~~~~~~~~~~~
 
-make
-sudo make install
 
 
 CMake
 =====================================
 
-Depending the host operating system, cmake can already be installed.
-Check it with
-
 ~~~~~~~~~~~~~~~
-	cmake --version
+	sudo apt-get install cmake
 ~~~~~~~~~~~~~~~
 
-Make sure cmake is at v2.8.12 or newer.
-
-
-Install a newer version of CMake
-===============================
-
-G++
--------------------
-
-Make sure gcc and g++ is installed (on ubuntu 14.04.1 g++ is not preinstalled)
-
-If gcc not installed (try gcc -v)
-
-~~~~
-sudo apt-get install gcc-4.8
-sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc
-~~~~
-
-If g++ not installed (try g++ -v)
-
-~~~~
-sudo apt-get install g++-4.8
-sudo ln -sf /usr/bin/g++-4.8 /usr/bin/g++
-~~~~
-
-CMake
-------------------
-
-Download Unix/Linux source package from cmake website (tar.gz)
-
-~~~~
-wget http://www.cmake.org/files/v3.1/cmake-3.1.0.tar.gz
-tar xzf cmake-3.1.0.tar.gz
-cd cmake
-./configure
-make
-sudo make install
-~~~~
 
 
 Yadoms
 =====================================
 
-Download sources
+Clone sources
 ------------------------
 
 ~~~~~~~~~~~~~~~
-	svn checkout svn://svn.code.sf.net/p/yadoms/code/trunk yadoms
+	git clone https://github.com/Yadoms/yadoms.git
 ~~~~~~~~~~~~~~~
 
 
