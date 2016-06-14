@@ -17,6 +17,8 @@
     * [[Web development]]
     * [[Plugin development]]
         * [[How to start]]
+        * [[Let's code !]]
+        * [[Debug plugin]]
         * [[yPluginApi]]
         * [[Capacities]]
         * [[Communication]]
