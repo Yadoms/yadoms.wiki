@@ -11,6 +11,8 @@ A plugin is composed of an executable file, a description file, and some resourc
 
 [[Debug plugin]]
 
+[[How to log]]
+
 [[Devices and keywords]]
 
 [[yPluginApi]]
