@@ -17,7 +17,6 @@
     * [[Web development]]
     * [[Plugin development]]
         * [[How to start]]
-        * [[Main principles]]
         * [[Let's code !]]
         * [[Debug plugin]]
         * [[Devices and keywords]]
