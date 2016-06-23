@@ -19,6 +19,7 @@
         * [[How to start]]
         * [[Let's code !]]
         * [[Debug plugin]]
+        * [[How to log]]
         * [[Devices and keywords]]
         * [[yPluginApi]]
         * [[Capacities]]
