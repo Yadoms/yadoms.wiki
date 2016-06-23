@@ -10,6 +10,13 @@ To make a plugin be recognized by Yadoms, these files are required :
 * package.json : provide informations about your plugin to Yadoms. Also provide the configuration schema of your plugin (if it needs a serial port, custom options...)
 * icon.png : the visual identity of your plugin
 
+# Plugin main principles
+A plugin is mainly composed of an infinite loop (implemented in the doWork method). In this loop, plugin code waits for events. Events can be :
+* a command from Yadoms
+* a configuration update notification from Yadoms
+* a stop request (plugin have to finished as soon as possible)
+* user custom events like timers, communication events (ie from a serial port...), etc...
+
 # Build your plugin
 Yadoms and all of its components are using CMake to generate project files. You have to write the CMakeLists.txt file for your plugin.
 Yadoms build system will parse all plugin folders for the CMakeLists.txt, and call it to build project files.
