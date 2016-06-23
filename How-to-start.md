@@ -1,6 +1,7 @@
-The easiest solution to develop a plugin, is to get the Yadoms Plugin Development Kit (YPDK).
-Another solution is to get and build entire Yadoms project from sources, and to develop your plugin in the sources/plugins path.
-You will also find many examples and resources viewing existing plugins code. In particular, FakePlugin plugin is provided as example, demonstrating almost all functionalities related to plugin.
+First you have to get and build entire Yadoms project from sources. You will develop your plugin in the sources/plugins path.
+You will also find many examples and resources viewing existing plugins code :
+* FakePlugin plugin is provided as example, and demonstrates all functionalities related to plugin.
+* If you are looking for easier to read plugins, take a look at MegatecUps or FreeMobileSMS (but use only a few of all available functions).
 
 First create a folder with your plugin name in sources/plugins.
 
