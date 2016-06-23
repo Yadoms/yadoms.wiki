@@ -7,6 +7,8 @@ A plugin is composed of an executable file, a description file, and some resourc
 
 [[How to start]]
 
+[[Main principles]]
+
 [[Let's code !]]
 
 [[Debug plugin]]
