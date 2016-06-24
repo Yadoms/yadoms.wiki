@@ -255,13 +255,13 @@ Build Yadoms
 ---------------------------
 
 ~~~~~~~~~~~~~~~
+        cmake --build projects
+~~~~~~~~~~~~~~~
+
+Alternatively, if you are using a RaspberriPI 2 or more (with multi cores), you can increase the build speed by using `-j2` commutator of make
+
+~~~~~~~~~~~~~~~
 	cd projects
-	make
-~~~~~~~~~~~~~~~
-
-Important, if you are using a RaspberriPI 2 or more (with multi cores), you can increase the build speed by using `-j2` commutator
-
-~~~~~~~~~~~~~~~
         make -j2
 ~~~~~~~~~~~~~~~
 
