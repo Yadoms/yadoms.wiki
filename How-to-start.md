@@ -11,6 +11,8 @@ To make a plugin be recognized by Yadoms, these files are required :
 * package.json : provide informations about your plugin to Yadoms. Also provide the configuration schema of your plugin (if it needs a serial port, custom options...)
 * icon.png : the visual identity of your plugin
 
+To understand well how a plugin works, you can active developer mode (in `yadoms.ini` configuration file), to be able to create instances of development `dev-xxx` plugins (like `dev-fakePlugin`).
+
 # Plugin main principles
 A plugin is mainly composed of an infinite loop (implemented in the doWork method). In this loop, plugin code waits for events. Events can be :
 * a command from Yadoms
