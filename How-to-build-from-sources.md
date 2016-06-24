@@ -1,5 +1,7 @@
 # Yadoms core
 
+You will find here the full build process to build Yadoms server on these platforms :
+
 [[For Windows]]
 
 [[For Ubuntu]]
@@ -7,6 +9,8 @@
 [[For RaspberryPi]]
 
 [[For MacOsX]]
+
+All other platforms should work, as soon as it has a C++ compiler. [Let us know](http://yadoms.com/forum) if you success to build on a non-listed platform, to help us extend this list.
 
 # Libraries needed and offical versions
 
