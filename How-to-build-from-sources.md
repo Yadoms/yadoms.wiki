@@ -18,7 +18,7 @@ On each platform-specific above section, you will see how to build or link with 
 
 Library | Required | Version
 ------------- | ------------- | -------------
-Boost  | X | 1.61
+Boost  | X | 1.60
 Poco | X | 1.6.1-all (1.6.1 Complete edition)
 Protobuf | X | 2.6.1
 Swig | | 3.0.7
