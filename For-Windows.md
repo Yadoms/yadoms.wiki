@@ -152,7 +152,17 @@ First build the Visual Studio solution, by running our batch file :
 trunk/cmake_windows.cmd
 ~~~~~~
 
-The projects and solution are generated in the trunk/projects folder.
+The projects and solution are generated in the `trunk/projects` folder.
+To build, you can open `trunk/projects/yadoms.sln` with your IDE, or use this command line (from `trunk/projects` folder) :
+
+~~~~~~
+cmake --build . --config Release
+~~~~~~
+
+Replace `Release` by `Debug` to build debug version.
+
+Binaries will be written into `trunk/builds` folder.
+
 
 # Debug
 
