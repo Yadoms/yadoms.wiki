@@ -6,8 +6,8 @@ Plugin standard outputs are redirected so that Yadoms can manage logs from plugi
 
 All log strings will be time stamped by Yadoms.
 
-Strings wrote to standard output will be prefixed by "[INFORMATION]".
-Strings wrote to standard error output will be prefixed by "[ERROR]".
+Strings written to standard output will be prefixed by "[INFORMATION]".
+Strings written to standard error output will be prefixed by "[ERROR]".
 
 So for your plugin to log, you simply have to write to standard outputs. In C++, you can use std::cout and std::cerr (alternatively use printf in C). Don't forget the carriage return.
 
@@ -24,6 +24,6 @@ will write string into the log file like :
 
 # Show plugin log
 
-Plugin log is wrote on `{YadomsBinaryFolder}\logs\plugins\{PluginInstanceId}\plugin.log`, where `{PluginInstanceId}` is the ID of the instance using your plugin.
+Plugin log is written on `{YadomsBinaryFolder}\logs\plugins\{PluginInstanceId}\plugin.log`, where `{PluginInstanceId}` is the ID of the instance using your plugin.
 
 Yadoms web client is also able to display the log file (only in developer mode), from the plugin page in dashboard. You can active developer mode in `yadoms.ini` file.
