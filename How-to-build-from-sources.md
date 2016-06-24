@@ -16,13 +16,13 @@ All other platforms should work, as soon as it has a C++ compiler. [Let us know]
 
 On each platform-specific above section, you will see how to build or link with librairies needed by Yadoms. Versions given in these sections are just given for example. Official versions are here :
 
-Library | Required | Version
-------------- | ------------- | -------------
-Boost  | X | 1.60
-Poco | X | 1.6.1-all (1.6.1 Complete edition)
-Protobuf | X | 2.6.1
-Swig | | 3.0.7
-Python | | 2.7
+Library | Required | Minimal version | Recommended Version
+------------- | ------------- | ------------- | -------------
+Boost  | X | 1.60 | 1.61
+Poco | X | 1.6.1-all (1.6.1 Complete edition) | 1.7.3-all (1.7.3 Complete edition)
+Protobuf | X | 2.6.1 | 2.6.1
+Swig | | 3.0.5 | 3.0.7
+Python | | 2.7 | 2.7
 
 # Options
 
