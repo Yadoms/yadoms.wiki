@@ -13,17 +13,17 @@ Install package dependencies
 	sudo apt-get install libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_60_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.60.0/)
+Download [boost_1_61_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.61.0/)
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xvjf boost_1_60_0.tar.bz2
+	tar xvjf boost_1_61_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_60_0
+	cd boost_1_61_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -185,7 +185,7 @@ Configure repo
 ---------------------------
 
 Create the sources/CMakeListsUserConfig.txt (from the CMakeListsUserConfig.sample.txt) and change paths (Boost, Poco, etc...) according to your configuration (don't forget to remove #). Example with Boost :
-set(BOOST_ROOT "/path/to/boost/boost_1_60_0")
+set(BOOST_ROOT "/path/to/boost/boost_1_61_0")
 
 Generate makefile
 ---------------------------
