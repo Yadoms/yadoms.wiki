@@ -201,8 +201,7 @@ Build Yadoms
 ---------------------------
 
 ~~~~~~~~~~~~~~~
-	cd projects
-	make
+	cmake --build projects
 ~~~~~~~~~~~~~~~
 
 
