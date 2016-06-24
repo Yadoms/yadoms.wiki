@@ -26,4 +26,4 @@ will write string into the log file like :
 
 Plugin log is wrote on `{YadomsBinaryFolder}\logs\plugins\{PluginInstanceId}\plugin.log`, where `{PluginInstanceId}` is the ID of the instance using your plugin.
 
-Yadoms web client is also able to display the log file (only in developer mode), from the plugin page in dashboard.
+Yadoms web client is also able to display the log file (only in developer mode), from the plugin page in dashboard. You can active developer mode in `yadoms.ini` file.
