@@ -17,18 +17,18 @@ The debian wheezy comes with an older g++ version, so you probably need to insta
 Boost
 ==================================
 
-Download boost_1_60_0.tar.bz2 on http://www.boost.org/users/download/
+Download boost_1_61_0.tar.bz2 on http://www.boost.org/users/download/
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget http://downloads.sourceforge.net/project/boost/boost/1.60.0/boost_1_60_0.tar.bz2
-	tar xjf boost_1_60_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2
+	tar xjf boost_1_61_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_60_0
+	cd boost_1_61_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
