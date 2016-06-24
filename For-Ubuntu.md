@@ -205,9 +205,10 @@ Build Yadoms
 ~~~~~~~~~~~~~~~
 
 
-Important, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator for two cores ( `-j3` for three cores,...)
+Alternatively, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator for two cores ( `-j3` for three cores,...)
 
 ~~~~~~~~~~~~~~~
+        cd projects
         make -j2
 ~~~~~~~~~~~~~~~
 
