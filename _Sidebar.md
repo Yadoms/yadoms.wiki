@@ -1,5 +1,6 @@
 * [[How to run Yadoms]]
     * [[Windows Service]]
+    * [[Start Yadoms on boot]]
 
 * [[How to build from sources]]
     * [[For Windows]]
