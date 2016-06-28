@@ -1,5 +1,5 @@
 #Clock
 
-This widget display as a simple clock.
+This widget display a simple clock.
 
 ![](images/clock.png)
