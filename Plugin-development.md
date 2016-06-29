@@ -5,6 +5,8 @@ Yadoms provides services for the plugin by a specific API (yPluginApi), like dec
 
 A plugin is composed of an executable file, a description file, and some resources (translations, logo...).
 
+To publish your plugin (= integrate it with the official Yadoms plugins), please respect our [coding rules](https://github.com/Yadoms/yadoms/wiki/Cpp-Coding-rules), and contact us via [our forum](yadoms.com/forum/index.php).
+
 [[How to start]]
 
 [[Let's code !]]
