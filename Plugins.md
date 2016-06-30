@@ -18,6 +18,8 @@ All plugins are described below:
 
 [[SystemInformation]]
 
+[[TeleInfo]]
+
 [[WeatherUnderground]]
 
 [[Zwave]]
