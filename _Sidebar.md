@@ -26,6 +26,7 @@
         * [[Capacities]]
         * [[Communication]]
         * [[Plugins]]
+        * [[RecipientFields]]
         * [[Examples]]
     * [[Widget development]]
         * [[package.json|widget-files-package-json]]
