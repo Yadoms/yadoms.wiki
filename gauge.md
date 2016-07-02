@@ -11,3 +11,5 @@ Possibility to customize the display :
 * Color as a solid color.
 * The color display is following thresholds choices (5 thresholds maximum).
 * The color is a gradient between two colors.
+
+![](images/gaugeGradientColors.png)
