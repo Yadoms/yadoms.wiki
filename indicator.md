@@ -2,7 +2,7 @@
 
 This widget display a customize indicator.
 
-![](images/indicators.png)
+![](images/Indicators.png)
 
 #Features :
 
