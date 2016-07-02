@@ -9,7 +9,10 @@ This widget display a gauge.
 Possibility to customize the display :
 * Choice of the color.
 * Color as a solid color.
-* The color display is following thresholds choices (5 thresholds maximum).
+* The color display change depending on data value (5 thresholds maximum).
+
+![](images/gaugeThreshold.png)
+
 * The color is a gradient between two colors.
 
 ![](images/gaugeGradientColors.png)
