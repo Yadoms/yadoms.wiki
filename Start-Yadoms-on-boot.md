@@ -45,6 +45,8 @@ exit 0
 
 Make script executable :
 
-`sudo chmod +x /etc/init.d/yadoms`
-`sudo update-rc.d yadoms defaults`
+~~~~
+sudo chmod +x /etc/init.d/yadoms
+sudo update-rc.d yadoms defaults
+~~~~
 
