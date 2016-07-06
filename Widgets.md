@@ -18,7 +18,7 @@ All widgets are described below:
 
 [[moon]]
 
-[[notification-sender]]
+[[dev-notification-sender]]
 
 [[numeric-display]]
 
