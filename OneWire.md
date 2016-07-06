@@ -43,51 +43,105 @@ Note that some devices are frequently used in common schematics, so helper are p
 #Kernel mode
 This mode requires that 1-wire kernel modules are enable :
 
-    sudo modprobe w1-gpio
-    sudo modprobe w1-therm
+~~~~~
+sudo modprobe w1-gpio
+sudo modprobe w1-therm
+~~~~~
 
 #OWFS mode
 This mode requires that [OWFS](http://owfs.org/) tools are installed on your target. Here are the steps to install :
 
 Install OWFS and Fuse :
 
-    sudo apt-get install owfs fuse
+~~~~~
+sudo apt-get install owfs ow-shell fuse
+~~~~~
 
 Edit OWFS configuration file :
 
-    sudo nano /etc/owfs.conf
+~~~~~
+sudo nano /etc/owfs.conf
+~~~~~
 
-Comment line `server: FAKE = ...`
-
-Uncomment line `server: ...` corresponding to your adapter
-
-Uncomment line `mountpoint = /mnt/1wire`
-
-Uncomment line `allow_other`
+* Comment line `server: FAKE = ...`
+* Uncomment line `server: ...` corresponding to your adapter
+* Uncomment line `mountpoint = /mnt/1wire`
+* Uncomment line `allow_other`
 
 (Note : Ctrl-o to save the file, Ctrl-x to quit nano)
 
 
 Edit Fuse configuration file :
 
-    sudo nano /etc/fuse.conf
+~~~~~
+sudo nano /etc/fuse.conf
+~~~~~
 
 Uncomment line `user_allow_other`
 
 Create mount point :
 
-    sudo mkdir /mnt/1wire
+~~~~~
+sudo mkdir /mnt/1wire
+~~~~~
 
 Restart OWServer :
 
-    sudo service owserver restart
+~~~~~
+sudo service owserver restart
+~~~~~
 
 Start OWFS :
 
-    sudo owfs
+~~~~~
+sudo owfs
+~~~~~
 
-To make OWFS autostart with system :
+To make OWFS autostart with system, create a file named owfs located at /etc/init.d/ as administrator
 
-[TODO] script
-[TODO] make executable, change owner and group to root
+`sudo nano /etc/init.d/owfs`
 
+Paste this content :
+
+~~~~sh
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides: owfs
+# Required-Start: $remote_fs $syslog $network $named
+# Required-Stop: $remote_fs $syslog $network $named
+# Should-Start: owfs
+# Should-Stop: owfs
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: 1-wire file system mount & update daemon
+# Description: Start and stop 1-wire file system mount & update daemon.
+### END INIT INFO
+CONFFILE=/etc/owfs.conf
+DESC="1-Wire file system mount"
+NAME="owfs"
+DAEMON=/usr/bin/$NAME
+case "$1" in
+start)
+echo "Starting $NAME"
+$DAEMON -c $CONFFILE
+;;
+stop)
+echo "Stopping $NAME"
+killall $NAME
+;;
+*)
+echo "Usage: $N {start|stop}" >&2
+exit 1
+;;
+esac
+exit 0
+~~~~
+
+Save and close file.
+Make this script executable :
+
+~~~~
+sudo chmod +x /etc/init.d/owfs
+sudo update-rc.d owfs defaults
+sudo update-rc.d owserver defaults
+~~~~
