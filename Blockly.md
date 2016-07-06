@@ -258,7 +258,7 @@ Block which define only a time.
 
 Block which define a week day.
 
-![](images/blockly/yadoms_date_weekDay.png)
+![](images/blockly/yadoms_date_weekday.png)
 
 *[Back to summary](#summary)*
 
@@ -270,7 +270,7 @@ Block which define a week day.
 
 Block which define any day of the week. (usefull with block ["Wait for events"](#yadoms_wait_for_event))
 
-![](images/blockly/yadoms_date_everyDay.png)
+![](images/blockly/yadoms_date_everyday.png)
 
 *[Back to summary](#summary)*
 
