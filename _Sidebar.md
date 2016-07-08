@@ -2,6 +2,8 @@
     * [[Windows Service]]
     * [[Start Yadoms on boot]]
 
+* [[Maintenance]]	
+	
 * [[How to build from sources]]
     * [[For Windows]]
     * [[For Ubuntu]]
