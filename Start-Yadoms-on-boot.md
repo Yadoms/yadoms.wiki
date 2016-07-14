@@ -11,18 +11,15 @@ Set the right path of yadoms and copy the following text into the file.
 
 ~~~~sh
 #!/bin/bash
-# /etc/init.d/yadoms
-
 ### BEGIN INIT INFO
 # Provides:          yadoms
-# Required-Start:    $remote_fs $syslog
-# Required-Stop:     $remote_fs $syslog
+# Required-Start:    $local_fs $remote_fs $network
+# Required-Stop:     $local_fs $remote_fs
 # Default-Start:     2 3 4 5
 # Default-Stop:      0 1 6
 # Short-Description: Yadoms daemon
-# Description:       This is the Yadoms server
+# Description:       Yadoms is an opensource domotic server solution.
 ### END INIT INFO
-
 
 case "$1" in
     start)
@@ -31,13 +28,14 @@ case "$1" in
         ;;
     stop)
         # Executed commands launched with "stop" parameter (during system halt)
+		killall yadoms
         ;;
     reload|restart)
-        stop
-        start
+        $0 stop
+        $0 start
         ;;
     *)
-        echo "Usage: start|stop|restart|reload"
+        echo "Usage: $0 start|stop|restart|reload"
         exit 1
 esac
 exit 0
