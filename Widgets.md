@@ -32,4 +32,6 @@ System and development widgets are shown only in development mode. They are desc
 
 [[dev-notification-sender]]
 
+[[dev-smiley]]
+
 [[system-deactivated-widget]]
