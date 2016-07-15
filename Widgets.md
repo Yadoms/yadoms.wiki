@@ -1,4 +1,4 @@
-All widgets are described below:
+User widgets are described below:
 
 [[chart]]
 
@@ -18,16 +18,18 @@ All widgets are described below:
 
 [[moon]]
 
-[[dev-notification-sender]]
-
 [[numeric-display]]
 
 [[shutter]]
 
 [[switch]]
 
-[[system-deactivated-widget]]
-
 [[thermometer]]
 
 [[weather]]
+
+System and development widgets are shown only in development mode. They are described below:
+
+[[dev-notification-sender]]
+
+[[system-deactivated-widget]]
