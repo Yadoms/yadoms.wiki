@@ -22,4 +22,4 @@ All plugins are described below:
 
 [[WeatherUnderground]]
 
-[[Zwave]]
+[[Z-Wave]]
