@@ -23,8 +23,11 @@ Set the right path of yadoms and copy the following text into the file.
 
 case "$1" in
     start)
-        # Executed commands launched with "start" parameter (during boot)
+        # Executed commands launched with "start" parameter (during boot, so it take root rights)
         /opt/yadoms/yadoms --daemon
+        # To run it as another user : example for the user pi on a raspberryPI 
+        # sudo -u pi '/opt/yadoms/yadoms'  --daemon
+
         ;;
     stop)
         # Executed commands launched with "stop" parameter (during system halt)
