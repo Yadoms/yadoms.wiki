@@ -72,6 +72,8 @@ Let explain all fields :
     }
 ```
 
+The credits field supports [mardown](https://en.wikipedia.org/wiki/Markdown).
+
 See [[this page|Configuration]] for the configurationSchema section (same as for widgets).
 
 # Internationalize your plugin
