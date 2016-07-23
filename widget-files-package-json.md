@@ -35,7 +35,7 @@ This file contains many information about your widget
 * releaseType: release type of your widget. The release type must follow [[Versioning]] process
 * author: You !
 * url: Url of your documentation or your widget page
-* credits: contains credits informations about used libraries, etc.
+* credits: contains credits informations about used libraries, etc. this field supports [mardown](https://en.wikipedia.org/wiki/Markdown).
 * hasTitle: indicates if the user could define a tiltle to the widget in the configuration (default: false)
 * dimensions: This section contains all dimensions information. All dimensions are in blocks units
   * min: It contains x and y min dimension of your widget. By default, min dimensions are 1 x 1 blocks
