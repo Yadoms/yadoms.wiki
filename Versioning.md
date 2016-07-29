@@ -24,5 +24,5 @@ Each extension is versioned as following: XX.YY where:
 
 All components can have 3 release type:
 * **Beta**: this release type is used near the end of the development. Users can begin testing it but software is un-stable. New functionalities can be added or removed at any time.
-* **Testing**: Development phase is finished. Users can install it and use as is. Tickets that indicate bugs are welcome.
+* **Release Candidate**: Development phase is finished. Users can install it and use as is. Tickets that indicates bugs are welcome.
 * **Stable**: This version has been fully tested, main bugs are corrected and Yadoms team has validated it.
