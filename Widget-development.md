@@ -177,3 +177,12 @@ Yadoms is using noty engine. More information about a noty can be found here: [h
 *timeout: Timeout in ms of your notification. (default: 4s). It will automatically disappear after timeout. Use -1 to prevent timeout
 
 The method returns a noty object that you could use as is.
+
+# Packaging your widget
+When your development has reached a high level of testing, you are ready to push your first Beta version.
+
+Set your version number and release type following [[Versioning]] section in your package.json
+
+Put all your files in a zip file named "{widgetName}_{version}_{releaseType}".zip (ie : "clock_1.0_beta.zip")
+
+Submit your package to the Yadoms team using our forum and wait for the team test up your new version and submit it onto the official repository.
