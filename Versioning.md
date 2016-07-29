@@ -7,7 +7,7 @@ Each part of yadoms follow a version engine.
 Yadoms is versioned as following: XX.YY.ZZ where:
 * XX is the major version of Yadoms
 * YY is the minor version of Yadoms
-
+* ZZ is the revision number of Yadoms
 
 ##Plugin / Widget / Script interpreters versioning
 
