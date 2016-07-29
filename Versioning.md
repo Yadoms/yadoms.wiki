@@ -8,11 +8,6 @@ Yadoms is versioned as following: XX.YY.ZZ where:
 * XX is the major version of Yadoms
 * YY is the minor version of Yadoms
 
-***
-
-* ZZ is the build number (TO FIX)
-
-***
 
 ##Plugin / Widget / Script interpreters versioning
 
