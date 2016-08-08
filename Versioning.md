@@ -32,3 +32,8 @@ When you make some correction from your Beta, you can stay in Beta version incre
 
 When there is no more tickets notices by the community after a little period, you can go to Stable version.
 
+![](images/application_lifeCycle.png)
+
+As an example, you can follow all steps in annotated life cycle above.
+
+![](images/application_lifeCycleSample.png)
