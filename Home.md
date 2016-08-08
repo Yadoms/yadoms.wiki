@@ -9,6 +9,10 @@ Our [official web site is here](http://www.yadoms.com).
 To contact development team if you have any question, please use [the forum](http://www.yadoms.com/forum).
 If you have an issue you can report it using [github issue tracker](https://github.com/Yadoms/yadoms/issues).
 
+##Licence
+
+[Licence information](https://github.com/Yadoms/yadoms/blob/master/LICENSE.md)
+
 ## How to install
 
 [[Install Yadoms]]
