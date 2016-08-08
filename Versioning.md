@@ -22,7 +22,7 @@ All components can have 3 release type:
 * **Release Candidate**: Development phase is finished. Users can install it and use as is. Tickets that indicates bugs are welcome.
 * **Stable**: This version has been fully tested, main bugs are corrected and Yadoms team has validated it.
 
-##Which Release type choose for your plugin / widget / script interpreter
+##Which Release type choose for your plugin / widget / script interpreter ?
 
 When your are participating to yadoms development (Thanks !!), You must choose your release type.
 
