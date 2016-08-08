@@ -14,6 +14,7 @@ Yadoms is versioned as following: XX.YY.ZZ where:
 Each extension is versioned as following: XX.YY where:
 * XX is the major version of the component
 * YY is the minor version of the component
+* ZZ is the revision number of the component
 
 ##Release type
 
