@@ -31,14 +31,16 @@ After the checkout operation, you have to generate makefiles with following batc
 - cmake_raspberry_tests.sh
 - cmake_windows_tests.cmd
 
-Generate tests with Visual Studio by opening the project into the "projects" directory, or enter the "make" command into linux or Raspberry.
+Generate tests with Visual Studio by opening the project into the `projects` directory, or enter the `make` command into linux or Raspberry.
 
 Run tests
 --------------
 
-The execution file will be into the "builds" directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command "yadomsTests.exe" or "./yadomsTests" under Linux.
+The execution file will be into the `builds` directory (/trunk/tests/builds/{DEBUG or RELEASE}). Launch it by the command `yadomsTests.exe` or `./yadomsTests` under Linux.
 
-To debug tests under Windows/VisualStudio, set "YadomsTests" as startup project, and working directory as '${TargetDir}' (Properties of "YadomsTests" project, Debugging section).
+To debug tests under Windows/VisualStudio, set `YadomsTests` as startup project, and working directory as '${TargetDir}' (Properties of `YadomsTests` project, Debugging section).
+
+To run/debug a particular test, add `--run_test=myTest` to start argument (`myTest` is the test name declared with `BOOST_AUTO_TEST_SUITE` macro).
 
 How to Add a Test
 -----------------

@@ -12,11 +12,12 @@ To prevent recursive inclusion, every .h/.hpp file must begin by :
 ```cpp
 #pragma once
 ```
+>Note : this pragma is not C++ standard, but accepted by most of compilers.
 
 # Comments
 
-Every method has to be comment, with all parameters, return value, exception that can occur.
-No such comment is required in the .cpp file. Avoid comment at both side, as it becomes unmaintainable.
+Every interface method has to be commented, with all parameters, return value, exception that can occur.
+No such comment is required in the .cpp file.
 
 ```cpp
 //--------------------------------------------------------------
@@ -25,7 +26,15 @@ No such comment is required in the .cpp file. Avoid comment at both side, as it 
 /// \return        true if initialization successful
 /// \throw         CUploadServerNotJoinable exception if upload server not joinable
 //--------------------------------------------------------------
-bool initializeFileUploader(const CClass & parameters);
+virtual bool initializeFileUploader(const CClass & parameters) = 0;
 ```
 
-Code should never be commented. However, if it's needed to test purpose, prefix it by "TODO", to be easy to find and fix it (some IDE have a task list that list all "TODO" occurrences).
+#TODO / TOFIX
+
+Use these labels to retrieved not finished job :
+* TODO : if a functionality is not fully yet coded
+* TOFIX : if there is a bug
+
+Solve it as quick as possible !
+
+These labels are listed by recent IDEs, and checked by a continuous integration job.

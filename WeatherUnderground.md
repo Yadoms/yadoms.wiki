@@ -10,11 +10,11 @@ Many information could be requested when connected to the site.
 
     alerts-----------------> Not Yet developed.
     almanac----------------> Not needed.
-    astronomy--------------> Not Yet developed.
+    astronomy--------------> OK
     conditions ------------> OK
     currenthurricane-------> Not Yet developed.
     forecast---------------> Not Yet developed.
-    forecast10day----------> Not Yet developed.
+    forecast10day----------> OK
     geolookup--------------> Not needed.
     history----------------> Not needed.
     hourly-----------------> Not needed.

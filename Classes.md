@@ -1,11 +1,11 @@
-Class name has to start with 'C'. Associated files are named without the 'C'.
+Class name has to start with 'C', interface with 'I'. Associated files are named without the 'C'.
 
 CommunicationModule.h :
 
 ```cpp
 #pragma once
 
-class CCommunicationModule: public CBaseFrameHandlerComponent
+class CCommunicationModule: public ICommunicationModule
 {
 public:
    CCommunicationModule();
@@ -26,11 +26,11 @@ CCommunicationModule::~CCommunicationModule()
 ```
 
 
-Member variables begin by 'm_'. First letter lower-case, and upper-case for each next word first letter. 'p' has to be added after 'm_', if member is a pointer (in this case, first word begins with an upper-case letter).
+Member variables begin by 'm_'. First letter lower-case, and upper-case for each next word first letter.
 
 ```cpp
 int m_portNumber;
-CThread* m_pThread;
+CThread* m_thread;
 ```
 
 Constants/statics begin by an upper-case letter.
@@ -48,10 +48,10 @@ Each interface (pure virtual class), must begin with the public virtual destruct
 ```cpp
 #pragma once
 
-class IMyInterface
+class ICommunicationModule
 {
 public:
-   virtual ~IMyInterface();
+   virtual ~ICommunicationModule();
 
    // ... Interface methods ...
 };

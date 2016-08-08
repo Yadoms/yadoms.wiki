@@ -13,17 +13,17 @@ Install package dependencies
 	sudo apt-get install libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_60_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.60.0/)
+Download [boost_1_61_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.61.0/)
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xvjf boost_1_60_0.tar.bz2
+	tar xvjf boost_1_61_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_60_0
+	cd boost_1_61_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -40,7 +40,7 @@ download and build poco (**complete edition**)
 1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-    tar xzf poco-1.6.1-all.tar.gz
+    tar xzf poco-1.7.3-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 2. Install prerequisite
@@ -59,7 +59,7 @@ Either install it from your software center, or install it manually
 3. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
-    cd poco-1.6.1-all/
+    cd poco-1.7.3-all/
     ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page  --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
@@ -67,12 +67,44 @@ Either install it from your software center, or install it manually
 Protobuf
 ==================================
 
-Protobuf compiler is already installed on the system, but we need the library :
+Protobuf compiler is already installed on the system, but its version is too old for us.
+To install newer version, we need first to uninstall the existing one :
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install libprotoc-dev protobuf-compiler
+	sudo apt-get purge libprotoc-dev protobuf-compiler
 ~~~~~~~~~~~~~~~
 
+Download and build Protobuf compiler :
+
+~~~~~~~~~~~~~~~
+	sudo apt-get install autoconf libtool
+	wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
+	tar -vxzf ./protobuf-2.6.1.tar.gz
+	cd protobuf-2.6.1
+	./autogen.sh
+	./configure
+	make
+	sudo make install
+~~~~~~~~~~~~~~~
+
+Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
+
+~~~~~~~~~~~~~~~
+	ln -s /usr/local/bin/protoc /usr/bin/protoc
+~~~~~~~~~~~~~~~
+
+Finish install and check installation :
+
+~~~~~~~~~~~~~~~
+	sudo ldconfig
+	protoc --version
+~~~~~~~~~~~~~~~
+
+Should echo :
+
+~~~~~~~~~~~~~~~
+libprotoc 2.6.1
+~~~~~~~~~~~~~~~
 
 
 libudev
@@ -153,7 +185,7 @@ Configure repo
 ---------------------------
 
 Create the sources/CMakeListsUserConfig.txt (from the CMakeListsUserConfig.sample.txt) and change paths (Boost, Poco, etc...) according to your configuration (don't forget to remove #). Example with Boost :
-set(BOOST_ROOT "/path/to/boost/boost_1_60_0")
+set(BOOST_ROOT "/path/to/boost/boost_1_61_0")
 
 Generate makefile
 ---------------------------
@@ -169,9 +201,17 @@ Build Yadoms
 ---------------------------
 
 ~~~~~~~~~~~~~~~
-	cd projects
-	make
+	cmake --build projects
 ~~~~~~~~~~~~~~~
+
+
+Alternatively, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator for two cores ( `-j3` for three cores,...)
+
+~~~~~~~~~~~~~~~
+        cd projects
+        make -j2
+~~~~~~~~~~~~~~~
+
 
 Run Yadoms
 ----------------------------

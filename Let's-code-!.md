@@ -1,39 +1,50 @@
 Here are exposed the main principles to write the code of your plugin. In example below, we suppose that the created plugin name is `MyPlugin`.
+Here is only discussed on the C++ plugin code. See [[How to start]] for more information.
 
-Your plugin will take place in a library. Yadoms will load dynamically this library. To make Yadoms recognize your plugin, you have to provide 2 elements :
-* A class implementing the IPlugin interface, which does the main plugin job.
-* A static exported function `construct`, which aims to create an instance of your class
+Your plugin will be an executable, written in C++ language. Yadoms will start, stop and dial with it. A plugin can have several instances. This executable depends on (=link with) these libraries :
+* plugin_cpp_api
+* yadoms-shared
+
+To make Yadoms recognize your plugin, your code must contain :
+* A class implementing the `plugin_cpp_api::IPlugin` interface, which will do the main plugin job.
+* A declaration of the plugin, by a call to `IMPLEMENT_PLUGIN` macro (takes the class name as parameter)
 
 # Recommended file structure
 Plugin is generally composed by these files (at least !) :
-* MyPlugin.h : declaration of the class (CMyPlugin) implementing the IPlugin interface
-* MyPlugin.cpp : definition of CMyPlugin. Also declare the exported `construct` method
+* MyPlugin.h : declaration of the class (CMyPlugin) implementing the `plugin_cpp_api::IPlugin` interface
+* MyPlugin.cpp : definition of CMyPlugin. Also declare the main plugin class with `IMPLEMENT_PLUGIN` macro.
 * MyPluginConfiguration.h : declaration of the configuration getter class (CMyPluginConfiguration)
 * MyPluginConfiguration.cpp : definition of CMyPluginConfiguration
 
+# Declare the plugin main class
+To make `plugin_cpp_api` instance your plugin, you have to declare the main class using the `IMPLEMENT_PLUGIN` macro.
+In MyPlugin.cpp, simply call this macro like :
+
+    #include <plugin_cpp_api/ImplementationHelper.h>
+    IMPLEMENT_PLUGIN(CMyPlugin)
+
+# How is your plugin invoked
+When user creates an instance of your plugin, Yadoms will start the plugin executable, construct the `CMyPlugin` class, and call `CMyPlugin::dowork` method.
+
 # Namespace
-We recommend to use an alias for the plugin API namespace (as in the reste of this example), adding this line in yout MyPlugin.h file :
+We recommend to use an alias for the plugin API namespace (as in the rest of this example), adding this line in your MyPlugin.h file :
 
     // Shortcut to yPluginApi namespace
     namespace yApi = shared::plugin::yPluginApi;
 
 In the rest of your code, you can then access to a function/object of the yPluginApi like : `yApi::IDeviceCommand`
 
-# The construct function
-This function gives Yadoms the mean to instantiate your main class.
-A macro helper is provided to declare this function. In MyPlugin.cpp, simply call this macro like :
-
-    #include <shared/plugin/ImplementationHelper.h>
-    IMPLEMENT_PLUGIN(CMyPlugin)
-
 # The main class CMyPlugin
-This class manage all your plugin. It must implement IPlugin (note that IPlugin is in shared::plugin namespace), like :
+This class manage all your plugin. It must implement `plugin_cpp_api::IPlugin`, like :
 
     #pragma once
-    #include <shared/plugin/IPlugin.h>
+    #include <plugin_cpp_api/IPlugin.h>
     #include "MyPluginConfiguration.h"
 
-    class CMyPlugin: public shared::plugin::IPlugin
+    // Shortcut to yPluginApi namespace
+    namespace yApi = shared::plugin::yPluginApi;
+
+    class CMyPlugin: public plugin_cpp_api::IPlugin
     {
     public:
        //--------------------------------------------------------------
@@ -47,7 +58,7 @@ This class manage all your plugin. It must implement IPlugin (note that IPlugin 
        virtual ~CMyPlugin();
 
        // IPlugin implementation
-       virtual void doWork(boost::shared_ptr<yApi::IYPluginApi> context);
+       virtual void doWork(boost::shared_ptr<yApi::IYPluginApi> api);
       // [END] IPlugin implementation
 
     private:
@@ -62,13 +73,13 @@ Note that this class do only 2 things :
 * Store the plugin configuration
 
 ## doWork function
-The dowork function contains mainly a loop (almost infinite). This function receive an instanciation of the IYPluginApi (`context`). This object allows your plugin to interact with Yadoms.
-Your plugin will receive commands from Yadoms by the event handler (`context->getEventHandler()`). This object enables to wait for a Yadoms command without CPU load.
+The dowork function contains the plugin main loop. This function receives an instantiation of the IYPluginApi (`api`). This object allows your plugin to interact with Yadoms.
+Your plugin will receive commands from Yadoms by the event handler (`api->getEventHandler()`). This object enables to wait for a Yadoms command without CPU load.
 The example for MyPlugin.cpp file, containing a simple doWork function :
 
     #include "stdafx.h"
     #include "MyPlugin.h"
-    #include <shared/plugin/ImplementationHelper.h>
+    #include <plugin_cpp_api/ImplementationHelper.h>
     
     // Use this macro to define all necessary to make your library a Yadoms valid plugin.
     // Note that you have to provide some extra files, like package.json, and icon.png
@@ -82,56 +93,52 @@ The example for MyPlugin.cpp file, containing a simple doWork function :
     {
     }
 
-    void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> context)
+    void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> api)
     {
-       try
+       YADOMS_LOG(debug) << "CMyPlugin is starting...";
+ 
+       // Load configuration values (provided by database)
+       m_configuration.initializeWith(api->getConfiguration());
+ 
+       // Informs Yadoms about the plugin actual state
+       context->setPluginState(yApi::historization::EPluginState::kRunning);
+ 
+       // the main loop
+       while (1)
        {
-          YADOMS_LOG(debug) << "CMyPlugin is starting...";
-    
-          // Load configuration values (provided by database)
-          m_configuration.initializeWith(context->getConfiguration());
-    
-          // Informs Yadoms about the plugin actual state
-          context->setPluginState(yApi::historization::EPluginState::kRunning);
-    
-          // the main loop
-          while (1)
+          // Wait for an event
+          switch(api->getEventHandler().waitForEvents())
           {
-             // Wait for an event
-             switch(context->getEventHandler().waitForEvents())
+          case yApi::IYPluginApi::kEventStopRequested:
              {
-             case yApi::IYPluginApi::kEventDeviceCommand:
-                {
-                   // A command was received from Yadoms
-                   ...
-                   break;
-                }
-             case yApi::IYPluginApi::kEventUpdateConfiguration:
-                {
-                   // Configuration was updated
-                   ...
-                   break;
-                }
-             default:
-                {
-                   YADOMS_LOG(error) << "Unknown or unsupported message id " << context->getEventHandler().getEventId();
-                   break;
-                }
+                 // Yadoms request the plugin to stop. Note that plugin must be stop in 10 seconds max, otherwise it will be killed.
+                 api->setPluginState(yApi::historization::EPluginState::kStopped);
+                 return;
+             }
+          case yApi::IYPluginApi::kEventDeviceCommand:
+             {
+                // A command was received from Yadoms
+                ...
+                break;
+             }
+          case yApi::IYPluginApi::kEventUpdateConfiguration:
+             {
+                // Configuration was updated
+                ...
+                break;
+             }
+          default:
+             {
+                YADOMS_LOG(error) << "Unknown or unsupported message id " << api->getEventHandler().getEventId();
+                break;
              }
           }
        }
-       // Plugin must catch this end-of-thread exception to make its clean-up.
-       // If no clean-up is necessary, still catch it, or Yadoms will consider
-       // as a plugin failure.
-       catch (boost::thread_interrupted&)
-       {
-          YADOMS_LOG(information) << "Thread is stopping...";
-       }
     
-       context->setPluginState(yApi::historization::EPluginState::kStopped);
+       api->setPluginState(yApi::historization::EPluginState::kStopped);
     }
 
-Note that all the code must be in a `try {} catch (boost::thread_interrupted&)` block, the only way to make Yadoms stop gracefully your plugin.
+Note that the only way to stop gracefully a plugin is on Yadoms request (`yApi::IYPluginApi::kEventStopRequested`event). All other exit ways will be considered as a plugin error.
 
 ## The event handler
 You can use the event handler for custom events or timers.
@@ -149,7 +156,7 @@ We can for example create a periodic timer, sending an event every 30 seconds to
 
 To receive the event, simply add, in the doWork function the case on your event ID :
 
-    void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> context)
+    void CMyPlugin::doWork(boost::shared_ptr<yApi::IYPluginApi> api)
     {
        try
        {
@@ -157,7 +164,7 @@ To receive the event, simply add, in the doWork function the case on your event 
           while (1)
           {
              // Wait for an event
-             switch(context->getEventHandler().waitForEvents())
+             switch(api->getEventHandler().waitForEvents())
              {
              case yApi::IYPluginApi::kEventDeviceCommand:
                 ...
@@ -172,7 +179,7 @@ To receive the event, simply add, in the doWork function the case on your event 
              
              default:
                 {
-                   YADOMS_LOG(error) << "Unknown or unsupported message id " << context->getEventHandler().getEventId();
+                   YADOMS_LOG(error) << "Unknown or unsupported message id " << api->getEventHandler().getEventId();
                    break;
                 }
              }

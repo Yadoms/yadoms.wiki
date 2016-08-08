@@ -1,7 +1,7 @@
 The best plugin example is the FakePlugin, which do nothing realistic in the domotic world, but implements all the concepts of a Yadoms plugin :
 
 * Building
-* Declaration
+* Declaration of devices and keywords
 * Configuration management
 * Receive and process commands from Yadoms
 * Send data acquisitions

@@ -1,6 +1,7 @@
-The easiest solution to develop a plugin, is to get the Yadoms Plugin Development Kit (YPDK).
-Another solution is to get and build entire Yadoms project from sources, and to develop your plugin in the sources/plugins path.
-You will also find many example and resources viewing existing plugins code. In particular, FakePlugin plugin is provided as example, demonstrating almost all functionalities related to plugin.
+First you have to get and build entire Yadoms project from sources. You will develop your plugin in the sources/plugins path.
+You will also find many examples and resources viewing existing plugins code :
+* FakePlugin plugin is provided as example, and demonstrates all functionalities related to plugin.
+* If you are looking for easier to read plugins, take a look at MegatecUps or FreeMobileSMS (but use only a few of all available functions).
 
 First create a folder with your plugin name in sources/plugins.
 
@@ -10,6 +11,15 @@ To make a plugin be recognized by Yadoms, these files are required :
 * package.json : provide informations about your plugin to Yadoms. Also provide the configuration schema of your plugin (if it needs a serial port, custom options...)
 * icon.png : the visual identity of your plugin
 
+To understand well how a plugin works, you can active developer mode (in `yadoms.ini` configuration file), to be able to create instances of development `dev-xxx` plugins (like `dev-fakePlugin`).
+
+# Plugin main principles
+A plugin is mainly composed of an infinite loop (implemented in the doWork method). In this loop, plugin code waits for events. Events can be :
+* a command from Yadoms
+* a configuration update notification from Yadoms
+* a stop request (plugin have to finished as soon as possible)
+* user custom events like timers, communication events (ie from a serial port...), etc...
+
 # Build your plugin
 Yadoms and all of its components are using CMake to generate project files. You have to write the CMakeLists.txt file for your plugin.
 Yadoms build system will parse all plugin folders for the CMakeLists.txt, and call it to build project files.
@@ -18,7 +28,7 @@ Some macros are provided so it is easy to write it (see FakePlugin as example).
 
 # Dependencies
 If your plugin requires dependencies, please read this section.
-Note that cmake will only generate project files if required dependencies are found on the system. For example, smsDialer plugin requires the Gammu library. If Gammu is not found on your system, smsDialer will not be built (project files are not generated). The reason is that plugins are optional at full Yadoms project build. So in your CMakeLists.txt, you have to condition the project files generation at dependencies availability (See smsDialer plugin for example).
+Note that CMake will only generate project files if required dependencies are found on the system. For example, smsDialer plugin requires the Gammu library. If Gammu is not found on your system, smsDialer will not be built (project files are not generated). The reason is that plugins are optional at full Yadoms project build. So in your CMakeLists.txt, you have to condition the project files generation at dependencies availability (See smsDialer plugin for example).
 
 Example of plugin with dependency check :
 
@@ -61,6 +71,8 @@ Let explain all fields :
       }
     }
 ```
+
+The credits field supports [mardown](https://en.wikipedia.org/wiki/Markdown).
 
 See [[this page|Configuration]] for the configurationSchema section (same as for widgets).
 

@@ -1,4 +1,4 @@
-All plugins are describes below:
+All plugins are described below:
 
 [[OneWire]]
 
@@ -6,11 +6,9 @@ All plugins are describes below:
 
 [[FreeMobileSMS]]
 
-[[LinuxSystemInformation]]
+[[MailSender]]
 
 [[MegatecUps]]
-
-[[RaspberryPiSystemInformation]]
 
 [[Rfxcom]]
 
@@ -18,8 +16,10 @@ All plugins are describes below:
 
 [[SmsDialer]]
 
+[[SystemInformation]]
+
+[[TeleInfo]]
+
 [[WeatherUnderground]]
 
-[[WindowsSystemInformation]]
-
-[[Zwave]]
+[[Z-Wave]]

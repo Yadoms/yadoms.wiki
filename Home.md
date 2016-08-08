@@ -4,10 +4,10 @@ Yadoms is open source, simple, powerful, flexible and multi-platform home automa
 
 This wiki explains all about Yadoms. How to install, How to use, How to compile and How to extend it.
 
-Our official web site is here: [http://www.yadoms.com](http://www.yadoms.com)
+Our [official web site is here](http://www.yadoms.com).
 
-To contact development team, if you have any question, the forum is located on [http://www.yadoms.com/forum](http://www.yadoms.com/forum).
-If you have an issue you can post it using github [https://github.com/Yadoms/yadoms/issues] at (https://github.com/Yadoms/yadoms/issues)
+To contact development team if you have any question, please use [the forum](http://www.yadoms.com/forum).
+If you have an issue you can report it using [github issue tracker](https://github.com/Yadoms/yadoms/issues).
 
 ## How to install
 
@@ -18,6 +18,10 @@ If you have an issue you can post it using github [https://github.com/Yadoms/yad
 [[Run Yadoms|How to run Yadoms]]
 
 [[Use Yadoms|How to use Yadoms]]
+
+## Supported devices
+
+[[Actually supported devices list|Supported devices]]
 
 ## How to translate
 

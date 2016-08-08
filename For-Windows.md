@@ -2,8 +2,8 @@
 
 Tool  | Version
 ------------- | -------------
-[CMake](http://www.cmake.org/)  | v3.2 and latest
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2010 (v10), 2012 (v11), 2013 (v12) or 2015 (v14)
+[CMake](http://www.cmake.org/)  | v3.2 and v3.3
+[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12) or 2015 (v14)
 
 # Libraries needed
 
@@ -37,7 +37,7 @@ OpenSSL (optional, needed for MailSender plugin)
 ---------------------
 OpenSSL must be installed before Poco.
 
-1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html . OpenSSL must be installed in C:\OpenSSL folder.
+1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 2. Build Poco (see above).
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
@@ -65,7 +65,8 @@ NetSSL_OpenSSL
 
 Note that Crypto and NetSSL_OpenSSL are optional, needed for mailSender plugin. In the case you want mailSender, install OpenSSL before Poco (see below).
 
-Save and close the file
+Save and close the file.
+
 Build Poco libraries by launching build_vs{XXX}.cmd ( {XXX} is the compiler version you want to use, build_vs120.cmd for VisualStudio 2013)
 
 
@@ -85,7 +86,7 @@ Then, our cmake needs to know the POCO_ROOT folder.
 There are two ways to do it:
 
 1. Either : create the POCO_ROOT environment variable 
-2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.6.0-all")
+2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : SET(POCO_ROOT "D:/dev/poco-1.7.3-all")
 
 
 Protobuf
@@ -151,7 +152,17 @@ First build the Visual Studio solution, by running our batch file :
 trunk/cmake_windows.cmd
 ~~~~~~
 
-The projects and solution are generated in the trunk/projects folder.
+The projects and solution are generated in the `trunk/projects` folder.
+To build, you can open `trunk/projects/yadoms.sln` with your IDE, or use this command line (from `trunk/projects` folder) :
+
+~~~~~~
+cmake --build . --config Release
+~~~~~~
+
+Replace `Release` by `Debug` to build debug version.
+
+Binaries will be written into `trunk/builds` folder.
+
 
 # Debug
 

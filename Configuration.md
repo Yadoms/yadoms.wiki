@@ -35,6 +35,8 @@ They must be directly in the parameter description in the package.json like this
 
 In this case the translated fields must be found in all language files except en.json in the following format. This example can be found in the fr.json file
 
+The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown).
+
 ```json
 {
    "configurationSchema" : {

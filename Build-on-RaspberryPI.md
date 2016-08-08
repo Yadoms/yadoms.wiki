@@ -17,18 +17,18 @@ The debian wheezy comes with an older g++ version, so you probably need to insta
 Boost
 ==================================
 
-Download boost_1_60_0.tar.bz2 on http://www.boost.org/users/download/
+Download boost_1_61_0.tar.bz2 on http://www.boost.org/users/download/
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget http://downloads.sourceforge.net/project/boost/boost/1.60.0/boost_1_60_0.tar.bz2
-	tar xjf boost_1_60_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2
+	tar xjf boost_1_61_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_60_0
+	cd boost_1_61_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -62,14 +62,14 @@ Download Poco (**complete edition**) on http://pocoproject.org/download
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget http://pocoproject.org/releases/poco-1.6.1/poco-1.6.1-all.tar.gz
-	tar xzvf poco-1.6.1-all.tar.gz
+    wget http://pocoproject.org/releases/poco-1.7.3/poco-1.7.3-all.tar.gz
+	tar xzvf poco-1.7.3-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Poco :
 
 ~~~~~~~~~~~~~~~
-	cd poco-1.6.1-all
+	cd poco-1.7.3-all
     ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
@@ -188,7 +188,7 @@ So download it and built it :
 
 Gammu (optional, needed for SmsDialer plugin)
 =================
-Download and build Gammu
+Download Gammu from http://fr.wammu.eu/download/gammu/source/ and build
 ~~~~~~~~~~~~~~~
     wget http://dl.cihar.com/gammu/releases/gammu-1.36.8.tar.gz
     tar zxvf gammu-1.36.8.tar.gz
@@ -255,13 +255,13 @@ Build Yadoms
 ---------------------------
 
 ~~~~~~~~~~~~~~~
+        cmake --build projects
+~~~~~~~~~~~~~~~
+
+Alternatively, if you are using a RaspberriPI 2 or more (with multi cores), you can increase the build speed by using `-j2` commutator of make
+
+~~~~~~~~~~~~~~~
 	cd projects
-	make
-~~~~~~~~~~~~~~~
-
-Important, if you are using a RaspberriPI 2 or more (with multi cores), you can increase the build speed by using `-j2` commutator
-
-~~~~~~~~~~~~~~~
         make -j2
 ~~~~~~~~~~~~~~~
 
