@@ -11,7 +11,8 @@ If you have an issue you can report it using [github issue tracker](https://gith
 
 ##Licence
 
-[Licence information](https://github.com/Yadoms/yadoms/blob/master/LICENSE.md)
+The Yadoms main application is under « GPL v3 and additional rights » license.
+For more information you can find licence file here : [Licence information](https://github.com/Yadoms/yadoms/blob/master/LICENSE.md)
 
 ## How to install
 
