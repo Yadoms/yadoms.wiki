@@ -8,6 +8,8 @@ Add a string value named `debugger`, containing the string `vsjitdebugger.exe`.
 
 Next time Yadoms will start your plugin, you will prompted for open a debugger, that will stop at your plugin first line.
 
+Now just open your source files (with File/Open menu command) to set breakpoints or debug step-by-step.
+
 # On Linux (Ubuntu)
 
 TODO
