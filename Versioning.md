@@ -11,9 +11,10 @@ Yadoms is versioned as follow : XX.YY.ZZ where:
 
 ## Plugin / Widget / Script interpreters versioning
 
-Each extension is versioned as follow : XX.YY where:
+Each extension is versioned as follow : XX.YY.ZZ where:
 * XX is the major version of the component
 * YY is the minor version of the component
+* ZZ is the revision number of the component
 
 ## Release type
 
