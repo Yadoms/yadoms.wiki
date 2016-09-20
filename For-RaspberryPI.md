@@ -1,6 +1,4 @@
-As yadoms use many boost libraries, the build time is very long. (about 5 hours)
-
-There are two choice, either directly build on Raspberry PI, or cross compile yadoms from a linux computer and copy files to target
+It's actually only possible to build directly on a Raspberry Pi. As Yadoms uses many boost libraries, the build time is very long. (about 5 hours).
 
 [[Build on RaspberryPI]]
 
