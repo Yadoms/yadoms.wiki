@@ -54,22 +54,22 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ~~~~~~~~~~~~~~~
 
 
-Boost 1.59
+Boost 1.61
 ==================================
 Boost must be cross compiled because the apt-get do not provide all requested libraries.
 
 
-Download boost_1_59_0.tar.bz2 from http://www.boost.org
+Download boost_1_61_0.tar.bz2 from http://www.boost.org
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xjf boost_1_59_0.tar.bz2
+	tar xjf boost_1_61_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_59_0
+	cd boost_1_61_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -93,16 +93,15 @@ Cross compile OpenSSL
 ==================================
 
 Download the latest stable version of openssl
-Tested with : 1.0.2 stable
+
+Version 1.0.x is working.
+Version 1.1.x is not working well
 
 Extract the package
 
 ~~~~~~~~~~~~~~~
 	tar xzf openssl-1.0.2e.tar.gz
 ~~~~~~~~~~~~~~~
-
-and add these two lines a the end of the document
-
 
 ~~~~~~~~~~~~~~~
 apt-get source libunwind
@@ -114,7 +113,7 @@ Compile the sources
 
 export cross=arm-linux-gnueabihf-
 
-./Configure dist --prefix=/usr/local/rpi os/compiler:arm-linux-gnueabihf
+./Configure dist --prefix=/path/to/makeinstall/dist os/compiler:arm-linux-gnueabihf
 
 make CC="${cross}gcc" AR="${cross}ar r" RANLIB="${cross}ranlib"
 
