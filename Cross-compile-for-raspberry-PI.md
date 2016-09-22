@@ -113,7 +113,7 @@ Compile the sources
 
 export cross=arm-linux-gnueabihf-
 
-./Configure dist --prefix=/path/to/makeinstall/dist os/compiler:arm-linux-gnueabihf
+./Configure --prefix=/path/to/makeinstall/dist os/compiler:arm-linux-gnueabihf
 
 make CC="${cross}gcc" AR="${cross}ar r" RANLIB="${cross}ranlib"
 
@@ -159,7 +159,7 @@ In System Specific Flags, remove the following flags
 In System Specific Libraries, remove the following defines
 
 ~~~~~~~~~~~~~~~
--L$(STLPORT_LIB) -lstlport_arm-linux-gcc
+-L$(STLPORT_LIB)
 ~~~~~~~~~~~~~~~
 
 and 
@@ -168,10 +168,10 @@ and
 -lstlport_arm-linux-gcc
 ~~~~~~~~~~~~~~~
 
-set the openssl directory
+set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist in this page)
 ~~~~~~~~~~~~~~~
-OPENSSL_INCLUDE    = /usr/local/rpi/include
-OPENSSL_LIB        = /usr/local/rpi/lib
+OPENSSL_INCLUDE    = /path/to/makeinstall/dist/include
+OPENSSL_LIB        = /path/to/makeinstall/dist/lib
 ~~~~~~~~~~~~~~~
 
 Save and return to poco root
