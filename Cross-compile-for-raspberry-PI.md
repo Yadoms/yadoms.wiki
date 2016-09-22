@@ -28,7 +28,7 @@ Start with making a folder in your home directory called raspberrypi.
 Go in to this folder and pull down the ENTIRE tools folder you mentioned above:
 
 ~~~~~~~~~~~~~~~
-git clone git://github.com/raspberrypi/tools.git
+git clone --depth=1 git://github.com/raspberrypi/tools.git
 ~~~~~~~~~~~~~~~
 
 The tools repository contains many toolchains.
