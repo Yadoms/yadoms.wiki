@@ -113,11 +113,11 @@ Compile the sources
 
 export cross=arm-linux-gnueabihf-
 
-./Configure --prefix=/path/to/makeinstall/dist os/compiler:arm-linux-gnueabihf
+./Configure --prefix=/path/to/makeinstall/dist/openssl os/compiler:arm-linux-gnueabihf
 
 make CC="${cross}gcc" AR="${cross}ar r" RANLIB="${cross}ranlib"
 
-sudo make install
+make install
 ~~~~~~~~~~~~~~~
 
 Cross compile POCO 
@@ -168,7 +168,7 @@ and
 -lstlport_arm-linux-gcc
 ~~~~~~~~~~~~~~~
 
-set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist in this page)
+set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist/openssl in this page)
 ~~~~~~~~~~~~~~~
 OPENSSL_INCLUDE    = /path/to/makeinstall/dist/include
 OPENSSL_LIB        = /path/to/makeinstall/dist/lib
@@ -192,10 +192,14 @@ make -s
 PCRE
 ===============
 
+Download pcre sources from http://www.pcre.org
+Take PCRE v1 (not v2)
+Extract it
+
 `````
-./configure --host=arm-linux-gnueabihf CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/home/jeanmichel/Bureau/raspberry/pcre-8.37/rpi
+./configure --host=arm-linux-gnueabihf CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/path/to/makeinstall/dist/pcre
 make
-sudo make install
+make install
 `````
 
 
@@ -204,14 +208,14 @@ Protobuf
 
 In order to build with protobuf, you need to build and install it for host; then cross compile it.
 
-Host protobug is used to generate header file (with protoc)
-Cross compiled version is used to link yadoms
+Host protobuf is used to generate header file (with protoc)
+Cross compiled version is used to link with yadoms
 
 For host
 -----------
 
 `````
-	sudo apt-get install autoconf libtool
+    sudo apt-get install autoconf libtool
     wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
     tar -vxzf ./protobuf-2.6.1.tar.gz
     cd protobuf-2.6.1
