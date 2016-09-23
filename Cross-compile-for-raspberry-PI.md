@@ -241,7 +241,9 @@ sudo make install
 Python
 ===============
    
+`````
 sudo apt-get install python python-dev
+`````
 
    
 download python   
@@ -250,26 +252,36 @@ download python
 Depending on the RaspberryPI, you must use the same python version
 For example, for Raspbian Jessy (2.7.9-1) , for Whezzy (2.7.3-4+deb7u1)
 
-
+`````
 tar xzf Python-2.7.11.tgz
+`````
 
 Build for system
 ----------------
 
-	cd Python-2.7.11/
-	./configure
-	make python Parser/pgen
-	mv python hostpython
-	mv Parser/pgen Parser/hostpgen	
-	make distclean
+`````
+cd Python-2.7.11/
+./configure
+make python Parser/pgen
+mv python hostpython
+mv Parser/pgen Parser/hostpgen	
+make distclean
+`````
 
 Cross compile
 -------------
-   
-CC=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/home/jeanmichel/Bureau/raspberry/pythonBuild --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
-make
-sudo make install
 
+Adjust the first line "CC=...." to make path match to raspberrypi tools.
+
+
+
+`````   
+CC=/path/to/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/path/to/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/path/to/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/path/to/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/path/to/makeinstall/dist/python --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
+
+make
+
+make install
+`````
 
 
 Postgresql (optional)
