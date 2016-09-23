@@ -247,6 +247,10 @@ sudo apt-get install python python-dev
 download python   
 ---------------
 
+Depending on the RaspberryPI, you must use the same python version
+For example, for Raspbian Jessy (2.7.9-1) , for Whezzy (2.7.3-4+deb7u1)
+
+
 tar xzf Python-2.7.11.tgz
 
 Build for system
