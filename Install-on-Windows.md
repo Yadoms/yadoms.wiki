@@ -22,7 +22,7 @@ In case you want to change configuration values (such as default port, database 
 2. Edit configuration file "yadoms.ini" with any text editor (it is fully documented and well explained)
 3. Start the service
 
-# User portable version (zip)
+# Use portable version (zip)
 
 Unzip the package anywhere on the hard drive and start Yadoms by running "bin/yadoms.exe"
 A black command like window will open and display Yadoms output/logs.
