@@ -2,7 +2,7 @@ On Windows OS you can either install Yadoms with the autmoatic installer, or use
 
 # Use installer
 
-To install yadoms, just run "Yadoms-x.x.x-x-win32.exe" and follow the wizard.
+To install Yadoms, just run "Yadoms-x.x.x-x-win32.exe" and follow the wizard.
 
 During the setup process, you have the choice to install yadoms as a service.
 
