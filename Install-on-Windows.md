@@ -1,4 +1,4 @@
-On Windows OS you can either install Yadoms as a service, or use the portable version.
+On Windows OS you can either install Yadoms with the autmoatic installer, or use the portable version.
 
 # Use installer
 
