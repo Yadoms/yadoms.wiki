@@ -1,6 +1,11 @@
-# HTTPS and SSL Certificates
+
+***
 
 Available for version >= 1.0.1 Beta
+
+***
+
+# HTTPS and SSL Certificates
 
 You can activate SSL to use Yadoms using HTTPS instead of HTTP protocol
 
