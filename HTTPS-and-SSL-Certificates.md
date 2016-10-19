@@ -94,7 +94,7 @@ Take the .crt file and the .key file and copy near yadoms executable.
 
 ### Windows
 
-TODO
+#TODO
 
 ## Configuration
 
