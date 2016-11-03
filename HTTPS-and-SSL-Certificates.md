@@ -18,6 +18,46 @@ This certificate can be freely generated onto your computer and used as is.
 
 The main drawback of a self signed certificate is that all browser won't let you navigate onto the website until you have made an exception to allow this site. The securisation level of your self signed certificate and an official one is the same !
 
+### Online
+
+You can freely generate self signed certificate online.
+For example you can use [http://www.cert-depot.com/](http://www.cert-depot.com/)
+
+Enter your common name and clic on "Get certificate". 
+This name is embedded in the certificate
+
+![](/https/cert-depot_step1.png)
+
+Enter all information you want (it is optionnal)
+
+**The "validity period" is in deys and when this period expires your certificate have to be re-generated.**
+
+**The "PFX file password" has to be saved because you cannot retrieve it.**
+
+![](/https/cert-depot_step1.png)
+
+Clic on the button "Download KEY + PEM", it will make you download a zip file that contains to files:
+* xxxxxxx.public.pem : It is your certificate file. You have to set it into server.certificateFile section
+* xxxxxxx.private.pem : It is your private key file. You have to set it into server.privateKeyFile section
+
+Extract these two files into your yadoms folder and fill the yadoms.ini file like that
+```ini
+[server]
+useSSL=true
+
+[openSSL]
+;indicates the certificate file
+server.certificateFile = ${application.configDir}/xxxxxxx.public.pem
+;indicates that the key is provided using a file
+server.privateKeyPassphraseHandler.name = KeyFileHandler
+;indicates that the key file name
+server.privateKeyFile = ${application.configDir}/xxxxxxx.private.pem
+;indicates the password of the certificate
+server.privateKeyPassphraseHandler.options.password = **password**
+;indicates that there is no verification server side
+server.verificationMode = none
+```
+
 ### Linux
 
 This is the procedure to create certificate under Linux. A certificate generated with Linux works onto an other system like Windows.
@@ -101,10 +141,6 @@ Enter pass phrase for ca.key: (password)
 This will generate your certificate under .crt extension.
 
 Take the .crt file and the .key file and copy near yadoms executable.
-
-### Windows
-
-#TODO
 
 ## Configuration
 
