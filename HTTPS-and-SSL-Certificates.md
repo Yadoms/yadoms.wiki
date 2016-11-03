@@ -7,7 +7,9 @@ Available for version >= 1.0.1 Beta
 
 # HTTPS and SSL Certificates
 
-You can activate SSL to use Yadoms using HTTPS instead of HTTP protocol
+You can activate SSL to use Yadoms using HTTPS instead of HTTP protocol.<br>
+<img src="wiki/images/https/HTTPS_icon.png" width=100px"/>
+This operation allow you to encrypt all data between web clients and your server even your password or your house information.
 
 ## Create Self signed certificate
 
@@ -117,6 +119,7 @@ In openSSL section uncomment all options and fill right values:
 
 ## Example
 
+### yadoms.ini
 ```ini
 [server]
 useSSL=true
@@ -133,3 +136,34 @@ server.privateKeyPassphraseHandler.options.password = serverPass
 ;indicates that there is no verification server side
 server.verificationMode = none
 ```
+
+### server.key
+
+```
+-----BEGIN RSA PRIVATE KEY-----
+Proc-Type: 4,ENCRYPTED
+DEK-Info: DES-EDE3-CBC,45F1BBE28D0641F6
+
+97MFDDfjhhkdhdoJFDfjovfVC145ddfdff12VDvfVFGDFGFDvfdFDFo/Fgfvxb/R
+khJrpmXHWBP6vplXpPYSsvxQEtH9NRaUPFwBYRaPVkDaSPbcnPcwTHY7iNaGQh9Q
+O2Sm2UQuLljwHCkIo5+7SkDaat/FtrM5EDKiacnHiLdE+Bz5sqiCBKk36UxGeD+L
+...
+idO77yMvQAOXNFc956eCWJjXi2yrfTCtB3CpUGlZ1RFG3afBgrTb1hImT0nr1OIx
+wylnBaVzRm7h57YveKY1NJV51PuNvlsHS4wMQTOIx9EjSkMk5VP5AQ2Ikjq1sazF
+1d0fgf5445fgHJHGffgfg14fgGHJhTNGH2RVvQW2Ms7Aj6N9H62d45Aw==
+-----END RSA PRIVATE KEY-----
+```
+
+### server.crt
+
+```
+-----BEGIN CERTIFICATE-----
+MIISDDCCAZcCCQCG+gKZ7iXT8DANBgkqhkiG9w0BAQUFADBbMQswCQYDVQQGEwJG
+UjELMAkGA1UECAwCUkgxDzANBgNVBAcMBlNveW9uczEMMAoGA1UECgwDTlNFMQsw
+CQYDVQQLDAJCRTETMBEGA1UEAwwKZmlwc1NlcnZlcjAeFw0xNjA5MjYwOTU1MDFa
+...
+h8mEVD1Jv5OIvNppFyRXU1nGqdJVtRnDTAukywHr+9gMjymuVfGs8NYN4Lzp9YRX
+E4ENdDFeWfg4gf5d6udMF4pRcYrlSXzIV546IuC1+EFDHv+cLKgAA==
+-----END CERTIFICATE-----
+```
+
