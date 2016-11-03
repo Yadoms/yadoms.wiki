@@ -1,6 +1,7 @@
 * [[How to run Yadoms]]
     * [[Windows Service]]
     * [[Start Yadoms on boot]]
+    * [[Securize Yadoms with HTTPS|HTTPS-and-SSL-Certificates]]
 
 * [[Maintenance]]	
 	
