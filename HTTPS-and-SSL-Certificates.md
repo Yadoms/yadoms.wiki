@@ -26,7 +26,7 @@ For example you can use [http://www.cert-depot.com/](http://www.cert-depot.com/)
 Enter your common name and clic on "Get certificate". 
 This name is embedded in the certificate
 
-![](/https/cert-depot_step1.png)
+![](/wiki/https/cert-depot_step1.png)
 
 Enter all information you want (it is optionnal)
 
@@ -34,7 +34,7 @@ Enter all information you want (it is optionnal)
 
 **The "PFX file password" has to be saved because you cannot retrieve it.**
 
-![](/https/cert-depot_step1.png)
+![](/wiki/https/cert-depot_step1.png)
 
 Clic on the button "Download KEY + PEM", it will make you download a zip file that contains to files:
 * xxxxxxx.public.pem : It is your certificate file. You have to set it into server.certificateFile section
