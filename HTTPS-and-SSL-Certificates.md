@@ -8,7 +8,9 @@ Available for version >= 1.0.1 Beta
 # HTTPS and SSL Certificates
 
 You can activate SSL to use Yadoms using HTTPS instead of HTTP protocol.<br>
-<img src="images/https/HTTPS_icon.png" width=100px"/><br/>
+
+![](images/https/HTTPS_icon.png)
+
 This operation allow you to encrypt all data between web clients and your server from passwords to your house information.
 
 ## Create Self signed certificate
@@ -34,7 +36,7 @@ Enter all information you want (it is optionnal)
 
 **The "PFX file password" has to be saved because you cannot retrieve it.**
 
-![](images/https/cert-depot_step1.png)
+![](images/https/cert-depot_step2.png)
 
 Clic on the button "Download KEY + PEM", it will make you download a zip file that contains to files:
 * xxxxxxx.public.pem : It is your certificate file. You have to set it into server.certificateFile section
