@@ -9,7 +9,8 @@ Available for version >= 1.0.1 Beta
 
 You can activate SSL to use Yadoms using HTTPS instead of HTTP protocol.<br>
 
-![](images/https/HTTPS_icon.png =100x)
+![](images/https/HTTPS_icon.png =100x){:width="100px"}.
+
 
 This operation allow you to encrypt all data between web clients and your server from passwords to your house information.
 
