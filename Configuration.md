@@ -63,7 +63,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Color|Configuration-Item-Color]]
 
-[[Configuration-Item-Device]]
+[[Device|Configuration-Item-Device]]
 
 
 ##Containers
