@@ -49,7 +49,7 @@
         * [[Enumeration|Configuration-Item-Enumeration]]
         * [[Boolean|Configuration-Item-Boolean]]
         * [[Color|Configuration-Item-Color]]
-        * [[Configuration-Item-Device]]
+        * [[Device|Configuration-Item-Device]]
         * [[Section|Configuration-Item-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
     * [[Coding tools]]
