@@ -52,17 +52,26 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 ##Common Types
 
 [[Configuration-Item-Integer]]
+
 [[Configuration-Item-Decimal]]
+
 [[Configuration-Item-String]]
+
 [[Configuration-Item-Enumeration]]
+
 [[Configuration-Item-Boolean]]
+
 [[Configuration-Item-Color]]
+
 [[Configuration-Item-Device]]
+
 
 ##Containers
 
 [[Configuration-Item-Section]]
+
 [[Configuration-Item-Radio-Section]]
+
 
 
 ##Binding
