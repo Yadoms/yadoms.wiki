@@ -3,15 +3,15 @@ As you know, a plugin is a separated process of Yadoms. Traditional debugging (d
 
 # Simplest way (should be cross-platform)
 
-The simplest way is to create a empty (or not) file named "waitForDebuggerAtStart" (without any extension), in the plugin executable folder (ie under Windows in : "{Yadoms folder}\builds\DEBUG\plugins\myPlugin\").
+The simplest way is to create a empty (or not) file named `waitForDebuggerAtStart` (without any extension), in the plugin executable folder (ie under Windows in : `{Yadoms folder}\builds\DEBUG\plugins\myPlugin\`).
 If this file exists, the plugin will wait at startup for 120 seconds, for a debugger to attach. Plugin will run normally if no debugger is attached after this time.
 
 Use case example under Windows, with Visual Studio :
-* Create the empty file waitForDebuggerAtStart in {Yadoms folder}\builds\DEBUG\plugins\dev-fakePlugin\
+* Create the empty file `waitForDebuggerAtStart` in `{Yadoms folder}\builds\DEBUG\plugins\dev-fakePlugin\`
 * Start Yadoms (or start a fakePlugin instance from Yadoms dashboard)
 * In Yadoms console, you should see a message saying that plugin is waiting for a debugger
 * On Visual Studio, click on "Debug/Attach to Process..."
-* Select the dev-fakePlugin.exe process and click "Attach"
+* Select the `dev-fakePlugin.exe` process and click "Attach"
 * You can now open sources files, set breakpoints, etc...
 
 This solution does not allow to debug at the very beginning of the plugin execution (static variables initialization for example). In you need such debug, use the second way.
