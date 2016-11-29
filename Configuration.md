@@ -72,6 +72,8 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Radio section|Configuration-Item-Radio-Section]]
 
+[[Combo section|Configuration-Item-Combo-Section]]
+
 
 
 ##Binding
