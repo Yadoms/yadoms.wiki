@@ -33,7 +33,7 @@ There are two ways to do it:
 1. Either : create the BOOST_ROOT environment variable 
 2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : set(BOOST_ROOT "D:/projects/boost_x_yy_z")
 
-OpenSSL (optional, needed for MailSender plugin)
+OpenSSL
 ---------------------
 OpenSSL must be installed before Poco.
 
@@ -62,8 +62,6 @@ Zip
 Crypto
 NetSSL_OpenSSL
 ~~~~~~~~~
-
-Note that Crypto and NetSSL_OpenSSL are optional, needed for mailSender plugin. In the case you want mailSender, install OpenSSL before Poco (see below).
 
 Save and close the file.
 
