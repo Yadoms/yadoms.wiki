@@ -12,6 +12,7 @@ Library | Installation/Compilation
 Boost  | BOOST_ROOT environment variable must point to Boost path. Some libraries must be compiled, see Cmake report
 Poco | POCO_ROOT environment variable must point to Boost path. 
 Protobuf | PROTOBUF_ROOT environment variable must point to Protobuf path. 
+OpenSSL | OPENSSL_ROOT_DIR environment variable must point to OpenSSL path. 
 
 Refer to the [[How to build from sources]] page to get official versions of dependencies.
 
