@@ -38,7 +38,12 @@ OpenSSL
 ---------------------
 OpenSSL must be installed before Poco.
 
-1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html . Install into C:\OpenSSL.
+1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
+
+> Be careful, Poco doesn't build with OpenSSL version v1.1.0c (32/64 bits), neither with all 64 bits version. So choose a v1.0.2x 32-bits version.
+
+> Tested with [this version](https://slproweb.com/download/Win32OpenSSL-1_0_2j.exe).
+
 2. Build Poco (see above).
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
@@ -65,6 +70,14 @@ NetSSL_OpenSSL
 ~~~~~~~~~
 
 Save and close the file.
+
+To tell Poco where to find OpenSSL, edit buildwin.cmd to set OPENSSL_DIR variable to where you installed OpenSSL, ie:
+
+~~~~~~~~~
+set OPENSSL_DIR=C:\OpenSSL-Win32
+~~~~~~~~~
+
+
 
 Build Poco libraries by launching build_vs{XXX}.cmd ( {XXX} is the compiler version you want to use, build_vs120.cmd for VisualStudio 2013)
 
