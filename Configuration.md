@@ -63,6 +63,8 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Color|Configuration-Item-Color]]
 
+[[Icon|Configuration-Icon-picker]]
+
 [[Device|Configuration-Item-Device]]
 
 
