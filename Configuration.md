@@ -65,7 +65,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Icon|Configuration-Icon-picker]]
 
-[[Device|Configuration-Item-Device]]
+[[Keyword|Configuration-Item-Keyword]]
 
 [[List|Configuration-Item-List]]
 
