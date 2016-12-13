@@ -51,6 +51,7 @@
         * [[Color|Configuration-Item-Color]]
         * [[Icon|Configuration-Icon-picker]]
         * [[Device|Configuration-Item-Keyword]]
+        * [[List|Configuration-Item-List]]
         * [[Section|Configuration-Item-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
         * [[Combo section|Configuration-Item-Combo-Section]]
