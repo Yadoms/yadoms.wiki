@@ -52,6 +52,7 @@
         * [[Device|Configuration-Item-Device]]
         * [[Section|Configuration-Item-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
+        * [[Combo section|Configuration-Item-Combo-Section]]
     * [[Coding tools]]
         * [[Enhanced enumerations]]
 
