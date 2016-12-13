@@ -1,4 +1,4 @@
-#Device
+#Keyword
 
 This type allow developper to ask for a keyword of a device selection. He can ask for a list of device that match a capacity (ie: device that get temperature) or the list of device that have a keyword type in particular.
 
@@ -7,10 +7,10 @@ This type allow developper to ask for a keyword of a device selection. He can as
 ##Non optionnal fields
 
 ###Type descriptor
-This field define the type as device
+This field define the type as keyword
 
 ```json
-"type" : "device"
+"type" : "keyword"
 ```
 
 ###Expected keyword access
@@ -45,20 +45,20 @@ This field define the capacity that the device must have at least once. If this 
 ##Example
 
 ```json
-"device" : {
+"keyword" : {
          "name" : "Temp Sensor",
          "description" : "Device which provide switch",
-         "type" : "device",
+         "type" : "keyword",
          "expectedCapacity" : ["switch", "dimmable"],
          "expectedKeywordAccess" : "get"
       }
 ```
 
 ```json
-"device" : {
+"keyword" : {
          "name" : "Data to chart",
          "description" : "Data of a device that will be charted",
-         "type" : "device",
+         "type" : "keyword",
          "expectedKeywordType" : "numeric",
          "expectedKeywordAccess" : "get"
       }
