@@ -67,6 +67,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Device|Configuration-Item-Device]]
 
+[[List|Configuration-Item-List]]
 
 ##Containers
 
