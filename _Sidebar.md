@@ -49,6 +49,7 @@
         * [[Enumeration|Configuration-Item-Enumeration]]
         * [[Boolean|Configuration-Item-Boolean]]
         * [[Color|Configuration-Item-Color]]
+        * [[Icon|Configuration-Icon-picker]]
         * [[Device|Configuration-Item-Keyword]]
         * [[Section|Configuration-Item-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
