@@ -89,17 +89,16 @@ Download Protobuf on https://github.com/google/protobuf/releases/download
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
-    tar xzf protobuf-2.6.1.tar.gz
+    wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
+    tar xzf protobuf-3.1.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-    cd protobuf-2.6.1
-    ./autogen.sh
-    ./configure
-    make
+   cd protobuf-3.1.0
+   cmake ../cmake
+   cmake --build .
 ~~~~~~~~~~~~~~~
 
 Install :
@@ -118,7 +117,7 @@ You can test installation :
 should answer :
 
 ~~~~~~~~~~~~~~~
-    libprotoc 2.6.1
+    libprotoc 3.1.0
 ~~~~~~~~~~~~~~~
 
 
@@ -183,20 +182,6 @@ So download it and built it :
     cd cmake-3.4.3
     ./bootstrap && make
     sudo make install
-~~~~~~~~~~~~~~~
-
-
-Gammu (optional, needed for SmsDialer plugin)
-=================
-Download Gammu from http://fr.wammu.eu/download/gammu/source/ and build
-~~~~~~~~~~~~~~~
-    wget http://dl.cihar.com/gammu/releases/gammu-1.36.8.tar.gz
-    tar zxvf gammu-1.36.8.tar.gz
-    cd gammu-1.36.8
-    mkdir build
-    cd build
-    cmake .. -DBUILD_SHARED_LIBS=ON
-    make
 ~~~~~~~~~~~~~~~
 
 Yadoms
