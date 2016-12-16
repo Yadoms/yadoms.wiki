@@ -108,7 +108,7 @@ set(POCO_ROOT "D:/dev/poco-1.7.3-all")
 Protobuf
 ----------------------
 
-Download ProtoBuf sources here : [[https://developers.google.com/protocol-buffers/docs/downloads]]
+Download ProtoBuf sources here : [[https://github.com/google/protobuf/releases]]
 
 Unzip it and build :
 

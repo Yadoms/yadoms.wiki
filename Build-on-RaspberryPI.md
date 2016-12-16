@@ -17,18 +17,18 @@ The debian wheezy comes with an older g++ version, so you probably need to insta
 Boost
 ==================================
 
-Download boost_1_61_0.tar.bz2 on http://www.boost.org/users/download/
+Download boost_1_62_0.tar.bz2 on http://www.boost.org/users/download/
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget http://downloads.sourceforge.net/project/boost/boost/1.61.0/boost_1_61_0.tar.bz2
-	tar xjf boost_1_61_0.tar.bz2
+    wget http://downloads.sourceforge.net/project/boost/boost/1.62.0/boost_1_62_0.tar.bz2
+	tar xjf boost_1_62_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_61_0
+	cd boost_1_62_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -37,7 +37,7 @@ Build boost
 For Debian Jessie (using g++ >= v4.9)
 
 ~~~~~~~~~~~~~~~
-	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
 ~~~~~~~~~~~~~~~
 
 
@@ -85,18 +85,18 @@ First install some prerequisites :
 ~~~~~~~~~~~~~~~
 
 
-Download Protobuf on https://github.com/google/protobuf/releases/download
+Download Protobuf on [[https://github.com/google/protobuf/releases]]
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
-    tar xzf protobuf-2.6.1.tar.gz
+    wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
+    tar xzf protobuf-3.1.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-    cd protobuf-2.6.1
+    cd protobuf-3.1.0
     ./autogen.sh
     ./configure
     make
@@ -118,7 +118,7 @@ You can test installation :
 should answer :
 
 ~~~~~~~~~~~~~~~
-    libprotoc 2.6.1
+    libprotoc 3.1.0
 ~~~~~~~~~~~~~~~
 
 
