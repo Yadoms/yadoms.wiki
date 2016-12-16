@@ -96,10 +96,9 @@ Extract it
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-    cd protobuf-3.1.0
-    ./autogen.sh
-    ./configure
-    make
+   cd protobuf-3.1.0
+   cmake ../cmake
+   cmake --build .
 ~~~~~~~~~~~~~~~
 
 Install :
@@ -183,20 +182,6 @@ So download it and built it :
     cd cmake-3.4.3
     ./bootstrap && make
     sudo make install
-~~~~~~~~~~~~~~~
-
-
-Gammu (optional, needed for SmsDialer plugin)
-=================
-Download Gammu from http://fr.wammu.eu/download/gammu/source/ and build
-~~~~~~~~~~~~~~~
-    wget http://dl.cihar.com/gammu/releases/gammu-1.36.8.tar.gz
-    tar zxvf gammu-1.36.8.tar.gz
-    cd gammu-1.36.8
-    mkdir build
-    cd build
-    cmake .. -DBUILD_SHARED_LIBS=ON
-    make
 ~~~~~~~~~~~~~~~
 
 Yadoms
