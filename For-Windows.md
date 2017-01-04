@@ -146,8 +146,7 @@ set(PYTHON_ROOT "C:\Python27\")
 Swig (optional, needed by python script interpreter)
 -----------------------------
 
-1. Download the latest version of swig (3.0.8 at the document redaction)
-http://sourceforge.net/projects/swig/files/swigwin/
+1. Download the [last version of swig](http://sourceforge.net/projects/swig/files/swigwin/) (3.0.8 at the document redaction)
 
 2. Extract the package into a directory
 
@@ -155,6 +154,21 @@ http://sourceforge.net/projects/swig/files/swigwin/
 ```
 set(SWIG_ROOT "D:/dev/swigwin/")
 ```
+
+
+PostgreSQL (optional, if you want use PostgreSQL instead of SQLite as database engine)
+-----------------------------
+
+1. Download the [last version of PostgreSQL](http://www.enterprisedb.com/products-services-training/pgbindownload) (9.6.1 at the document redaction). Choose the 32-bits version.
+
+2. Extract the package into a directory
+
+3. Tell Yadoms where to find PostgreSQL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+```
+set(PostgreSQL_ROOT "D:/dev/pgsql")
+```
+
+4. Set PostgreSQL parameters in yadoms.ini file (in the Yadoms binary folder after Yadoms build)
 
 
 # Build
