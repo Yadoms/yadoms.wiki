@@ -97,6 +97,8 @@ Build Protobuf :
 
 ~~~~~~~~~~~~~~~
    cd protobuf-3.1.0
+   mkdir build
+   cd build
    cmake ../cmake
    cmake --build .
 ~~~~~~~~~~~~~~~

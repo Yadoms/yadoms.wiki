@@ -30,7 +30,7 @@ Create bootstrap
 Build boost
 
 ~~~~~~~~~~~~~~~
-	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
 ~~~~~~~~~~~~~~~
 
 Poco
@@ -60,7 +60,7 @@ Either install it from your software center, or install it manually
 
 ~~~~~~~~~~~~~~~
     cd poco-1.7.3-all/
-    ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page  --no-samples --no-tests
+    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
 
@@ -74,17 +74,35 @@ To install newer version, we need first to uninstall the existing one :
 	sudo apt-get purge libprotoc-dev protobuf-compiler
 ~~~~~~~~~~~~~~~
 
-Download and build Protobuf compiler :
+Next, install some prerequisites :
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install autoconf libtool
-	wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
-	tar -vxzf ./protobuf-2.6.1.tar.gz
-	cd protobuf-2.6.1
-	./autogen.sh
-	./configure
-	make
-	sudo make install
+    sudo apt-get install autoconf libtool
+~~~~~~~~~~~~~~~
+
+
+Download Protobuf on [[https://github.com/google/protobuf/releases]]
+Extract it
+
+~~~~~~~~~~~~~~~
+    wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
+    tar xzf protobuf-3.1.0.tar.gz
+~~~~~~~~~~~~~~~
+
+Build Protobuf :
+
+~~~~~~~~~~~~~~~
+   cd protobuf-3.1.0
+   mkdir build
+   cd build
+   cmake ../cmake
+   cmake --build .
+~~~~~~~~~~~~~~~
+
+Install :
+
+~~~~~~~~~~~~~~~
+    sudo make install
 ~~~~~~~~~~~~~~~
 
 Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
@@ -100,10 +118,10 @@ Finish install and check installation :
 	protoc --version
 ~~~~~~~~~~~~~~~
 
-Should echo :
+should answer :
 
 ~~~~~~~~~~~~~~~
-libprotoc 2.6.1
+    libprotoc 3.1.0
 ~~~~~~~~~~~~~~~
 
 
