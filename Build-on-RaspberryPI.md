@@ -63,14 +63,14 @@ Extract it
 
 ~~~~~~~~~~~~~~~
    wget http://pocoproject.org/releases/poco-1.7.7/poco-1.7.7-all.tar.gz
-	tar xzvf poco-1.7.7-all.tar.gz
+   tar xzvf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Poco :
 
 ~~~~~~~~~~~~~~~
-	cd poco-1.7.7-all
-   ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
+   cd poco-1.7.7-all
+   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
    make
 ~~~~~~~~~~~~~~~
 
