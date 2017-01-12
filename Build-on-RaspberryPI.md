@@ -70,7 +70,7 @@ Build Poco :
 
 ~~~~~~~~~~~~~~~
 	cd poco-1.7.3-all
-    ./configure --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
+    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
     make
 ~~~~~~~~~~~~~~~
 
