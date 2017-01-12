@@ -22,6 +22,10 @@ For each module, type in a console :
    python -m pip install {Path_to_downloaded_file}\{Module_to_install}.whl
 ```
 
+### Chrome driver
+
+We also need the Chrome driver, [available here](https://sites.google.com/a/chromium.org/chromedriver/downloads).
+Unzip it and set in into the system path.
 
 ## Linux
 
