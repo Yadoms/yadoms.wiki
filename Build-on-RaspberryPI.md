@@ -53,8 +53,8 @@ Poco
 First install libssl, needed by our compilation of Poco :
 
 ~~~~~~~~~~~~~~~
-    sudo apt-get update
-    sudo apt-get install libssl-dev
+   sudo apt-get update
+   sudo apt-get install libssl-dev gnutls-dev libopencv-gpu-dev
 ~~~~~~~~~~~~~~~
 
 
@@ -62,16 +62,16 @@ Download Poco (**complete edition**) on http://pocoproject.org/download
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget http://pocoproject.org/releases/poco-1.7.3/poco-1.7.3-all.tar.gz
-	tar xzvf poco-1.7.3-all.tar.gz
+   wget http://pocoproject.org/releases/poco-1.7.7/poco-1.7.7-all.tar.gz
+   tar xzvf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Poco :
 
 ~~~~~~~~~~~~~~~
-	cd poco-1.7.3-all
-    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
-    make
+   cd poco-1.7.7-all
+   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
+   make
 ~~~~~~~~~~~~~~~
 
 

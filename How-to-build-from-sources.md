@@ -18,12 +18,12 @@ On each platform-specific above section, you will see how to build or link with 
 
 Library/Tool | Required | Minimal version | Recommended Version
 ------------- | ------------- | ------------- | -------------
-Boost  | X | 1.60 | 1.61
-Poco | X | 1.6.1-all (1.6.1 Complete edition) | 1.7.3-all (1.7.3 Complete edition)
-Protobuf | X | 2.6.1 | 2.6.1
+Boost  | X | 1.60 | 1.63
+Poco | X | 1.7.7-all (1.7.7 Complete edition) | 1.7.7-all (1.7.7 Complete edition)
+Protobuf | X | 3.1.0 | 3.1.0
 Swig | | 3.0.5 | 3.0.7
-Python | | 2.7 | 2.7
-CMake | | 3.5 | 3.5
+Python | | 2.7 | 2.7.12
+CMake | | 3.5 | 3.7.1
 
 # Options
 
