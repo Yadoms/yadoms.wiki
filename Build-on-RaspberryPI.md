@@ -90,7 +90,7 @@ Extract it
 
 ~~~~~~~~~~~~~~~
     wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
-    tar xzf protobuf-3.1.0.tar.gz
+    tar xzf protobuf-cpp-3.1.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
@@ -179,11 +179,11 @@ We need CMake v3.x, which is not provided by apt-get depots.
 So download it and built it :
 
 ~~~~~~~~~~~~~~~
-	wget https://cmake.org/files/v3.4/cmake-3.4.3.tar.gz
-    tar zxvf cmake-3.4.3.tar.gz
-    cd cmake-3.4.3
-    ./bootstrap && make
-    sudo make install
+   wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
+   tar zxvf cmake-3.7.1.tar.gz
+   cd cmake-3.7.1
+   ./bootstrap && make
+   sudo make install
 ~~~~~~~~~~~~~~~
 
 Yadoms
