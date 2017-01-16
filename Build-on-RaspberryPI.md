@@ -37,14 +37,14 @@ Build boost
 For Debian Jessie (using g++ >= v4.9)
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
 
 For raspbian Wheezy or other distros on which you have installed g++ v4.8, then build boost specifying g++ version
 
 ~~~~~~~~~~~~~~~
-	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
 Poco
@@ -54,7 +54,7 @@ First install libssl, needed by our compilation of Poco :
 
 ~~~~~~~~~~~~~~~
    sudo apt-get update
-   sudo apt-get install libssl-dev gnutls-dev libopencv-gpu-dev
+   sudo apt-get install libssl-dev libgnutls-dev libopencv-gpu-dev
 ~~~~~~~~~~~~~~~
 
 

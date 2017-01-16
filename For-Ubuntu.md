@@ -30,7 +30,7 @@ Create bootstrap
 Build boost
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
 Poco
@@ -44,16 +44,8 @@ download and build poco (**complete edition**)
 ~~~~~~~~~~~~~~~
 
 2. Install prerequisite
-Openssl is already installed with linux distros.
-In case it is not installed please refer to http://www.openssl.org/
-
-In major cases, you have to install libssl-dev
-Either install it from your software center, or install it manually
-
-~~~~~~~~~~~~~~~
-	sudo apt-get install libssl-dev
-~~~~~~~~~~~~~~~
-	
+Openssl can be already installed with your system, but probably not the right version.
+See OpenSSL chapter to build OpenSSL.
 
 
 3. Open and build Poco : in the extracted folder :
