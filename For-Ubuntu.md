@@ -33,6 +33,30 @@ Build boost
    ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
+OpenSSL
+==================================
+
+Download the latest openssl version (be carefull, openssl 1.1.x and greaters are compatible with poco 1.7.7 and greater)
+Extract
+
+~~~~~~~~~~~~~~~
+    tar xzf openssl-OpenSSL_1_1_0c.tar.gz
+~~~~~~~~~~~~~~~
+
+Configure for static build
+
+~~~~~~~~~~~~~~~
+    cd openssl-OpenSSL_1_1_0c
+    ./config no-shared
+~~~~~~~~~~~~~~~
+
+Build
+
+~~~~~~~~~~~~~~~
+    make
+~~~~~~~~~~~~~~~
+
+
 Poco
 ==================================
 
@@ -43,17 +67,12 @@ download and build poco (**complete edition**)
     tar xzf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
-2. Install prerequisite
-Openssl can be already installed with your system, but probably not the right version.
-See OpenSSL chapter to build OpenSSL.
-
-
-3. Open and build Poco : in the extracted folder :
+2. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
     cd poco-1.7.7-all/
-    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
-    make
+    ./configure --static --include-path=/path/to/openssl/include --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBC,Data/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests 
+    make -s
 ~~~~~~~~~~~~~~~
 
 Protobuf
@@ -100,7 +119,7 @@ Install :
 Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
 
 ~~~~~~~~~~~~~~~
-	ln -s /usr/local/bin/protoc /usr/bin/protoc
+	sudo ln -s /usr/local/bin/protoc /usr/bin/protoc
 ~~~~~~~~~~~~~~~
 
 Finish install and check installation :
