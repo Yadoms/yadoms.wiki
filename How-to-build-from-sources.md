@@ -19,6 +19,7 @@ On each platform-specific above section, you will see how to build or link with 
 Library/Tool | Required | Minimal version | Recommended Version
 ------------- | ------------- | ------------- | -------------
 Boost  | X | 1.60 | 1.63
+OpenSSL | X | 1.1.0c | 1.1.0c
 Poco | X | 1.7.7-all (1.7.7 Complete edition) | 1.7.7-all (1.7.7 Complete edition)
 Protobuf | X | 3.1.0 | 3.1.0
 Swig | | 3.0.5 | 3.0.7

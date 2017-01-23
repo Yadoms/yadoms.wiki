@@ -37,26 +37,43 @@ Build boost
 For Debian Jessie (using g++ >= v4.9)
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
 
 For raspbian Wheezy or other distros on which you have installed g++ v4.8, then build boost specifying g++ version
 
 ~~~~~~~~~~~~~~~
-	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=shared
+	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
+
+OpenSSL
+==================================
+
+Download the latest openssl version (be carefull, openssl 1.1.x and greaters are compatible with poco 1.7.7 and greater)
+Extract
+
+~~~~~~~~~~~~~~~
+   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
+   tar xzf openssl-1.1.0c.tar.gz
+~~~~~~~~~~~~~~~
+
+Configure for static build
+
+~~~~~~~~~~~~~~~
+   cd openssl-OpenSSL_1_1_0c
+   ./config no-shared
+~~~~~~~~~~~~~~~
+
+Build
+
+~~~~~~~~~~~~~~~
+   make
+~~~~~~~~~~~~~~~
+
 
 Poco
 ==================================
-
-First install libssl, needed by our compilation of Poco :
-
-~~~~~~~~~~~~~~~
-   sudo apt-get update
-   sudo apt-get install libssl-dev gnutls-dev libopencv-gpu-dev
-~~~~~~~~~~~~~~~
-
 
 Download Poco (**complete edition**) on http://pocoproject.org/download
 Extract it
@@ -71,7 +88,7 @@ Build Poco :
 ~~~~~~~~~~~~~~~
    cd poco-1.7.7-all
    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
-   make
+   make -s
 ~~~~~~~~~~~~~~~
 
 
@@ -96,11 +113,12 @@ Extract it
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0
+   cd protobuf-3.1.0-cpp
    mkdir build
-   cd build
-   cmake ../cmake
-   cmake --build .
+   ./autogen.sh
+   ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
+   make
+   make install
 ~~~~~~~~~~~~~~~
 
 Install :
@@ -179,11 +197,11 @@ We need CMake v3.x, which is not provided by apt-get depots.
 So download it and built it :
 
 ~~~~~~~~~~~~~~~
-	wget https://cmake.org/files/v3.4/cmake-3.4.3.tar.gz
-    tar zxvf cmake-3.4.3.tar.gz
-    cd cmake-3.4.3
-    ./bootstrap && make
-    sudo make install
+   wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
+   tar zxvf cmake-3.7.1.tar.gz
+   cd cmake-3.7.1
+   ./bootstrap && make
+   sudo make install
 ~~~~~~~~~~~~~~~
 
 Yadoms

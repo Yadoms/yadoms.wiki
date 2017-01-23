@@ -30,8 +30,33 @@ Create bootstrap
 Build boost
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
+
+OpenSSL
+==================================
+
+Download the latest openssl version (be carefull, openssl 1.1.x and greaters are compatible with poco 1.7.7 and greater)
+Extract
+
+~~~~~~~~~~~~~~~
+   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
+   tar xzf openssl-1.1.0c.tar.gz
+~~~~~~~~~~~~~~~
+
+Configure for static build
+
+~~~~~~~~~~~~~~~
+   cd openssl-OpenSSL_1_1_0c
+   ./config no-shared
+~~~~~~~~~~~~~~~
+
+Build
+
+~~~~~~~~~~~~~~~
+   make
+~~~~~~~~~~~~~~~
+
 
 Poco
 ==================================
@@ -40,28 +65,15 @@ download and build poco (**complete edition**)
 1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-    tar xzf poco-1.7.3-all.tar.gz
+    tar xzf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
-2. Install prerequisite
-Openssl is already installed with linux distros.
-In case it is not installed please refer to http://www.openssl.org/
-
-In major cases, you have to install libssl-dev
-Either install it from your software center, or install it manually
+2. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install libssl-dev
-~~~~~~~~~~~~~~~
-	
-
-
-3. Open and build Poco : in the extracted folder :
-
-~~~~~~~~~~~~~~~
-    cd poco-1.7.3-all/
-    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
-    make
+    cd poco-1.7.7-all/
+    ./configure --static --include-path=/path/to/openssl/include --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBC,Data/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests 
+    make -s
 ~~~~~~~~~~~~~~~
 
 Protobuf
@@ -108,7 +120,7 @@ Install :
 Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
 
 ~~~~~~~~~~~~~~~
-	ln -s /usr/local/bin/protoc /usr/bin/protoc
+	sudo ln -s /usr/local/bin/protoc /usr/bin/protoc
 ~~~~~~~~~~~~~~~
 
 Finish install and check installation :
