@@ -47,16 +47,33 @@ For raspbian Wheezy or other distros on which you have installed g++ v4.8, then 
 	./b2 toolset=gcc-4.8 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
 ~~~~~~~~~~~~~~~
 
-Poco
+OpenSSL
 ==================================
 
-First install libssl, needed by our compilation of Poco :
+Download the latest openssl version (be carefull, openssl 1.1.x and greaters are compatible with poco 1.7.7 and greater)
+Extract
 
 ~~~~~~~~~~~~~~~
-   sudo apt-get update
-   sudo apt-get install libssl-dev libgnutls-dev libopencv-gpu-dev
+   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
+   tar xzf openssl-1.1.0c.tar.gz
 ~~~~~~~~~~~~~~~
 
+Configure for static build
+
+~~~~~~~~~~~~~~~
+   cd openssl-OpenSSL_1_1_0c
+   ./config no-shared
+~~~~~~~~~~~~~~~
+
+Build
+
+~~~~~~~~~~~~~~~
+   make
+~~~~~~~~~~~~~~~
+
+
+Poco
+==================================
 
 Download Poco (**complete edition**) on http://pocoproject.org/download
 Extract it
@@ -71,7 +88,7 @@ Build Poco :
 ~~~~~~~~~~~~~~~
    cd poco-1.7.7-all
    ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
-   make
+   make -s
 ~~~~~~~~~~~~~~~
 
 

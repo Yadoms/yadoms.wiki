@@ -40,20 +40,21 @@ Download the latest openssl version (be carefull, openssl 1.1.x and greaters are
 Extract
 
 ~~~~~~~~~~~~~~~
-    tar xzf openssl-OpenSSL_1_1_0c.tar.gz
+   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
+   tar xzf openssl-1.1.0c.tar.gz
 ~~~~~~~~~~~~~~~
 
 Configure for static build
 
 ~~~~~~~~~~~~~~~
-    cd openssl-OpenSSL_1_1_0c
-    ./config no-shared
+   cd openssl-OpenSSL_1_1_0c
+   ./config no-shared
 ~~~~~~~~~~~~~~~
 
 Build
 
 ~~~~~~~~~~~~~~~
-    make
+   make
 ~~~~~~~~~~~~~~~
 
 
