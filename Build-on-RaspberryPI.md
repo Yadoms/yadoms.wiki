@@ -90,7 +90,7 @@ Extract it
 
 ~~~~~~~~~~~~~~~
     wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
-    tar xzf protobuf-3.1.0.tar.gz
+    tar xzf protobuf-cpp-3.1.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
