@@ -113,11 +113,12 @@ Extract it
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0
+   cd protobuf-3.1.0-cpp
    mkdir build
-   cd build
-   cmake ../cmake
-   cmake --build .
+   ./autogen.sh
+   ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
+   make
+   make install
 ~~~~~~~~~~~~~~~
 
 Install :
