@@ -36,7 +36,19 @@ There are two ways to do it:
 
 OpenSSL
 ---------------------
-OpenSSL must be installed before Poco.
+OpenSSL must be built before Poco. Because we use static libraries linked with static runtime libraries, these libraries must be built with the same compiler than for Yadoms build.
+
+1. Go to [openssl.org](https://www.openssl.org), download openssl sources and extract it.
+
+2. Download and install [Perl](https://www.activestate.com/ActivePerl) (x86 version)
+
+3. 
+
+
+
+
+##################### TODO virer ce qui suit
+
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 

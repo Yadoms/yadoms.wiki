@@ -54,14 +54,14 @@ Download the latest openssl version (be carefull, openssl 1.1.x and greaters are
 Extract
 
 ~~~~~~~~~~~~~~~
-   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
-   tar xzf openssl-1.1.0c.tar.gz
+   wget https://www.openssl.org/source/openssl-1.1.0d.tar.gz
+   tar xzf openssl-1.1.0d.tar.gz
 ~~~~~~~~~~~~~~~
 
 Configure for static build
 
 ~~~~~~~~~~~~~~~
-   cd openssl-OpenSSL_1_1_0c
+   cd openssl-OpenSSL_1_1_0d
    ./config no-shared
 ~~~~~~~~~~~~~~~
 
@@ -69,6 +69,7 @@ Build
 
 ~~~~~~~~~~~~~~~
    make
+   sudo make install
 ~~~~~~~~~~~~~~~
 
 
@@ -118,7 +119,6 @@ Build Protobuf :
    ./autogen.sh
    ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
    make
-   make install
 ~~~~~~~~~~~~~~~
 
 Install :
@@ -203,6 +203,14 @@ So download it and built it :
    ./bootstrap && make
    sudo make install
 ~~~~~~~~~~~~~~~
+
+For old CMake version (TODO préciser), override installed FindProtobuf.cmake file :
+~~~~~~~~~~~~~~~
+   wget TODO/FindProtobuf.cmake
+   sudo mv /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake.old
+   sudo mv FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/
+~~~~~~~~~~~~~~~
+
 
 Yadoms
 =====================================

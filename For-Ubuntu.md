@@ -40,14 +40,14 @@ Download the latest openssl version (be carefull, openssl 1.1.x and greaters are
 Extract
 
 ~~~~~~~~~~~~~~~
-   wget https://www.openssl.org/source/openssl-1.1.0c.tar.gz
-   tar xzf openssl-1.1.0c.tar.gz
+   wget https://www.openssl.org/source/openssl-1.1.0d.tar.gz
+   tar xzf openssl-1.1.0d.tar.gz
 ~~~~~~~~~~~~~~~
 
 Configure for static build
 
 ~~~~~~~~~~~~~~~
-   cd openssl-OpenSSL_1_1_0c
+   cd openssl-OpenSSL_1_1_0d
    ./config no-shared
 ~~~~~~~~~~~~~~~
 
@@ -55,6 +55,7 @@ Build
 
 ~~~~~~~~~~~~~~~
    make
+   sudo make install
 ~~~~~~~~~~~~~~~
 
 
@@ -98,17 +99,17 @@ Extract it
 
 ~~~~~~~~~~~~~~~
     wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
-    tar xzf protobuf-3.1.0.tar.gz
+    tar xzf protobuf-cpp-3.1.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0
+   cd protobuf-3.1.0-cpp
    mkdir build
-   cd build
-   cmake ../cmake
-   cmake --build .
+   ./autogen.sh
+   ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
+   make
 ~~~~~~~~~~~~~~~
 
 Install :
