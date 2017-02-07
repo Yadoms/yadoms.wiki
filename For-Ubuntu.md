@@ -195,11 +195,18 @@ We need CMake v3.x, which is not provided by apt-get depots.
 So download it and built it :
 
 ~~~~~~~~~~~~~~~
-    wget http://www.cmake.org/files/v3.3/cmake-3.3.1.tar.gz
-    tar zxvf cmake-3.3.1.tar.gz
-    cd cmake-3.3.1
-    ./bootstrap && make
-    sudo make install
+   wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
+   tar zxvf cmake-3.7.1.tar.gz
+   cd cmake-3.7.1
+   ./bootstrap && make
+   sudo make install
+~~~~~~~~~~~~~~~
+
+For CMake versions before 3.9, override installed FindProtobuf.cmake file :
+~~~~~~~~~~~~~~~
+   wget https://raw.githubusercontent.com/Kitware/CMake/next/Modules/FindProtobuf.cmake
+   sudo mv /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake.old
+   sudo mv FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/
 ~~~~~~~~~~~~~~~
 
 Yadoms

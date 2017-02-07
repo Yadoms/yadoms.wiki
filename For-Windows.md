@@ -2,7 +2,6 @@
 
 Tool  | Version
 ------------- | -------------
-[CMake](http://www.cmake.org/)  | v3.7 min
 [Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12) or 2015 (v14)
 
 # Libraries needed
@@ -15,6 +14,13 @@ Protobuf | PROTOBUF_ROOT environment variable must point to Protobuf path.
 OpenSSL | OPENSSL_ROOT environment variable must point to OpenSSL path. 
 
 Refer to the [[How to build from sources]] page to get official versions of dependencies.
+
+
+CMake
+--------------------
+
+For CMake versions before 3.9, override installed FindProtobuf.cmake file (located in {cmake_install_folder}/share/cmake-3.7/Modules) by [this one](https://raw.githubusercontent.com/Kitware/CMake/next/Modules/FindProtobuf.cmake) .
+
 
 Boost
 --------------------
@@ -36,27 +42,13 @@ There are two ways to do it:
 
 OpenSSL
 ---------------------
-OpenSSL must be built before Poco. Because we use static libraries linked with static runtime libraries, these libraries must be built with the same compiler than for Yadoms build.
 
-1. Go to [openssl.org](https://www.openssl.org), download openssl sources and extract it.
-
-2. Download and install [Perl](https://www.activestate.com/ActivePerl) (x86 version)
-
-3. 
-
-
-
-
-##################### TODO virer ce qui suit
-
+OpenSSL must be installed before Poco.
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
-> Be careful, Poco doesn't build with OpenSSL version v1.1.0c (32/64 bits), neither with all 64 bits version. So choose a v1.0.2x 32-bits version.
-
-> Tested with [this version](https://slproweb.com/download/Win32OpenSSL-1_0_2j.exe).
-
 2. Build Poco (see above).
+
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
@@ -66,54 +58,20 @@ set(OPENSSL_ROOT "C:/OpenSSL")
 Poco
 ----------------------
 
-Go to http://pocoproject.org/ , download the complete edition and extract it.
+1. Go to http://pocoproject.org/ , download the complete edition and extract it.
 
-Edit the file named "components". Erase all lines and write only those ones:
-
-```
-Foundation
-Xml
-JSON
-Util
-Net
-Zip
-Crypto
-NetSSL_OpenSSL
-```
-
-Save and close the file.
-
-Edit the file named "build_vs140.cmd" (140 is for Visual Studio 15, select the correct file for your IDE) to replace :
+2. Go to the extracted folder, and build Poco solution files :
 
 ```
-buildwin 140 build shared both Win32 samples
+cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 ```
 
-by
+3. Open Poco.sln with VisualStudio and build Debug and Release configurations
+
+4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
-buildwin 140 build static_mt both Win32 samples
-```
-
-Save and close the file.
-
-To tell Poco where to find OpenSSL, edit buildwin.cmd to set OPENSSL_DIR variable to where you installed OpenSSL, ie:
-
-```
-set OPENSSL_DIR=C:\OpenSSL-Win32
-```
-
-
-
-Build Poco libraries by launching build_vs{XXX}.cmd ( {XXX} is the compiler version you want to use, build_vs120.cmd for VisualStudio 2013)
-
-
-
-Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
-
-
-```
-set(POCO_ROOT "D:/dev/poco-1.7.3-all")
+set(POCO_ROOT "D:/dev/poco-1.7.7-all")
 ```
 
 
