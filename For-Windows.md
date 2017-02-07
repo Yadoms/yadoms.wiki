@@ -66,7 +66,16 @@ Poco
 cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 ```
 
-3. Open Poco.sln with VisualStudio and build Debug and Release configurations
+3. Open Poco.sln with VisualStudio and build Debug and Release configurations. Only these projects are needed :
+
+* Foundation
+* Xml
+* JSON
+* Util
+* Net
+* Zip
+* Crypto
+* NetSSL_OpenSSL
 
 4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
