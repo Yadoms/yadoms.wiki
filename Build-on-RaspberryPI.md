@@ -206,7 +206,7 @@ So download it and built it :
 
 For CMake versions before 3.9, override installed FindProtobuf.cmake file :
 ~~~~~~~~~~~~~~~
-   wget https://github.com/Kitware/CMake/blob/next/Modules/FindProtobuf.cmake
+   wget https://raw.githubusercontent.com/Kitware/CMake/next/Modules/FindProtobuf.cmake
    sudo mv /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake.old
    sudo mv FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/
 ~~~~~~~~~~~~~~~
