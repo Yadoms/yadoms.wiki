@@ -143,17 +143,8 @@ In order to make it cros compile, we need to define the RaspberriPI platform.
 
 Edit the file RaspberryPI (with any text editr : vi, nano, gedit,...)
 
-In general settings, remove the lines starting with "STLPORT"
-In general settings, change the tool
-
 ~~~~~~~~~~~~~~~
 	TOOL               = arm-linux-gnueabihf
-~~~~~~~~~~~~~~~
-
-set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist/openssl in this page)
-~~~~~~~~~~~~~~~
-OPENSSL_INCLUDE    = /path/to/makeinstall/dist/include
-OPENSSL_LIB        = /path/to/makeinstall/dist/lib
 ~~~~~~~~~~~~~~~
 
 Save and return to poco root
@@ -165,8 +156,10 @@ Save and return to poco root
 Configure POCO
 
 ~~~~~~~~~~~~~~~
-./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page
+./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=/path/to/openssl/include --library-path=/path/to/openssl/lib
 make -s
+
+
 ~~~~~~~~~~~~~~~
 
 
