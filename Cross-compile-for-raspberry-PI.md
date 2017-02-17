@@ -54,22 +54,22 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ~~~~~~~~~~~~~~~
 
 
-Boost 1.61
+Boost 1.63
 ==================================
 Boost must be cross compiled because the apt-get do not provide all requested libraries.
 
 
-Download boost_1_61_0.tar.bz2 from http://www.boost.org
+Download boost_1_63_0.tar.bz2 from http://www.boost.org
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xjf boost_1_61_0.tar.bz2
+	tar xjf boost_1_63_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_61_0
+	cd boost_1_63_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -85,7 +85,7 @@ Create the user-config.jam in the user directory  (cd ~)
 Cross compile boost (only useful libraries)
 
 ~~~~~~~~~~~~~~~
-	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-serialization --with-thread --with-system --no-samples --no-tests toolset=gcc-arm link=shared toolset=gcc-arm
+	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-serialization --with-thread --with-system --no-samples --no-tests toolset=gcc-arm link=static toolset=gcc-arm
 ~~~~~~~~~~~~~~~
 
 
@@ -124,18 +124,18 @@ Cross compile POCO
 ==================================
 Download the POCO **complete** package from http://pocoproject.org/ (take the linux package)
 
-Tested with : 1.6.1
+Tested with : 1.7.7-all
 
 Extract the package
 
 ~~~~~~~~~~~~~~~
-	tar xzf poco-1.6.1-all.tar.gz
+	tar xzf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 In order to make it cros compile, we need to define the RaspberriPI platform.
 
 ~~~~~~~~~~~~~~~
-	cd poco-1.6.1-all
+	cd poco-1.7.7-all
 	cd build
 	cd config
 	cp ARM-Linux RaspberryPI
@@ -148,24 +148,6 @@ In general settings, change the tool
 
 ~~~~~~~~~~~~~~~
 	TOOL               = arm-linux-gnueabihf
-~~~~~~~~~~~~~~~
-
-In System Specific Flags, remove the following flags
-
-~~~~~~~~~~~~~~~
--I$(STLPORT_INCLUDE)
-~~~~~~~~~~~~~~~
-
-In System Specific Libraries, remove the following defines
-
-~~~~~~~~~~~~~~~
--L$(STLPORT_LIB)
-~~~~~~~~~~~~~~~
-
-and 
-
-~~~~~~~~~~~~~~~
--lstlport_arm-linux-gcc
 ~~~~~~~~~~~~~~~
 
 set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist/openssl in this page)
@@ -183,7 +165,7 @@ Save and return to poco root
 Configure POCO
 
 ~~~~~~~~~~~~~~~
-./configure --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page
+./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page
 make -s
 ~~~~~~~~~~~~~~~
 
