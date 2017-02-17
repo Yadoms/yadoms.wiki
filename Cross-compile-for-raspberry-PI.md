@@ -205,9 +205,9 @@ Cross compilation
 -----------------
 
 `````
-./configure --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --enable-shared=no --prefix=/home/jeanmichel/Bureau/raspberrycc/build/protobuf
+./configure --host=arm-linux-gnueabihf --enable-shared=no --prefix=/home/jeanmichel/Bureau/raspberrycc/build/protobuf
 make
-sudo make install
+make install
 `````
 
 
