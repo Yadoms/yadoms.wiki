@@ -10,6 +10,8 @@ All plugins are described below:
 
 [[MegatecUps]]
 
+[[Piface2]]
+
 [[Rfxcom]]
 
 [[RfxLanXpl]]
