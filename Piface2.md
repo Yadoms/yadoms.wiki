@@ -9,5 +9,4 @@ It historizes digital inputs, and controls digital outputs and relays.
 #Configuration : 
 
 Before the use of this plugin, Raspberry Pi SPI configuration must be activated : 
-
-(http://www.raspberrypi-spy.co.uk/2014/08/enabling-the-spi-interface-on-the-raspberry-pi/)
+http://www.raspberrypi-spy.co.uk/2014/08/enabling-the-spi-interface-on-the-raspberry-pi/
