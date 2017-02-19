@@ -6,6 +6,8 @@ All plugins are described below:
 
 [[FreeMobileSMS]]
 
+[[IPX800]]
+
 [[MailSender]]
 
 [[MegatecUps]]
