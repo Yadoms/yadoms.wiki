@@ -1,6 +1,6 @@
 #Piface2 plugin
 
-This plugin manages the [Piface2](http://www.piface.org.uk/products/piface_digital_2/){:target="_blank"} extension for Raspberry Pi2&Pi3.
+This plugin manages the [Piface2](http://www.piface.org.uk/products/piface_digital_2/) extension for Raspberry Pi2&Pi3.
 
 #Features :
 
