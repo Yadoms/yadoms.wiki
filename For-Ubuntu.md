@@ -1,16 +1,10 @@
 Boost
 ==================================
 
-Make sure you have g++ installed
+Make sure you have g++ installed, and install dependencies
 
 ~~~~~~~~~~~~~~~
-	sudo apt-get install g++
-~~~~~~~~~~~~~~~
-
-Install package dependencies
-
-~~~~~~~~~~~~~~~
-	sudo apt-get install libbz2-dev python-dev
+	sudo apt-get install g++ libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
 Download [boost_1_61_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.61.0/)
@@ -66,15 +60,15 @@ download and build poco (**complete edition**)
 1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-    tar xzf poco-1.7.7-all.tar.gz
+   tar xzf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 2. Open and build Poco : in the extracted folder :
 
 ~~~~~~~~~~~~~~~
-    cd poco-1.7.7-all/
-    ./configure --static --include-path=/path/to/openssl/include --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBC,Data/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests 
-    make -s
+   cd poco-1.7.7-all/
+   ./configure --static --include-path=/path/to/openssl/include --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBC,Data/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests 
+   make
 ~~~~~~~~~~~~~~~
 
 Protobuf
@@ -105,7 +99,7 @@ Extract it
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0-cpp
+   cd protobuf-3.1.0
    mkdir build
    ./autogen.sh
    ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
