@@ -23,7 +23,7 @@ The main drawback of a self signed certificate is that all browser won't let you
 ### Online
 
 You can freely generate self signed certificate online.
-For example you can use [http://www.cert-depot.com/](http://www.cert-depot.com/)
+For example you can use [http://www.cert-depot.com/](http://www.cert-depot.com/) ==> Site is down from 2017-01-26...
 
 Enter your common name and click on "Get certificate". 
 This name is embedded in the certificate
