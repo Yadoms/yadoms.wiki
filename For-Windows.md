@@ -75,7 +75,7 @@ cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 * Net
 * Zip
 * Crypto
-* NetSSL_OpenSSL
+* NetSSL
 
 4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
@@ -99,6 +99,7 @@ cmake --build .
 cmake --build . --config Release
 ```
 
+note : you will have to specify potentially "-Dprotobuf_BUILD_TESTS=OFF" to the cmake command line if you have the error "Cannot find gmock directory".
 
 Tell Yadoms where to find Protobuf install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 

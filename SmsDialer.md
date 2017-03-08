@@ -32,55 +32,40 @@ To build SmsDialer, you first need to build Gammu, then add the Gammu path to yo
 ```
 mkdir build
 cd build
-cmake ..
+cmake -DMSVC_RUNTIME=static ..
+cmake --build .
 ```
 
-The Open Gammu.sln
-Edit `libGammu`, `string` and `win32dirent` projects settings :
-- For Debug configuration, change C/C++ / Code generation / Runtime library to Debug Multithread (/MTd)
-- For Release configuration, change C/C++ / Code generation / Runtime library to Multithread (/MT)
+Now set `GAMMU_ROOT` variable into your yadoms/sources/CMakeListsUserConfig.txt file to where is installed Gammu, ie :
 
-Build only these projects (Debug and release configurations)
+```
+set(GAMMU_ROOT "C:/dev/gammu-1.38.1")
+```
 
 
 ## Build Gammu under linux
 
 Tested on Ubuntu and Raspberry-Pi.
+
+Install Gammu dependancies :
+
+```
+sudo apt-get install python-dev pkg-config libmysqlclient-dev libpq-dev libcurl4-gnutls-dev libusb-1.0-0-dev libdbi0-dev libbluetooth-dev libgudev-1.0-dev libglib2.0-dev unixodbc-dev
+```
+
 
 [Download Gammu](http://fr.wammu.eu/download/gammu/source/), and extract it. Go to gammu folder and build it :
 
 ```
 mkdir build
 cd build
-cmake ..
+cmake -DBUILD_SHARED_LIBS=OFF ..
 make
 ```
 
-After Gammu is built, don't forget to set it's path in CMakeListsUserConfig.txt file.
 
-To build SmsDialer, you first need to build Gammu, then add the Gammu path to your CMakeListsUserConfig.txt (in your yadoms/sources folder).
+Now set `GAMMU_ROOT` variable into your yadoms/sources/CMakeListsUserConfig.txt file to where is installed Gammu, ie :
 
-## Build Gammu under Windows
-
-[Download Gammu](http://fr.wammu.eu/download/gammu/source/), unzip it and open a console in the Gammu folder :
 ```
-cmake CMakeLists.txt
+set(GAMMU_ROOT "/home/ubuntu/dev/gammu-1.38.1")
 ```
-
-Then open Gammu.sln with Visual Studio, and build the solution (for the Debug and Release configurations).
-
-## Build Gammu under linux
-
-Tested on Ubuntu and Raspberry-Pi.
-
-[Download Gammu](http://fr.wammu.eu/download/gammu/source/), and extract it. Go to gammu folder, create target dir :
-```
-   mkdir build
-   cd build
-```
-Build :
-```
-   cmake .. -DBUILD_SHARED_LIBS=ON
-   make
-```
-After Gammu is built, don't forget to set it's path in CMakeListsUserConfig.txt file and set USE_PKGCONFIG to OFF.
