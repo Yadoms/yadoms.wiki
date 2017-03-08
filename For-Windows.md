@@ -19,7 +19,7 @@ Refer to the [[How to build from sources]] page to get official versions of depe
 CMake
 --------------------
 
-For CMake versions before 3.9, override installed FindProtobuf.cmake file (located in {cmake_install_folder}/share/cmake-3.7/Modules) by [this one](https://raw.githubusercontent.com/Kitware/CMake/next/Modules/FindProtobuf.cmake) .
+For CMake versions before 3.9, override installed FindProtobuf.cmake file (located in {cmake_install_folder}/share/cmake-3.7/Modules) by [this one](https://gitlab.kitware.com/cmake/cmake/raw/master/Modules/FindProtobuf.cmake) .
 
 
 Boost
