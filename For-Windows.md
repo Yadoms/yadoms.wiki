@@ -75,7 +75,7 @@ cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 * Net
 * Zip
 * Crypto
-* NetSSL_OpenSSL
+* NetSSL
 
 4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 

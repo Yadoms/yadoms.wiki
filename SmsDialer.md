@@ -32,7 +32,7 @@ To build SmsDialer, you first need to build Gammu, then add the Gammu path to yo
 ```
 mkdir build
 cd build
-cmake ..
+cmake -DMSVC_RUNTIME=static ..
 cmake --build .
 ```
 
@@ -50,7 +50,7 @@ Tested on Ubuntu and Raspberry-Pi.
 Install Gammu dependancies :
 
 ```
-sudo apt-get install cmake python-dev pkg-config libmysqlclient-dev libpq-dev libcurl4-gnutls-dev libusb-1.0-0-dev libdbi0-dev libbluetooth-dev libgudev-1.0-dev libglib2.0-dev unixodbc-dev
+sudo apt-get install python-dev pkg-config libmysqlclient-dev libpq-dev libcurl4-gnutls-dev libusb-1.0-0-dev libdbi0-dev libbluetooth-dev libgudev-1.0-dev libglib2.0-dev unixodbc-dev
 ```
 
 
