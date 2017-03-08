@@ -42,7 +42,7 @@ Click on the button "Download KEY + PEM", it will make you download a zip file t
 * xxxxxxx.public.pem : It is your certificate file. You have to set it into server.certificateFile section
 * xxxxxxx.private.pem : It is your private key file. You have to set it into server.privateKeyFile section
 
-Extract these two files into your yadoms folder and fill the yadoms.ini file like that
+Extract these two files into your yadoms folder and fill the yadoms.ini file :
 ```ini
 [server]
 useSSL=true
