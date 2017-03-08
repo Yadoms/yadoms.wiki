@@ -25,7 +25,7 @@ The main drawback of a self signed certificate is that all browser won't let you
 You can freely generate self signed certificate online.
 For example you can use [http://www.cert-depot.com/](http://www.cert-depot.com/)
 
-Enter your common name and clic on "Get certificate". 
+Enter your common name and click on "Get certificate". 
 This name is embedded in the certificate
 
 ![](images/https/cert-depot_step1.png)
@@ -38,7 +38,7 @@ Enter all information you want (it is optionnal)
 
 ![](images/https/cert-depot_step2.png)
 
-Clic on the button "Download KEY + PEM", it will make you download a zip file that contains to files:
+Click on the button "Download KEY + PEM", it will make you download a zip file that contains to files:
 * xxxxxxx.public.pem : It is your certificate file. You have to set it into server.certificateFile section
 * xxxxxxx.private.pem : It is your private key file. You have to set it into server.privateKeyFile section
 
