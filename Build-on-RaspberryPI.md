@@ -37,7 +37,7 @@ Build boost
 For Debian Jessie (using g++ >= v4.9)
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static cxxflags=-fPIC
 ~~~~~~~~~~~~~~~
 
 
@@ -84,11 +84,20 @@ Extract it
    tar xzvf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
+Edit file build/config/Linux and append '-fPIC' to STATICOPT_CC and STATICOPT_CXX lines
+If those lines are not empty, append ' -fPIC' to end of line
+
+~~~~~~~~~~~~~~~
+STATICOPT_CC = -fPIC
+STATICOPT_CXX = -fPIC
+~~~~~~~~~~~~~~~
+
+
 Build Poco :
 
 ~~~~~~~~~~~~~~~
    cd poco-1.7.7-all
-   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests
+   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests --config=Linux
    make -s
 ~~~~~~~~~~~~~~~
 
