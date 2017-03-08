@@ -62,14 +62,14 @@ Configure for static build
 
 ~~~~~~~~~~~~~~~
    cd openssl-OpenSSL_1_1_0d
-   ./config no-shared
+   ./config no-shared --prefix=/path/to/any/folder/openssl
 ~~~~~~~~~~~~~~~
 
 Build
 
 ~~~~~~~~~~~~~~~
    make
-   sudo make install
+   make install
 ~~~~~~~~~~~~~~~
 
 
@@ -97,7 +97,7 @@ Build Poco :
 
 ~~~~~~~~~~~~~~~
    cd poco-1.7.7-all
-   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests --config=Linux
+   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests --config=Linux --include-path=/path/to/any/folder/openssl/include --library-path=/path/to/any/folder/openssl/lib
    make -s
 ~~~~~~~~~~~~~~~
 
@@ -116,17 +116,17 @@ Download Protobuf on [[https://github.com/google/protobuf/releases]]
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
-    tar xzf protobuf-cpp-3.1.0.tar.gz
+    wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
+    tar xzf protobuf-cpp-3.2.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0-cpp
+   cd protobuf-3.2.0
    mkdir build
    ./autogen.sh
-   ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
+   ./configure --enable-shared=no --prefix=`pwd`/build --with-pic
    make
 ~~~~~~~~~~~~~~~
 
@@ -146,7 +146,7 @@ You can test installation :
 should answer :
 
 ~~~~~~~~~~~~~~~
-    libprotoc 3.1.0
+    libprotoc 3.2.0
 ~~~~~~~~~~~~~~~
 
 
@@ -169,9 +169,9 @@ SWIG
 Download swig source tarball from http://www.swig.org/download.html
 
 ~~~~~~~~~~
-    wget http://downloads.sourceforge.net/project/swig/swig/swig-3.0.8/swig-3.0.8.tar.gz
-    tar xzf swig-3.0.8.tar.gz
-    cd swig-3.0.8
+    wget http://prdownloads.sourceforge.net/swig/swig-3.0.12.tar.gz
+    tar xzf swig-3.0.12.tar.gz
+    cd swig-3.0.12
     ./configure
     make
     sudo make install
