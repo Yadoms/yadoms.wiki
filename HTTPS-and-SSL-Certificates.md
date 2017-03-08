@@ -32,7 +32,7 @@ This name is embedded in the certificate
 
 Enter all information you want (it is optionnal)
 
-**The "validity period" is in deys and when this period expires your certificate have to be re-generated.**
+**The "validity period" is in days and when this period expires your certificate have to be re-generated.**
 
 **The "PFX file password" has to be saved because you cannot retrieve it.**
 
