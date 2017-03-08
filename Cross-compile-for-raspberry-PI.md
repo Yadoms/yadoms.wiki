@@ -143,17 +143,8 @@ In order to make it cros compile, we need to define the RaspberriPI platform.
 
 Edit the file RaspberryPI (with any text editr : vi, nano, gedit,...)
 
-In general settings, remove the lines starting with "STLPORT"
-In general settings, change the tool
-
 ~~~~~~~~~~~~~~~
 	TOOL               = arm-linux-gnueabihf
-~~~~~~~~~~~~~~~
-
-set the openssl directory to the openssl used prefix path (/path/to/makeinstall/dist/openssl in this page)
-~~~~~~~~~~~~~~~
-OPENSSL_INCLUDE    = /path/to/makeinstall/dist/include
-OPENSSL_LIB        = /path/to/makeinstall/dist/lib
 ~~~~~~~~~~~~~~~
 
 Save and return to poco root
@@ -165,8 +156,10 @@ Save and return to poco root
 Configure POCO
 
 ~~~~~~~~~~~~~~~
-./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page
+./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=/path/to/openssl/include --library-path=/path/to/openssl/lib
 make -s
+
+
 ~~~~~~~~~~~~~~~
 
 
@@ -197,10 +190,10 @@ For host
 -----------
 
 `````
-    sudo apt-get install autoconf libtool
-    wget https://github.com/google/protobuf/releases/download/v2.6.1/protobuf-2.6.1.tar.gz
-    tar -vxzf ./protobuf-2.6.1.tar.gz
-    cd protobuf-2.6.1
+    sudo apt-get install autoconf automake libtool curl make g++ unzip
+    wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
+    tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
+    cd protobuf-3.2.0
     ./autogen.sh
     ./configure
     make
@@ -212,9 +205,9 @@ Cross compilation
 -----------------
 
 `````
-./configure --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/home/jeanmichel/Bureau/raspberry/protobuf-2.6.1/rpi
+./configure --host=arm-linux-gnueabihf --enable-shared=no --prefix=/home/jeanmichel/Bureau/raspberrycc/build/protobuf
 make
-sudo make install
+make install
 `````
 
 
