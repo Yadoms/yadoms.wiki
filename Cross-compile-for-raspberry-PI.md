@@ -20,7 +20,7 @@ Install cross compiler
 Before you start, you need to make sure the following is installed on the linux machine :
 
 ~~~~~~~~~~~~~~~
-        sudo apt-get install git cmake libssl-dev libgnutls-dev libopencv-gpu-dev
+        sudo apt-get install git cmake libssl-dev libgnutls-dev libopencv-gpu-dev autoconf automake libtool curl make g++ unzip
 ~~~~~~~~~~~~~~~
 
 Start with making a folder in your home directory called 'raspberry'.
@@ -144,36 +144,66 @@ Configure and build POCO :
 Protobuf
 ===============
 
-In order to build with protobuf, you need to build and install it for host; then cross compile it.
-
-Host protobuf is used to generate header file (with protoc)
-Cross compiled version is used to link with yadoms
+Protobuf is divided in two parts :
+* The protoc compiler, used to generate C++ code from proto file : must be build for the host machine
+* The protobuf library, which C++ generated code will link against : must be built for the target
 
 For host
 -----------
 
-`````
-    sudo apt-get install autoconf automake libtool curl make g++ unzip
-    wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
-    tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
-    cd protobuf-3.2.0
-    ./autogen.sh
-    ./configure
-    make
-    sudo make install
-`````
+~~~~~~~~~~~~~~~
+	wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
+	tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
+        mv protobuf-3.2.0 protobuf-3.2.0-host
+	cd protobuf-3.2.0-host
+	mkdir build
+	cd build
+	cmake ../cmake
+	cmake --build .
+	sudo make install
+	sudo ldconfig
+	cd ..
+~~~~~~~~~~~~~~~
 
 
-Cross compilation
+For target
 -----------------
 
-`````
-./configure --host=arm-linux-gnueabihf --enable-shared=no --prefix=/home/jeanmichel/Bureau/raspberrycc/build/protobuf
+~~~~~~~~~~~~~~~
+	wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
+	tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
+	cd protobuf-3.2.0
+	./autogen.sh
+	./configure --enable-shared=no --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --with-protoc=protoc --with-pic
+	make
+	cd ..
+~~~~~~~~~~~~~~~
+
+
+SWIG
+=====
+
+To install swig 3 (apt-get give swig 2); you must install prerequisites.
+
+PCRE
+---------
+
+~~~~~~~~~~
+sudo apt-get install libpcre3 libpcre3-dev
+~~~~~~~~~~
+
+SWIG
+-----------
+
+Download swig source tarball from http://www.swig.org/download.html
+
+~~~~~~~~~~
+tar xzf swig-3.0.7.tar.gz
+cd swig-3.0.7
+./configure
 make
-make install
-`````
-
-
+sudo make install
+~~~~~~~~~~
    
 
 Python
@@ -233,16 +263,6 @@ CC=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnuea
 make
 sudo make install
 `````
-
-
-Swig
-=====================================
-
-Install swig on the host
-
-~~~~~~~~~~~~~~~
-sudo apt-get install swig
-~~~~~~~~~~~~~~~
 
 
 
