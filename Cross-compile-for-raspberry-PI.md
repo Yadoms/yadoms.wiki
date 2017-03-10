@@ -1,7 +1,7 @@
 This page explain how to cross compile Yadoms on a linux computer for the RaspberryPI target.
 This wiki page has been tested with :
 
-* Ubuntu 14.04
+* Ubuntu 14.04 (64 bits)
 
 Before starting
 ==================================
@@ -237,7 +237,7 @@ Cross-compilation
 	tar xzf Python-2.7.13.tgz
 	cd Python-2.7.13
 	CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux-gnueabihf --target=arm-linux-gnueabihf --build=x86_64-linux-gnu --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
-	make HOSTPYTHON=../Python-2.7.13-host/python HOSTPGEN=../Python-2.7.13-host/pgen BLDSHARED="arm-linux-gnueabihf-cc -shared" CROSS-COMPILE=arm-linux-gnueabihf- CROSS_COMPILE_TARGET=yes HOSTARCH=arm-linux BUILDARCH=arm-linux-gnueabihf
+	make HOSTPYTHON=$HOME/raspberry/Python-2.7.13-host/python HOSTPGEN=$HOME/raspberry/Python-2.7.13-host/Parser/pgen BLDSHARED="arm-linux-gnueabihf-cc -shared" CROSS-COMPILE=arm-linux-gnueabihf- CROSS_COMPILE_TARGET=yes HOSTARCH=arm-linux BUILDARCH=arm-linux-gnueabihf
 ~~~~~~~~~~
 
 
