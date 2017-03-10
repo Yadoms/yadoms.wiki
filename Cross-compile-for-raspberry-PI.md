@@ -108,9 +108,8 @@ Download OpenSSL and extract it
 Build OpenSSL
 
 ~~~~~~~~~~~~~~~
-        mkdir depsBuild
         cd openssl-1.0.2k
-        ./Configure --prefix=$HOME/raspberry/depsBuild/openssl os/compiler:arm-linux-gnueabihf
+        ./Configure os/compiler:arm-linux-gnueabihf
         make CC="arm-linux-gnueabihf-gcc" AR="arm-linux-gnueabihf-ar r" RANLIB="arm-linux-gnueabihf-ranlib"
 ~~~~~~~~~~~~~~~
 
@@ -137,24 +136,9 @@ In order to make it cross-compile, we need to define the RaspberryPI platform :
 Configure and build POCO :
 
 ~~~~~~~~~~~~~~~
-	./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/raspberry/depsBuild/openssl/include --library-path=$HOME/raspberry/depsBuild/openssl/lib
+	./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/raspberry/openssl-1.0.2k/include --library-path=$HOME/raspberry/depsBuild/openssl-1.0.2k
 	make
 ~~~~~~~~~~~~~~~
-
-
-
-PCRE
-===============
-
-Download pcre sources from http://www.pcre.org
-Take PCRE v1 (not v2)
-Extract it
-
-`````
-./configure --host=arm-linux-gnueabihf CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=/path/to/makeinstall/dist/pcre
-make
-make install
-`````
 
 
 Protobuf
