@@ -1,3 +1,5 @@
+> :exclamation: Not fully tested :heavy_exclamation_mark:
+
 This page explain how to cross compile Yadoms on a linux computer for the RaspberryPI target.
 This wiki page has been tested with :
 
