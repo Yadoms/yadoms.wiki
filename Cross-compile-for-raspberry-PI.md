@@ -17,31 +17,31 @@ We assume user knows :
 Install cross compiler
 ==================================
 
-Before you start you need to make sure the following is installed on the linux machine :
+Before you start, you need to make sure the following is installed on the linux machine :
 
 ~~~~~~~~~~~~~~~
-apt-get install git cmake
+        sudo apt-get install git cmake libssl-dev libgnutls-dev libopencv-gpu-dev
 ~~~~~~~~~~~~~~~
 
 Start with making a folder in your home directory called 'raspberry'.
 Go into this folder and pull down the ENTIRE tools folder :
 
 ~~~~~~~~~~~~~~~
-git clone --depth=1 git://github.com/raspberrypi/tools.git
+        git clone --depth=1 git://github.com/raspberrypi/tools.git
 ~~~~~~~~~~~~~~~
 
 The tools repository contains many toolchains.
 Go into your home directory , edit the file ~/.bashrc and add the following file at end:
 
 ~~~~~~~~~~~~~~~
-export PATH=$PATH:$HOME/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin
+        export PATH=$PATH:$HOME/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin
 ~~~~~~~~~~~~~~~
 
 Now you can either log out and log back in (i.e. restart your terminal session), or run . ~/.bashrc in your terminal to pick up the PATH addition in your current terminal session.
 Now, verify that you can access the compiler arm-linux-gnueabihf-gcc. You should get something like this :
 
 ~~~~~~~~~~~~~~~
-arm-linux-gnueabihf-gcc --version
+        arm-linux-gnueabihf-gcc --version
 ~~~~~~~~~~~~~~~
 
 
@@ -116,44 +116,29 @@ Build OpenSSL
 
 Cross compile POCO 
 ==================================
-Download the POCO **complete** package from http://pocoproject.org/ (take the linux package)
 
-Tested with : 1.7.7-all
-
-Extract the package
+Download POCO and extract it
 
 ~~~~~~~~~~~~~~~
+	wget http://pocoproject.org/releases/poco-1.7.7/poco-1.7.7-all.tar.gz
 	tar xzf poco-1.7.7-all.tar.gz
 ~~~~~~~~~~~~~~~
 
-In order to make it cros compile, we need to define the RaspberriPI platform.
+In order to make it cross-compile, we need to define the RaspberryPI platform :
 
 ~~~~~~~~~~~~~~~
 	cd poco-1.7.7-all
-	cd build
-	cd config
-	cp ARM-Linux RaspberryPI
+	echo 'TOOL               = arm-linux-gnueabihf' > build/config/RaspberryPI
+	cat build/config/ARM-Linux >> build/config/RaspberryPI
+	echo 'STATICOPT_CC = -fPIC' >> build/config/RaspberryPI
+	echo 'STATICOPT_CXX = -fPIC' >> build/config/RaspberryPI
 ~~~~~~~~~~~~~~~
 
-Edit the file RaspberryPI (with any text editr : vi, nano, gedit,...)
+Configure and build POCO :
 
 ~~~~~~~~~~~~~~~
-	TOOL               = arm-linux-gnueabihf
-~~~~~~~~~~~~~~~
-
-Save and return to poco root
-
-~~~~~~~~~~~~~~~
-	cd ../..
-~~~~~~~~~~~~~~~
-
-Configure POCO
-
-~~~~~~~~~~~~~~~
-./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=/path/to/openssl/include --library-path=/path/to/openssl/lib
-make -s
-
-
+	./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/raspberry/depsBuild/openssl/include --library-path=$HOME/raspberry/depsBuild/openssl/lib
+	make
 ~~~~~~~~~~~~~~~
 
 
