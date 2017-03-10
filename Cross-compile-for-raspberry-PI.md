@@ -189,7 +189,7 @@ PCRE
 ---------
 
 ~~~~~~~~~~
-sudo apt-get install libpcre3 libpcre3-dev
+	sudo apt-get install libpcre3 libpcre3-dev
 ~~~~~~~~~~
 
 SWIG
@@ -198,17 +198,50 @@ SWIG
 Download swig source tarball from http://www.swig.org/download.html
 
 ~~~~~~~~~~
-tar xzf swig-3.0.7.tar.gz
-cd swig-3.0.7
-./configure
-make
-sudo make install
+	tar xzf swig-3.0.7.tar.gz
+	cd swig-3.0.7
+	./configure
+	make
+	sudo make install
 ~~~~~~~~~~
    
 
 Python
 ===============
+
+Python must be build in 2 phases :
+* Build of PGen
+* Cross-compiled for the target
+
+PGen
+-----------
    
+~~~~~~~~~~
+	sudo apt-get install python-dev
+	wget https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tgz
+	tar xzf Python-2.7.13.tgz
+	mv Python-2.7.13 Python-2.7.13-host
+	cd Python-2.7.13-host
+	./configure
+	make python Parser/pgen
+	sudo make install
+~~~~~~~~~~
+
+
+Cross-compilation
+-----------
+   
+~~~~~~~~~~
+	sudo apt-get install python-dev
+	wget https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tgz
+	tar xzf Python-2.7.13.tgz
+	cd Python-2.7.13
+	CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux-gnueabihf --target=arm-linux-gnueabihf --build=x86_64-linux-gnu --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
+	make HOSTPYTHON=../Python-2.7.13-host/python HOSTPGEN=../Python-2.7.13-host/pgen BLDSHARED="arm-linux-gnueabihf-cc -shared" CROSS-COMPILE=arm-linux-gnueabihf- CROSS_COMPILE_TARGET=yes HOSTARCH=arm-linux BUILDARCH=arm-linux-gnueabihf
+~~~~~~~~~~
+
+
+
 `````
 sudo apt-get install python python-dev
 `````
