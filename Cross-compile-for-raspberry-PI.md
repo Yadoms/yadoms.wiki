@@ -241,61 +241,18 @@ Cross-compilation
 ~~~~~~~~~~
 
 
-
-`````
-sudo apt-get install python python-dev
-`````
-
-   
-download python   
----------------
-
-Depending on the RaspberryPI, you must use the same python version
-For example, for Raspbian Jessy (2.7.9-1) , for Whezzy (2.7.3-4+deb7u1)
-
-`````
-tar xzf Python-2.7.11.tgz
-`````
-
-Build for system
-----------------
-
-`````
-cd Python-2.7.11/
-./configure
-make python Parser/pgen
-mv python hostpython
-mv Parser/pgen Parser/hostpgen	
-make distclean
-`````
-
-Cross compile
--------------
-
-Adjust the first line "CC=...." to make path match to raspberrypi tools.
-
-
-
-`````   
-CC=/path/to/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/path/to/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/path/to/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/path/to/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/path/to/makeinstall/dist/python --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
-
-make
-
-make install
-`````
-
-
 Postgresql (optional)
 ============
 
-`````
-wget https://ftp.postgresql.org/pub/source/v9.4.2/postgresql-9.4.2.tar.bz2
-tar xjf https://ftp.postgresql.org/pub/source/v9.4.2/postgresql-9.4.2.tar.bz2
-cd postgresql-9.4.2
-CC=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-gcc CXX=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-g++ AR=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ar RANLIB=/home/jeanmichel/Bureau/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf/bin/arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --prefix=/home/jeanmichel/Bureau/raspberry/pgsqlBuild --without-readline --without-zlib --disable-spinlocks
-make
-sudo make install
-`````
+~~~~~~~~~~
+	wget https://ftp.postgresql.org/pub/source/v9.6.2/postgresql-9.6.2.tar.bz2
+	tar xjf postgresql-9.6.2.tar.bz2
+	cd postgresql-9.6.2
+	CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux --build=arm-linux-gnueabihf --without-readline --without-zlib --disable-spinlocks
+	cd src/interfaces/libpq
+	make
+	cd ../../../..
+~~~~~~~~~~
 
 
 
