@@ -2,7 +2,7 @@ There are 2 ways to build Yadoms for Raspberry Pi : directly on the Pi, or cross
 
 [[Build on RaspberryPI]]
 
-[[Cross-compile for RaspberryPI from a linux machine|Cross-compile-for-raspberry-PI.md]]
+[[Cross-compile for RaspberryPI from a linux machine|Cross-compile-for-raspberry-PI]]
 
 Remote debugging
 =====================
