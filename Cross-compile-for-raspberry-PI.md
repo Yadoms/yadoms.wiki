@@ -1,31 +1,30 @@
-This page explain how to cross compile yadoms on a linux computer and deploy executable to RaspberryPI.
-This wiki page has been tested with
+This page explain how to cross compile Yadoms on a linux computer for the RaspberryPI target.
+This wiki page has been tested with :
 
-* Ubuntu 16.04 LTS
+* Ubuntu 14.04
 
 Before starting
 ==================================
 
 * RaspberryPI and Ubuntu are connected to network
-* SSH is activated on Raspberry
+* SSH is activated on the RaspberryPI 
 
-We assume user know:
+We assume user knows :
 
-* Raspberry PI ip address
-* Raspberry sudoer account (login and password); i.e. : pi / raspberry
+* RaspberryPI ip address
+* RaspberryPI sudoer account (login and password); i.e. : pi / raspberry
 
 Install cross compiler
 ==================================
 
-Before you start you need to make sure the following is installed:
+Before you start you need to make sure the following is installed on the linux machine :
 
 ~~~~~~~~~~~~~~~
-apt-get install git
+apt-get install git cmake
 ~~~~~~~~~~~~~~~
 
-
-Start with making a folder in your home directory called raspberrypi.
-Go in to this folder and pull down the ENTIRE tools folder you mentioned above:
+Start with making a folder in your home directory called 'raspberry'.
+Go into this folder and pull down the ENTIRE tools folder :
 
 ~~~~~~~~~~~~~~~
 git clone --depth=1 git://github.com/raspberrypi/tools.git
@@ -39,7 +38,7 @@ export PATH=$PATH:$HOME/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabih
 ~~~~~~~~~~~~~~~
 
 Now you can either log out and log back in (i.e. restart your terminal session), or run . ~/.bashrc in your terminal to pick up the PATH addition in your current terminal session.
-Now, verify that you can access the compiler arm-linux-gnueabihf-gcc -v. You should get something like this:
+Now, verify that you can access the compiler arm-linux-gnueabihf-gcc. You should get something like this :
 
 ~~~~~~~~~~~~~~~
 arm-linux-gnueabihf-gcc --version
@@ -47,22 +46,21 @@ arm-linux-gnueabihf-gcc --version
 
 
 ~~~~~~~~~~~~~~~
-arm-linux-gnueabihf-gcc (crosstool-NG crosstool-ng-1.22.0-88-g8460611) 4.9.3
-Copyright (C) 2015 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+arm-linux-gnueabihf-gcc (crosstool-NG linaro-1.13.1-4.8-2014.01 - Linaro GCC 2013.11) 4.8.3 20140106 (prerelease)
+Copyright © 2013 Free Software Foundation, Inc.
+Ce logiciel est libre; voir les sources pour les conditions de copie.  Il n'y a PAS
+GARANTIE; ni implicite pour le MARCHANDAGE ou pour un BUT PARTICULIER.
 ~~~~~~~~~~~~~~~
 
 
 Boost 1.63
 ==================================
-Boost must be cross compiled because the apt-get do not provide all requested libraries.
+Boost must be cross-compiled because the apt-get do not provide all requested libraries.
 
-
-Download boost_1_63_0.tar.bz2 from http://www.boost.org
-Extract it
+Download boost and extract it
 
 ~~~~~~~~~~~~~~~
+        wget https://sourceforge.net/projects/boost/files/boost/1.63.0/boost_1_63_0.tar.bz2
 	tar xjf boost_1_63_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
@@ -76,48 +74,44 @@ Create bootstrap
 Create the user-config.jam in the user directory  (cd ~)
 
 ~~~~~~~~~~~~~~~
-	vi ~/user-config.jam
-
+	nano ~/user-config.jam
         using gcc : arm : arm-linux-gnueabihf-g++ ;
-
 ~~~~~~~~~~~~~~~
 
 Cross compile boost (only useful libraries)
 
 ~~~~~~~~~~~~~~~
-	./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-serialization --with-thread --with-system --no-samples --no-tests toolset=gcc-arm link=static toolset=gcc-arm
+        ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-serialization --with-thread --with-system --no-samples --no-tests toolset=gcc-arm link=static cxxflags=-fPIC
+~~~~~~~~~~~~~~~
+
+Remove user-config.jam
+
+~~~~~~~~~~~~~~~
+	rm ~/user-config.jam
 ~~~~~~~~~~~~~~~
 
 
 Cross compile OpenSSL
 ==================================
 
-Download the latest stable version of openssl
+Download OpenSSL and extract it
 
-Version 1.0.x is working.
-Version 1.1.x is not working well
+> Version 1.0.x is working.
 
-Extract the package
-
-~~~~~~~~~~~~~~~
-	tar xzf openssl-1.0.2e.tar.gz
-~~~~~~~~~~~~~~~
+> Version 1.1.x is not working well
 
 ~~~~~~~~~~~~~~~
-apt-get source libunwind
+        wget https://www.openssl.org/source/openssl-1.0.2k.tar.gz
+	tar xzf openssl-1.0.2k.tar.gz
 ~~~~~~~~~~~~~~~
 
-Compile the sources
+Build OpenSSL
 
 ~~~~~~~~~~~~~~~
-
-export cross=arm-linux-gnueabihf-
-
-./Configure --prefix=/path/to/makeinstall/dist/openssl os/compiler:arm-linux-gnueabihf
-
-make CC="${cross}gcc" AR="${cross}ar r" RANLIB="${cross}ranlib"
-
-make install
+        mkdir depsBuild
+        cd openssl-1.0.2k
+        ./Configure --prefix=$HOME/raspberry/depsBuild/openssl os/compiler:arm-linux-gnueabihf
+        make CC="arm-linux-gnueabihf-gcc" AR="arm-linux-gnueabihf-ar r" RANLIB="arm-linux-gnueabihf-ranlib"
 ~~~~~~~~~~~~~~~
 
 Cross compile POCO 
