@@ -22,7 +22,7 @@ Setup environment
 ==================================
 
 Start with making a folder in your home directory called 'raspberry'.
-For convenience, outputs of cross-compiled libraries will be directed to a specific folder. Create it now :
+For convenience, outputs of some cross-compiled libraries will be directed to a specific folder. Create it now :
 
 ~~~~~~~~~~~~~~~
         mkdir raspberry
@@ -126,8 +126,9 @@ Build OpenSSL
 
 ~~~~~~~~~~~~~~~
         cd openssl-1.0.2k
-        ./Configure os/compiler:arm-linux-gnueabihf
+        ./Configure --prefix=$HOME/raspberry/depsBuild/openssl os/compiler:arm-linux-gnueabihf
         make CC="arm-linux-gnueabihf-gcc" AR="arm-linux-gnueabihf-ar r" RANLIB="arm-linux-gnueabihf-ranlib"
+        make install
 ~~~~~~~~~~~~~~~
 
 Cross compile POCO 
@@ -153,7 +154,7 @@ In order to make it cross-compile, we need to define the RaspberryPI platform :
 Configure and build POCO :
 
 ~~~~~~~~~~~~~~~
-	./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/raspberry/openssl-1.0.2k/include --library-path=$HOME/raspberry/depsBuild/openssl-1.0.2k
+	./configure --static --config=RaspberryPI --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/raspberry/depsBuild/openssl/include --library-path=$HOME/raspberry/depsBuild/openssl/lib
 	make
 ~~~~~~~~~~~~~~~
 
@@ -191,8 +192,9 @@ For target
 	tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
 	cd protobuf-3.2.0
 	./autogen.sh
-	./configure --enable-shared=no --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --with-protoc=protoc --with-pic
+	./configure --enable-shared=no --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=$HOME/raspberry/depsBuild/protobuf --with-protoc=protoc --with-pic
 	make
+	make install
 	cd ..
 ~~~~~~~~~~~~~~~
 
