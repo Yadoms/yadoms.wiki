@@ -16,6 +16,21 @@ We assume user knows :
 * RaspberryPI ip address
 * RaspberryPI sudoer account (login and password); i.e. : pi / raspberry
 
+
+
+Setup environment
+==================================
+
+Start with making a folder in your home directory called 'raspberry'.
+For convenience, outputs of cross-compiled libraries will be directed to a specific folder. Create it now :
+
+~~~~~~~~~~~~~~~
+        mkdir raspberry
+        cd raspberry
+        mkdir depsBuild
+~~~~~~~~~~~~~~~
+
+
 Install cross compiler
 ==================================
 
@@ -25,8 +40,7 @@ Before you start, you need to make sure the following is installed on the linux 
         sudo apt-get install git cmake libssl-dev libgnutls-dev libopencv-gpu-dev autoconf automake libtool curl make g++ unzip
 ~~~~~~~~~~~~~~~
 
-Start with making a folder in your home directory called 'raspberry'.
-Go into this folder and pull down the ENTIRE tools folder :
+From the 'raspberry' follder, pull down the entire tools folder :
 
 ~~~~~~~~~~~~~~~
         git clone --depth=1 git://github.com/raspberrypi/tools.git
@@ -53,6 +67,7 @@ Copyright © 2013 Free Software Foundation, Inc.
 Ce logiciel est libre; voir les sources pour les conditions de copie.  Il n'y a PAS
 GARANTIE; ni implicite pour le MARCHANDAGE ou pour un BUT PARTICULIER.
 ~~~~~~~~~~~~~~~
+
 
 
 Boost 1.63
