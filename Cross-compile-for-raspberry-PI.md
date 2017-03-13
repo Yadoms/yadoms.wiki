@@ -327,8 +327,6 @@ echo 'set(PYTHON_LIBRARIES "'$PWD'/raspberry/Python-2.7.13/libpython2.7.so")' >>
 echo 'set(PostgreSQL_ROOT ' >> sources/CMakeListsUserConfig.txt
 echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/interfaces/libpq"' >> sources/CMakeListsUserConfig.txt
 echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/include")' >> sources/CMakeListsUserConfig.txt
-echo 'SET(COTIRE_USE ON)' >> sources/CMakeListsUserConfig.txt
-echo 'SET(COTIRE_USE_UNITY ON)' >> sources/CMakeListsUserConfig.txt
 echo 'set(CC_RPI_ROOT "'$PWD'/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf")' >> sources/CMakeListsUserConfig.txt
 ~~~~~~~~~~~~~~~
 
