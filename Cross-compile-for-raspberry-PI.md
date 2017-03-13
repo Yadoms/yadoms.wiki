@@ -214,14 +214,16 @@ PCRE
 SWIG
 -----------
 
-Download swig source tarball from http://www.swig.org/download.html
+Download and build Swig source
 
 ~~~~~~~~~~
-	tar xzf swig-3.0.7.tar.gz
-	cd swig-3.0.7
+	wget http://prdownloads.sourceforge.net/swig/swig-3.0.12.tar.gz
+	tar xzf swig-3.0.12.tar.gz
+	cd swig-3.0.12
 	./configure
 	make
 	sudo make install
+	cd ..
 ~~~~~~~~~~
    
 
@@ -244,6 +246,10 @@ PGen
 	./configure
 	make python Parser/pgen
 	sudo make install
+	mkdir ../depsBuild/pythonhost
+	cp python ../depsBuild/pythonhost
+	cp Parser/pgen ../depsBuild/pythonhost
+	cd ..
 ~~~~~~~~~~
 
 
@@ -255,8 +261,8 @@ Cross-compilation
 	wget https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tgz
 	tar xzf Python-2.7.13.tgz
 	cd Python-2.7.13
-	CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux-gnueabihf --target=arm-linux-gnueabihf --build=x86_64-linux-gnu --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
-	make HOSTPYTHON=$HOME/raspberry/Python-2.7.13-host/python HOSTPGEN=$HOME/raspberry/Python-2.7.13-host/Parser/pgen BLDSHARED="arm-linux-gnueabihf-cc -shared" CROSS-COMPILE=arm-linux-gnueabihf- CROSS_COMPILE_TARGET=yes HOSTARCH=arm-linux BUILDARCH=arm-linux-gnueabihf
+	CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib ./configure --host=arm-linux-gnueabihf --target=arm-linux-gnueabihf --build=x86_64-linux-gnu --prefix=$HOME/rapsberry/depsBuild/python --disable-ipv6 ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no ac_cv_have_long_long_format=yes --enable-shared
+	make HOSTPYTHON=$HOME/raspberry/depsBuild/pythonhost/python HOSTPGEN=$HOME/raspberry/depsBuild/pythonhost/Parser/pgen BLDSHARED="arm-linux-gnueabihf-cc -shared" CROSS-COMPILE=arm-linux-gnueabihf- CROSS_COMPILE_TARGET=yes HOSTARCH=arm-linux BUILDARCH=arm-linux-gnueabihf
 ~~~~~~~~~~
 
 
@@ -299,25 +305,30 @@ Clone sources
 Configure repo
 ---------------------------
 
-Create the sources/CMakeListsUserConfig.txt (from the .sample.txt) ans edit the boost root configuration (don't forget to remove #)
+Create the sources/CMakeListsUserConfig.txt file and edit it (replace {HOME} by your home path) :
 
 ~~~~~~~~~~~~~~~
-set(BOOST_ROOT "/path/to/raspberry/boost/boost_1_58_0")
+echo 'set(BOOST_ROOT "'$PWD'/raspberry/boost_1_63_0")' > sources/CMakeListsUserConfig.txt
+echo 'set(POCO_ROOT "'$PWD'/raspberry/poco-1.7.7-all")' >> sources/CMakeListsUserConfig.txt
+echo 'set(SWIG_ROOT "'$PWD'/raspberry/swig-3.0.12")' >> sources/CMakeListsUserConfig.txt
+echo 'set(COTIRE_USE ON)' >> sources/CMakeListsUserConfig.txt
+echo 'set(COTIRE_USE_UNITY ON)' >> sources/CMakeListsUserConfig.txt
+echo 'set(PROTOBUF_ROOT "'$HOME'/raspberry/depsBuild/protobuf")' >> sources/CMakeListsUserConfig.txt
+echo 'set(PROTOBUF_PROTOC_EXECUTABLE "'`which protoc`'")' >> sources/CMakeListsUserConfig.txt
+echo 'set(PROTOBUF_INSTALLED_TO_CUSTOM_DIRECTORY ON)' >> sources/CMakeListsUserConfig.txt
+echo 'set(OPENSSL_ROOT "'$HOME'/raspberry/depsBuild/openssl")' >> sources/CMakeListsUserConfig.txt
+echo 'set(DEBUG_WITH_GCC OFF)' >> sources/CMakeListsUserConfig.txt
+echo 'set(PYTHON_USE_PKGCONFIG OFF)' >> sources/CMakeListsUserConfig.txt
+echo 'set(PYTHON_USE_SOURCES ON)' >> sources/CMakeListsUserConfig.txt
+echo 'set(PYTHON_ROOT "'$PWD'/raspberry/Python-2.7.13")' >> sources/CMakeListsUserConfig.txt
+echo 'set(PYTHON_LIBRARIES "'$PWD'/raspberry/Python-2.7.13/libpython2.7.so")' >> sources/CMakeListsUserConfig.txt
+echo 'set(PostgreSQL_ROOT ' >> sources/CMakeListsUserConfig.txt
+echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/interfaces/libpq"' >> sources/CMakeListsUserConfig.txt
+echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/include")' >> sources/CMakeListsUserConfig.txt
+echo 'SET(COTIRE_USE ON)' >> sources/CMakeListsUserConfig.txt
+echo 'SET(COTIRE_USE_UNITY ON)' >> sources/CMakeListsUserConfig.txt
+echo 'set(CC_RPI_ROOT "'$PWD'/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf")' >> sources/CMakeListsUserConfig.txt
 ~~~~~~~~~~~~~~~
-
-~~~~~~~~~~~~~~~
-set(POCO_ROOT "/path/to/poco-1.6.0")
-~~~~~~~~~~~~~~~
-
-To cross compile for Raspberry PI, set the three defines
-
-~~~~~~~~~~~~~~~
-SET(CC_RPI_GCC arm-linux-gnueabihf-gcc)
-SET(CC_RPI_GXX arm-linux-gnueabihf-g++)
-SET(CC_RPI_LIBS /path/to/raspberry/git/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/arm-linux-gnueabihf/libc/usr/lib/arm-linux-gnueabihf/)
-~~~~~~~~~~~~~~~
-
-If something fails, try to specify full path for CC_RPI_GCC and CC_RPI_GXX
 
 
 
