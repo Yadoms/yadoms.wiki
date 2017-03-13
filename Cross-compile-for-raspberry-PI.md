@@ -298,6 +298,7 @@ Clone sources
 
 ~~~~~~~~~~~~~~~
 	git clone https://github.com/Yadoms/yadoms.git
+	cd yadoms
 ~~~~~~~~~~~~~~~
 
 
@@ -305,7 +306,8 @@ Clone sources
 Configure repo
 ---------------------------
 
-Create the sources/CMakeListsUserConfig.txt file and edit it (replace {HOME} by your home path) :
+Be sure to be in 'yadoms' folder.
+Type these lines to create the sources/CMakeListsUserConfig.txt file :
 
 ~~~~~~~~~~~~~~~
 echo 'set(BOOST_ROOT "'$PWD'/raspberry/boost_1_63_0")' > sources/CMakeListsUserConfig.txt
@@ -336,7 +338,6 @@ Generate makefile
 ---------------------------
 
 ~~~~~~~~~~~~~~~
-	cd yadoms
 	sh cmake_raspberry.sh c
 ~~~~~~~~~~~~~~~
 
