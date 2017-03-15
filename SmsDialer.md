@@ -16,7 +16,7 @@ To build SmsDialer, you first need to build Gammu, then add the Gammu path to yo
 
 ## Build Gammu under Windows
 
-[Download Gammu](http://fr.wammu.eu/download/gammu/source/), unzip it and open a console in the Gammu folder :
+[Download Gammu](http://fr.wammu.eu/download/gammu/source/) source files, unzip it and open a console in the Gammu folder :
 ```
 mkdir build
 cd build
