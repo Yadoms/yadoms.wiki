@@ -27,7 +27,7 @@ cmake --build .
 Now set `GAMMU_ROOT` variable into your yadoms/sources/CMakeListsUserConfig.txt file to where is installed Gammu, ie :
 
 ```
-set(GAMMU_ROOT "C:/dev/gammu-1.38.1")
+set(GAMMU_ROOT "full/path/to/gammu-1.38.1")
 ```
 
 
