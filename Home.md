@@ -1,4 +1,6 @@
-#<img src="wiki/images/logo.png" alt="Yadoms" width="100px"/>Welcome to Yadoms
+<img src="wiki/images/logo.png" alt="Yadoms" width="100px"/>
+
+# Welcome to Yadoms
 
 Yadoms is open source, simple, powerful, flexible and multi-platform home automation solution.
 
@@ -9,7 +11,7 @@ Our [official web site is here](http://www.yadoms.com).
 To contact development team if you have any question, please use [the forum](http://www.yadoms.com/forum).
 If you have an issue you can report it using [github issue tracker](https://github.com/Yadoms/yadoms/issues).
 
-##Licence
+## Licence
 
 The Yadoms main application is under « GPL v3 and additional rights » license.
 For more information you can find licence file here : [Licence information](https://github.com/Yadoms/yadoms/blob/master/LICENSE.md)
