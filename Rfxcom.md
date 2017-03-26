@@ -1,6 +1,6 @@
 # RFXCom plugin
 
-This plugin manages the fabulous multi-protocols radio transceiver, called [RFXCom](http://rfxcom.com/) (only the USB interface, called rfxtrx).
+This plugin manages the multi-protocols radio transceiver, called [RFXCom](http://rfxcom.com/) (only the USB interface, called rfxtrx).
 
 # Features :
 
