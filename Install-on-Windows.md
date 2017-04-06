@@ -1,5 +1,9 @@
 On Windows OS you can either install Yadoms with the autmoatic installer, or use the portable version.
 
+# Dependancies
+
+To run scripts, Yadoms need [Python 2.7](https://www.python.org/downloads/)
+
 # Use installer
 
 To install Yadoms, just run "Yadoms-x.x.x-x-win32.exe" and follow the wizard.
