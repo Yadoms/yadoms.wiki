@@ -1,4 +1,4 @@
-#System Information Plugin
+# System Information Plugin
 
 This plugin allow to access following system information:
 - System CPU load.
