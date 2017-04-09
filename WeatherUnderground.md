@@ -1,4 +1,4 @@
-#Weather Underground Plugin
+# Weather Underground Plugin
 
 This plugin is connecting to the www.wunderground.com website and collects weather information to the Yadoms domotic software.
 
@@ -6,7 +6,7 @@ This plugin need a API Key to connect the website. This key could be obtain for 
 
 Many information could be requested when connected to the site.
 
-#Data Features :
+# Data Features :
 
     alerts-----------------> Not Yet developed.
     almanac----------------> Not needed.
@@ -15,7 +15,7 @@ Many information could be requested when connected to the site.
     currenthurricane-------> Not Yet developed.
     forecast---------------> Not Yet developed.
     forecast10day----------> OK
-    geolookup--------------> Not needed.
+    geolookup--------------> OK.
     history----------------> Not needed.
     hourly-----------------> Not needed.
     hourly10day------------> Not needed.
@@ -26,7 +26,7 @@ Many information could be requested when connected to the site.
     webcams----------------> Not needed.
     yesterday--------------> Not needed.
 
-#Conditions :
+# Conditions :
 
 Keywords declared:
 
