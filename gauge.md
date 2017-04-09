@@ -1,10 +1,10 @@
-#Gauge
+# Gauge
 
 This widget display a gauge.
 
 ![](images/gauge.png)
 
-#Features :
+# Features :
 
 Possibility to customize the display :
 * Choice of the color.
