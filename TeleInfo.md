@@ -1,4 +1,4 @@
-#TeleInfo plugin
+# TeleInfo plugin
 
 This plugin manages USB serial French tele-info (TIC) converter. The configuration needs only the serial port where the module is plugged.
 
