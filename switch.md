@@ -1,4 +1,4 @@
-#Switch
+# Switch
 
 This widget could display : 
 - a up/down button.
