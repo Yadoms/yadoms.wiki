@@ -1,8 +1,8 @@
-#FreeMobileSMS plugin
+# FreeMobileSMS plugin
 
 The aim of this plugin is to use FreeMobile API to send a SMS to a FreeMobile Sim card (freely).
 
-#Features :
+# Features :
 
 This plugin requires PocoNetSSL, then OpenSSL
 
