@@ -1,4 +1,4 @@
-#Mail Sender Plugin
+# Mail Sender Plugin
 
 This plugin allow to configure an email account for sending notifications mails.
 
