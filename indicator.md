@@ -1,10 +1,10 @@
-#Indicator
+# Indicator
 
 This widget display a customize indicator.
 
 ![](images/Indicators.png)
 
-#Features :
+# Features :
 
 Possibility to customize :
 * The color if enabled. The default color is Yadoms theme.
