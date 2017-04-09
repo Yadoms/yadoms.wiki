@@ -51,3 +51,8 @@ sudo chmod +x /etc/init.d/yadoms
 sudo update-rc.d yadoms defaults
 ~~~~
 
+Remove the yadoms service
+
+~~~~
+sudo update-rc.d yadoms remove
+~~~~
