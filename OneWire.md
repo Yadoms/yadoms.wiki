@@ -1,9 +1,9 @@
-#OneWire
+# OneWire
 
 This plugin provides support for the 1-wire network, getting access to affordable devices.
 
 
-#Supported platforms
+# Supported platforms
 
 For now, only Linux is supported, by kernel mode or [OWFS](http://owfs.org/) mode.
 
@@ -13,7 +13,7 @@ OWFS mode provides access to many devices, but requires an adapter like the USB-
 
 Yadoms recommends to use OWFS mode.
 
-#Supported devices
+# Supported devices
 
 | Device Name | Device ID | 1-wire Family | Kernel mode | OWFS mode |
 | ------------- |:-------------:|:-------------:|:-------------:|:-------------:|
@@ -48,7 +48,7 @@ sudo modprobe w1-gpio
 sudo modprobe w1-therm
 ~~~~~
 
-#OWFS mode
+# OWFS mode
 This mode requires that [OWFS](http://owfs.org/) tools are installed on your target. Here are the steps to install :
 
 Install OWFS and Fuse :
