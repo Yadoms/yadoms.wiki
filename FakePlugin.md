@@ -1,8 +1,8 @@
-#FakePlugin
+# FakePlugin
 
 This plugin is a fake, provided as example to develop other plugins.
 
-#Features :
+# Features :
 
 * Plugin main loop where to put your code
 * Get and process plugin configuration
