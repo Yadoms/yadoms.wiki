@@ -1,4 +1,4 @@
-#dev-notification-sender
+# dev-notification-sender
 
 This widget is available only in the developer mode.
 
