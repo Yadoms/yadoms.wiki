@@ -1,4 +1,4 @@
-#Z-Wave plugin
+# Z-Wave plugin
 
 The plugin extends yadoms to allow support of all* Z-Wave devices.
 
@@ -6,7 +6,7 @@ ZWave : http://www.z-wave.com/
 
 ![](images/zwave.png)
 
-#How-to
+# How-to
 
 To enable communicating with any zwave device, yadoms must use a ZWave controller.
 
@@ -17,12 +17,12 @@ Most of the time, controllers are small usb keys.
 Just create a new plugin and choose the usb controller in list.
 This is the only thing to do, all the connected devices will be available after up to two minutes
 
-#Details
+# Details
 
 The plugin is based on [OpenZWave](http://openzwave.com/)
 
 
-#Device database
+# Device database
 
 All Z-Wave device should be compatible; almost basically.
 
