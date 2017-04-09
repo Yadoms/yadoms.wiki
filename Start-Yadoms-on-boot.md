@@ -23,6 +23,12 @@ Set the right path of yadoms and copy the following text into the file.
 
 case "$1" in
     start)
+        # Stop the ntp service
+        sudo /etc/init.d/ntp stop
+        # force the time synchronization
+        sudo ntpd -q -g
+        # restart the ntp service
+        sudo /etc/init.d/ntp start
         # Executed commands launched with "start" parameter (during boot, so it take root rights)
         /opt/yadoms/yadoms --daemon
         # To run it as another user : example for the user pi on a raspberryPI 
