@@ -1,4 +1,4 @@
-#Light
+# Light
 
 This widget display a light on or off.
 
