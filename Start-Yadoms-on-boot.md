@@ -13,7 +13,7 @@ Set the right path of yadoms and copy the following text into the file.
 #!/bin/bash
 ### BEGIN INIT INFO
 # Provides:          yadoms
-# Required-Start:    $local_fs $remote_fs $network
+# Required-Start:    $local_fs $remote_fs $network ntp
 # Required-Stop:     $local_fs $remote_fs
 # Default-Start:     2 3 4 5
 # Default-Stop:      0 1 6
