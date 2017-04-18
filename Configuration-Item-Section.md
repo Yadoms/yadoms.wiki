@@ -1,19 +1,19 @@
-#section
+# Section
 
 This type allow user to make sections. They are used to group configuration items.
 
-![](images/2014-03-26 13_37_56-Yadoms.png)
+[[images/2014-03-26 13_37_56-Yadoms.png]]
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as a section
 
 ```json
 "type" : "section"
 ```
 
-###Content
+### Content
 
 The content section contains all configuration fields that have to be in the section.
 
@@ -27,9 +27,9 @@ The content section contains all configuration fields that have to be in the sec
             }
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Checkbox to enable / disable the section
+### Checkbox to enable / disable the section
 
 This parameter permit to add a checkbox at the top of the section that enable or disable the section.
 It can be used for example to have an advanced configuration section for expermiented users only.
@@ -40,7 +40,7 @@ If not set the default value is false.
 "enableWithCheckBox" : "true"
 ```
 
-###Default value for enable / disable checkbox
+### Default value for enable / disable checkbox
 
 This parameter permit set the default value of the checkbox that permit you to enable or disable the section.
 If not set the default value is false.
@@ -49,7 +49,7 @@ If not set the default value is false.
 "enableWithCheckBoxDefaultValue" : "false"
 ```
 
-##Example
+## Example
 
 ```json
 "advancedParameters" : {
