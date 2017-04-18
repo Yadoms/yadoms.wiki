@@ -1,21 +1,21 @@
-#String
+# String
 
 This type describe a string data
 
-![](images/2014-03-26 13_37_34-Yadoms.png)
+[[images/2014-03-26 13_37_34-Yadoms.png]]
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as string
 
 ```json
 "type" : "string"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is an empty string.
@@ -24,7 +24,7 @@ If not set the default value is an empty string.
 "defaultValue" : "john"
 ```
 
-###Maximum length
+### Maximum length
 
 It define the max size of the string.
 
@@ -32,7 +32,7 @@ It define the max size of the string.
 "maximumLength" : "30"
 ```
 
-###Required field
+### Required field
 
 It defined the field as required. It is not possible to validate the form without have been filling at least one character in this field.
 
@@ -40,7 +40,7 @@ It defined the field as required. It is not possible to validate the form withou
 "required" : "true"
 ```
 
-###Encrypted field
+### Encrypted field
 
 It defined the field as encrypted. It will be shown as a password in the configuration form. The text will be encrypted with a light encrypting algorithm before sending it to the server. There is two kind of password based on usages. You can define decrytable passwords or not.
 Encryption method will be chosen depending on the "decryptable" attribute value. 
@@ -53,7 +53,7 @@ If omitted, the password is decryptable.
 "decryptable" : "true"
 ```
 
-###Regular expression
+### Regular expression
 
 It is possible to set a regex in order to make validation of the field. The regex must be with an error message which can be translated as same as name and description fields.
 
@@ -62,7 +62,7 @@ It is possible to set a regex in order to make validation of the field. The rege
 "regexErrorMessage" : "Must be an ipv4 adress like 192.168.0.12"
 ```
 
-##Example
+## Example
 
 ```json
 "ipAddress" : {
