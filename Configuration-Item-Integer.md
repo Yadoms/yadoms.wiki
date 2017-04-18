@@ -3,7 +3,7 @@
 
 This type describe an integer data.
 
-![](images/2014-03-26 13_59_15-Yadoms.png)
+[[images/2014-03-26 13_59_15-Yadoms.png]]
 
 ## Non optionnal fields
 
@@ -34,7 +34,7 @@ It define the min and max values that can be setted in the parameter.
 "minimumValue" : "0"
 ```
 
-![](images/2014-03-26 13_33_30-Yadoms.png)
+[[images/2014-03-26 13_33_30-Yadoms.png]]
 
 ## Example
 
