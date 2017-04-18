@@ -1,23 +1,21 @@
-#Icon
+# Icon
 
 This type describe an icon data
 
-![](TODO)
+## Non optionnal fields
 
-##Non optionnal fields
-
-###Type descriptor
+### Type descriptor
 This field define the type as icon
 
 ```json
 "type" : "icon"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
 None
 
-##Example
+## Example
 
 ```json
 "icon" : {
