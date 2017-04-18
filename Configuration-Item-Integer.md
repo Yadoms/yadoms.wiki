@@ -1,22 +1,22 @@
 
-#Integer
+# Integer
 
 This type describe an integer data.
 
 ![](images/2014-03-26 13_59_15-Yadoms.png)
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as int
 
 ```json
 "type" : "int"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter it must be set between min and max allowed value if defined.
 If not set the default value is 0 rounded by max and min values.
@@ -25,7 +25,7 @@ If not set the default value is 0 rounded by max and min values.
 "defaultValue" : "5"
 ```
 
-###Minimum and Maximum value
+### Minimum and Maximum value
 
 It define the min and max values that can be setted in the parameter.
 
@@ -36,7 +36,7 @@ It define the min and max values that can be setted in the parameter.
 
 ![](images/2014-03-26 13_33_30-Yadoms.png)
 
-##Example
+## Example
 
 ```json
 "offsetHour" : {
