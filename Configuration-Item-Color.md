@@ -1,21 +1,19 @@
-#Color
+# Color
 
 This type describe a color data
 
-![](TODO)
+## Non optionnal fields
 
-##Non optionnal fields
-
-###Type descriptor
+### Type descriptor
 This field define the type as color
 
 ```json
 "type" : "color"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is a black color "#000000#.
@@ -24,7 +22,7 @@ If not set the default value is a black color "#000000#.
 "defaultValue" : "#FF0000"
 ```
 
-##Example
+## Example
 
 ```json
 "plotColor" : {
