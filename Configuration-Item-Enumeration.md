@@ -1,19 +1,19 @@
-#Enumeration
+# Enumeration
 
 This type describe a value taken from a list
 
-![](images/2014-03-26 14_15_39-Yadoms.png)
+[[images/2014-03-26 14_15_39-Yadoms.png]]
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as enumeration
 
 ```json
 "type" : "enum"
 ```
 
-###List of values
+### List of values
 This field define the list of values that can be set to the parameter
 
 ```json
@@ -23,9 +23,9 @@ This field define the list of values that can be set to the parameter
           }
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Sort
+### Sort
 Allow to sort alphabetically the enumeration (sort on the values).
 If not defined, the enumeration combobox is sorted by key
 
@@ -33,7 +33,7 @@ If not defined, the enumeration combobox is sorted by key
 "sort" : "true"
 ```
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is the first items in the values list
@@ -42,7 +42,7 @@ If not set the default value is the first items in the values list
 "defaultValue" : "12H"
 ```
 
-##Example
+## Example
 
 ```json
 "timeFormat" : {
