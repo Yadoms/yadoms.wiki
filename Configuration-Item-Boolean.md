@@ -1,22 +1,22 @@
 
-#boolean
+# Boolean
 
 This type describe a boolean data
 
-![](images/2014-03-26 13_37_51-Yadoms.png)
+[[images/2014-03-26 13_37_51-Yadoms.png]]
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as string
 
 ```json
 "type" : "bool"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter.
 If not set the default value is false.
@@ -25,7 +25,7 @@ If not set the default value is false.
 "defaultValue" : "true"
 ```
 
-##Example
+## Example
 
 ```json
 "enabled" : {
