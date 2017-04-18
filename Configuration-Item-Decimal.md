@@ -1,21 +1,21 @@
-#Decimal
+# Decimal
 
 This type describe a decimal data like 5.3. Decimal separator can be a "." or a ",".
 
-![](images/2014-03-26 13_34_43-Yadoms.png)
+[[images/2014-03-26 13_34_43-Yadoms.png]]
 
-##Non optionnal fields
+## Non optionnal fields
 
-###Type descriptor
+### Type descriptor
 This field define the type as decimal
 
 ```json
 "type" : "decimal"
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Default Value
+### Default Value
 
 The defaultValue field permit to set the default value of the parameter it must be set between min and max allowed value if defined.
 If not set the default value is 0.0 rounded by max and min values.
@@ -24,7 +24,7 @@ If not set the default value is 0.0 rounded by max and min values.
 "defaultValue" : "5.2"
 ```
 
-###Minimum and Maximum value
+### Minimum and Maximum value
 
 It define the min and max values that can be setted in the parameter.
 
@@ -33,7 +33,7 @@ It define the min and max values that can be setted in the parameter.
 "minimumValue" : "0"
 ```
 
-###Precision
+### Precision
 
 It define the precision of the decimal number. The value correspond to the number of digits after the decimal separator.
 
@@ -41,7 +41,7 @@ It define the precision of the decimal number. The value correspond to the numbe
 "precision" : "2"
 ```
 
-##Example
+## Example
 
 ```json
 "CurrentCoefficient" : {
