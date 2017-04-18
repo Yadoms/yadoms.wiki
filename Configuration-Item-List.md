@@ -1,21 +1,19 @@
-#list
+# List
 
 This type allow user to make list of item. This item can be a simple type or a container. 
 the user can add / delete / modify each item in the list.
 The developper can allow item to be duplicated, and limit the minimal and maximal quantity of items.
 
-![](TODO)
+## Non optionnal fields
 
-##Non optionnal fields
-
-###Type descriptor
+### Type descriptor
 This field define the type as a list
 
 ```json
 "type" : "list"
 ```
 
-###Item
+### Item
 
 The item section contains all configuration fields that have to be in each item.
 
@@ -40,9 +38,9 @@ The item section contains all configuration fields that have to be in each item.
        }
 ```
 
-##Optionnal fields
+## Optionnal fields
 
-###Minimum number of item
+### Minimum number of item
 
 This parameter permits to set the minimum items that must have into the list in order to be valid. 
 There is no minimum by default.
@@ -51,7 +49,7 @@ There is no minimum by default.
 "nbItemsMin": "1"
 ```
 
-###Maximum number of item
+### Maximum number of item
 
 This parameter permits to set the maximum items into the list.
 There is no maximum by default.
@@ -60,7 +58,7 @@ There is no maximum by default.
 "nbItemsMax": "5"
 ```
 
-###Duplication allowed
+### Duplication allowed
 
 This parameter add a button to duplicate an item in the list. 
 This function is deactivated by default.
@@ -69,7 +67,7 @@ This function is deactivated by default.
 "allowDuplication": "true"
 ```
 
-##Example
+## Example
 
 ```json
 "listSection": {
