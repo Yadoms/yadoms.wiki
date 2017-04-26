@@ -40,7 +40,7 @@ Help us to improve this table by posting on [our forum](http://yadoms.com/forum)
 
 Note that some devices are frequently used in common schematics, so helper are provided (thank to OWFS) : for example, DS2438 (battery monitor chip) is frequently used with a humidity sensor to read humidity by 1-wire network, or barometer, or solar sensor. For this chip, Yadoms provides all values : raw voltage, humidity, solar, barometer.
 
-#Kernel mode
+# Kernel mode
 This mode requires that 1-wire kernel modules are enable :
 
 ~~~~~
