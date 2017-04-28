@@ -1,8 +1,8 @@
-#Yadoms Executable
+# Yadoms Executable
 
 Yadoms can be run by executing the file main executable. Its name is yadoms and its extension depends on the operating system.
 
-#Configuration file
+# Configuration file
 
 The configuration file is optional.
 A default one is provided in distribution packages.
