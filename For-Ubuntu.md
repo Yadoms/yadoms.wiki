@@ -101,9 +101,12 @@ Build Protobuf :
 ~~~~~~~~~~~~~~~
    cd protobuf-3.1.0
    mkdir build
-   ./autogen.sh
-   ./configure --enable-shared=no --prefix=/fullPathToProtobuf-3.1.0-cpp/build
-   make
+   cd build
+   cmake ../cmake
+   cmake --build .
+   sudo make install
+   sudo ldconfig
+   cd ..
 ~~~~~~~~~~~~~~~
 
 Install :
