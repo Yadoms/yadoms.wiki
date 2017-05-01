@@ -1,3 +1,5 @@
+> :exclamation: Not fully tested :heavy_exclamation_mark:
+
 Ensure your SD card is at least 16GB or you'll can't build yadoms.
 
 Make sure you have g++ installed (4.7 minimum).
