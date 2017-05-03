@@ -1,3 +1,5 @@
+> Tested with Ubuntu 17.04 (03/05/2017)
+
 Boost
 ==================================
 
@@ -7,17 +9,17 @@ Make sure you have g++ installed, and install dependencies
 	sudo apt-get install g++ libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_61_0.tar.bz2](http://sourceforge.net/projects/boost/files/boost/1.61.0/)
+Download [boost_1_64_0.tar.bz2](https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.bz2)
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xvjf boost_1_61_0.tar.bz2
+	tar xvjf boost_1_64_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_61_0
+	cd boost_1_64_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -27,54 +29,48 @@ Build boost
    ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static cxxflags=-fPIC
 ~~~~~~~~~~~~~~~
 
-OpenSSL
-==================================
-
-Download the latest openssl version (be carefull, openssl 1.1.x and greaters are compatible with poco 1.7.7 and greater)
-Extract
-
-~~~~~~~~~~~~~~~
-   wget https://www.openssl.org/source/openssl-1.1.0d.tar.gz
-   tar xzf openssl-1.1.0d.tar.gz
-~~~~~~~~~~~~~~~
-
-Configure for static build
-
-~~~~~~~~~~~~~~~
-   cd openssl-OpenSSL_1_1_0d
-   ./config no-shared
-~~~~~~~~~~~~~~~
-
-Build
-
-~~~~~~~~~~~~~~~
-   make
-   sudo make install
-~~~~~~~~~~~~~~~
-
-
 Poco
 ==================================
 
+1. Install prerequisites
+
+~~~~~~~~~~~~~~~
+   sudo apt-get install libssl-dev libopencv-gpu-dev
+~~~~~~~~~~~~~~~
+
 download and build poco (**complete edition**)
-1. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
+2. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-   tar xzf poco-1.7.7-all.tar.gz
+   tar xzf poco-1.7.8p2-all.tar.gz
 ~~~~~~~~~~~~~~~
 
-2. Open and build Poco : in the extracted folder :
+3. Open
 
 ~~~~~~~~~~~~~~~
-   cd poco-1.7.7-all/
-   ./configure --static --include-path=/path/to/openssl/include --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBC,Data/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests 
+   cd poco-1.7.8p2-all/
+~~~~~~~~~~~~~~~
+
+4. Configure
+
+Edit build/config/Linux file, to set STATICOPT_CC and STATICOPT_CXX to -fPIC
+
+~~~~~~~~~~~~~~~
+   STATICOPT_CC  =  -fPIC
+   STATICOPT_CXX =  -fPIC
+~~~~~~~~~~~~~~~
+
+5. Build Poco
+
+~~~~~~~~~~~~~~~
+   ./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests --config=Linux
    make
 ~~~~~~~~~~~~~~~
 
 Protobuf
 ==================================
 
-Protobuf compiler is already installed on the system, but its version is too old for us.
+Protobuf compiler can be already installed on the system, but its compilation is not suitable for Yadoms.
 To install newer version, we need first to uninstall the existing one :
 
 ~~~~~~~~~~~~~~~
@@ -92,46 +88,32 @@ Download Protobuf on [[https://github.com/google/protobuf/releases]]
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget https://github.com/google/protobuf/releases/download/v3.1.0/protobuf-cpp-3.1.0.tar.gz
-    tar xzf protobuf-cpp-3.1.0.tar.gz
+    wget https://github.com/google/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz 
+    tar xzf protobuf-cpp-3.3.0.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.1.0
-   mkdir build
-   cd build
-   cmake ../cmake
-   cmake --build .
+   cd protobuf-3.3.0
+   ./autogen.sh
+   ./configure --enable-shared=no --with-pic
+   make
    sudo make install
    sudo ldconfig
    cd ..
 ~~~~~~~~~~~~~~~
 
-Install :
+Check installation :
 
 ~~~~~~~~~~~~~~~
-    sudo make install
-~~~~~~~~~~~~~~~
-
-Unfortunately, the last command doesn't install protoc at the right place, we need to add a link :
-
-~~~~~~~~~~~~~~~
-	sudo ln -s /usr/local/bin/protoc /usr/bin/protoc
-~~~~~~~~~~~~~~~
-
-Finish install and check installation :
-
-~~~~~~~~~~~~~~~
-	sudo ldconfig
 	protoc --version
 ~~~~~~~~~~~~~~~
 
 should answer :
 
 ~~~~~~~~~~~~~~~
-    libprotoc 3.1.0
+    libprotoc 3.3.0
 ~~~~~~~~~~~~~~~
 
 
@@ -164,11 +146,18 @@ SWIG
 Download swig source tarball from http://www.swig.org/download.html
 
 ~~~~~~~~~~
-tar xzf swig-3.0.7.tar.gz
-cd swig-3.0.7
+tar xzf swig-3.0.12.tar.gz
+cd swig-3.0.12
 ./configure
 make
 sudo make install
+~~~~~~~~~~
+
+PostgreSQL (optional)
+-----------
+
+~~~~~~~~~~
+sudo apt-get install libpq-dev postgresql-server-dev-all
 ~~~~~~~~~~
 
 
@@ -192,18 +181,11 @@ We need CMake v3.x, which is not provided by apt-get depots.
 So download it and built it :
 
 ~~~~~~~~~~~~~~~
-   wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
-   tar zxvf cmake-3.7.1.tar.gz
-   cd cmake-3.7.1
+   wget https://cmake.org/files/v3.8/cmake-3.8.1.tar.gz
+   tar zxvf cmake-3.8.1.tar.gz
+   cd cmake-3.8.1
    ./bootstrap && make
    sudo make install
-~~~~~~~~~~~~~~~
-
-For CMake versions before 3.9, override installed FindProtobuf.cmake file :
-~~~~~~~~~~~~~~~
-   wget https://raw.githubusercontent.com/Kitware/CMake/next/Modules/FindProtobuf.cmake
-   sudo mv /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/FindProtobuf.cmake.old
-   sudo mv FindProtobuf.cmake /usr/local/share/cmake-3.7/Modules/
 ~~~~~~~~~~~~~~~
 
 Yadoms
@@ -213,14 +195,14 @@ Grap sources
 ---------------------------
 
 ~~~~~~~~~~~~~~~
- git clone https://github.com/Yadoms/yadoms.git yadoms
+   git clone https://github.com/Yadoms/yadoms.git yadoms
 ~~~~~~~~~~~~~~~
 
 Configure repo
 ---------------------------
 
 Create the sources/CMakeListsUserConfig.txt (from the CMakeListsUserConfig.sample.txt) and change paths (Boost, Poco, etc...) according to your configuration (don't forget to remove #). Example with Boost :
-set(BOOST_ROOT "/path/to/boost/boost_1_61_0")
+set(BOOST_ROOT "/path/to/boost/boost_1_64_0")
 
 Generate makefile
 ---------------------------
