@@ -41,7 +41,9 @@ HTTP Method : POST
 Content type : application/json                 
 The body will contain the json message to be sent to Yadoms.                     
 
-The plugin Sigfox treat two type of messages. Following structures must be configured into the body for the good operating.
+# Create messages
+
+The plugin Sigfox treat two type of messages. Following structures must be configured into the body for the good operating, by Yadoms.
 
 ## message DATA
 
@@ -68,3 +70,9 @@ The message service, could provide for Yadoms the battery information. The defau
    `"rssi" : "{rssi}",`        
    `"snr" : "{snr}"`       
 `}`       
+
+# Device created into Yadoms
+
+Each Sigfox equipment is created as a Yadoms device containing keywords, corresponding to each json information.
+
+![](images/Sigfox/SigfoxDevice.png)
