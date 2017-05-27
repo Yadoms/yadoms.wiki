@@ -9,14 +9,16 @@ It historizes messages received from callbacks create into the Sigfox backend po
 ## Configuration
 ### YADOMS
 
-Create a new plugin Sigfox. No data is required for this plugin. The only needed information, is the plugin number, that would be found into the Yadoms console, logs. Example : 
+Create a new plugin Sigfox. No data is required for this plugin. The only needed information, is the plugin id, that would be found into the Yadoms console, logs. Example : 
 
 `12:59:04 :  : [Information] : Start plugin instance Sigfox`      
 `12:59:05 : plugin.IpcAdapter#2 : [Information] : Message queue ID : yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
-`12:59:05 : Plugin.**2** : [Information] : #### START ####`     
-`12:59:05 : Plugin.**2** : [Information] : Opening message queues id yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
-`12:59:05 : Plugin.**2** : [Information] : Sigfox starting`     
-`12:59:05 : Plugin.**2** : [Information] : Sigfox configure logger : logs\plugins\2\plugin.log`     
+`12:59:05 : Plugin.2 : [Information] : #### START ####`     
+`12:59:05 : Plugin.2 : [Information] : Opening message queues id yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
+`12:59:05 : Plugin.2 : [Information] : Sigfox starting`     
+`12:59:05 : Plugin.2 : [Information] : Sigfox configure logger : logs\plugins\2\plugin.log`     
+
+Plugin.2 => the plugin id is 2.
 
 ### Sigfox Portal
 
@@ -33,7 +35,7 @@ Type : DATA _or_ SERVICE, UPLINK.
 Channel : URL.                   
 Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_        
 * name_server is the server name into Internet.
-* xx : is the plugin number, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
+* xx : is the plugin id, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
 
 HTTP Method : POST               
 Content type : application/json                 
