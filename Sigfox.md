@@ -27,9 +27,11 @@ HTTP Method : POST
 Content type : application/json                 
 The body will contain the json message to be sent to Yadoms.                     
 
+The plugin SIGFOX treat two type of messages. Following structures must be configured into the body for the good operating.
+
 ## message DATA
 
-The default message is the following one :                
+The default message structure is the following one :                
 `{`               
    `"time" : "{time}",`           
    `"type" : "data",`         
@@ -39,14 +41,16 @@ The default message is the following one :
    `"snr" : "{snr}"`        
 `}`          
 
+Each embraced data are evaluated, and replaced by the final value by the Sigfox website.
+
 ## message SERVICE
 
-The message service, could provide for Yadoms the battery information. The default message is the following one : 
+The message service, could provide for Yadoms the battery information. The default message structure is the following one : 
 
-`{
-   "type" : "service",
-   "device" : "{device}",
-   "battery" : "{batt}",
-   "rssi" : "{rssi}",
-   "snr" : "{snr}"
-}`
+`{`        
+   `"type" : "service",`        
+   `"device" : "{device}",`        
+   `"battery" : "{batt}",`        
+   `"rssi" : "{rssi}",`        
+   `"snr" : "{snr}"`       
+`}`       
