@@ -1,12 +1,24 @@
 # Sigfox plugin
 
-This plugin received callbacks from the [Sigfox](https://backend.sigfox.com/ target=_blanck) portal. 
+This plugin received callbacks from the [Sigfox](https://backend.sigfox.com/) portal. 
 
 ## Features
 
 It historizes messages received from callbacks create into the Sigfox backend portal. you will have all information about your Sigfox sensors centralised into Yadoms. 
 
 ## Configuration
+### YADOMS
+
+Create a new plugin Sigfox. No data is required for this plugin. The only needed information, is the plugin number, that would be found into the Yadoms console, logs. Example : 
+
+`12:59:04 :  : [Information] : Start plugin instance Sigfox`      
+`12:59:05 : plugin.IpcAdapter#2 : [Information] : Message queue ID : yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
+`12:59:05 : Plugin.**2** : [Information] : #### START ####`     
+`12:59:05 : Plugin.**2** : [Information] : Opening message queues id yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
+`12:59:05 : Plugin.**2** : [Information] : Sigfox starting`     
+`12:59:05 : Plugin.**2** : [Information] : Sigfox configure logger : logs\plugins\2\plugin.log`     
+
+### Sigfox Portal
 
 Into the callback page, create a new callback, by clicking "new".
 
@@ -27,7 +39,7 @@ HTTP Method : POST
 Content type : application/json                 
 The body will contain the json message to be sent to Yadoms.                     
 
-The plugin SIGFOX treat two type of messages. Following structures must be configured into the body for the good operating.
+The plugin Sigfox treat two type of messages. Following structures must be configured into the body for the good operating.
 
 ## message DATA
 
