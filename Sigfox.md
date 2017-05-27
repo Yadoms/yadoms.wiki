@@ -1,6 +1,6 @@
 # Sigfox plugin
 
-This plugin received callbacks from the [Sigfox](https://backend.sigfox.com/) portal. 
+This plugin received callbacks from the [Sigfox](https://backend.sigfox.com/ target=_blanck) portal. 
 
 ## Features
 
@@ -41,7 +41,7 @@ The default message structure is the following one :
    `"snr" : "{snr}"`        
 `}`          
 
-Each embraced data are evaluated, and replaced by the final value by the Sigfox website.
+Each embraced information are evaluated, and replaced by the final value by the Sigfox website.
 
 ## message SERVICE
 
