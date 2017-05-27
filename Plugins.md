@@ -18,6 +18,8 @@ All plugins are described below:
 
 [[RfxLanXpl]]
 
+[[Sigfox]]
+
 [[SmsDialer]]
 
 [[SystemInformation]]
