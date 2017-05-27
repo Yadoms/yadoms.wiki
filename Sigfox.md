@@ -17,26 +17,26 @@ The first thing from your Sigfox account is to create callbacks:
 ![](images/Sigfox/newCallback1.png)
 
 Please choose the following parameters:
-Type : Data, uplink.
-Channel : URL.
-Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_
+Type : Data, uplink.        
+Channel : URL.                   
+Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_        
 * name_server is the server name into Internet.
 * xx : is the plugin number, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
-HTTP Method : POST
-Content type : application/json
-The body will contain the json message to be sent to Yadoms. 
+HTTP Method : POST               
+Content type : application/json                 
+The body will contain the json message to be sent to Yadoms.                     
 
 ## message DATA
 
-The default message is the following one : 
-`{
-   "time" : "{time}",
-   "type" : "data",
-   "device" : "{device}",
-   "data" : "{data}",
-   "rssi" : "{rssi}",
-   "snr" : "{snr}"
-}`
+The default message is the following one :                
+`{               
+   "time" : "{time}",           
+   "type" : "data",         
+   "device" : "{device}",           
+   "data" : "{data}",          
+   "rssi" : "{rssi}",          
+   "snr" : "{snr}"        
+}`          
 
 ## message SERVICE
 
