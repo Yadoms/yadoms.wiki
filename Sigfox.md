@@ -9,7 +9,7 @@ It historizes messages received from callbacks create into the Sigfox backend po
 ## Configuration
 ### YADOMS
 
-Create a new plugin Sigfox. No data is required for this plugin. The only needed information, is the plugin id, that would be found into the Yadoms console, logs. Example : 
+Create a new plugin Sigfox. No specific configuration is required for this plugin. The only needed information, is the plugin id, that would be found into the Yadoms console, logs. Example : 
 
 `12:59:04 :  : [Information] : Start plugin instance Sigfox`      
 `12:59:05 : plugin.IpcAdapter#2 : [Information] : Message queue ID : yPlugin.d640c9e9-7da8-42d7-894a-7fd5622ce365`     
@@ -19,6 +19,10 @@ Create a new plugin Sigfox. No data is required for this plugin. The only needed
 `12:59:05 : Plugin.2 : [Information] : Sigfox configure logger : logs\plugins\2\plugin.log`     
 
 Plugin.2 => the plugin id is 2.
+
+In the plugin configuration, we could configure rssi levels (min/max) for the signal power and battery tension (min/max) for the battery level in Yadoms.
+
+![](images/Sigfox/pluginConfiguration.png)
 
 ### Sigfox Portal
 
