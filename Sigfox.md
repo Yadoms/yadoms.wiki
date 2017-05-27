@@ -31,13 +31,13 @@ The body will contain the json message to be sent to Yadoms.
 
 The default message is the following one :                
 `{`               
-   "time" : "{time}",           
-   "type" : "data",         
-   "device" : "{device}",           
-   "data" : "{data}",          
-   "rssi" : "{rssi}",          
-   "snr" : "{snr}"        
-}`          
+   `"time" : "{time}",`           
+   `"type" : "data",`         
+   `"device" : "{device}",`           
+   `"data" : "{data}",`          
+   `"rssi" : "{rssi}",`          
+   `"snr" : "{snr}"`        
+`}`          
 
 ## message SERVICE
 
