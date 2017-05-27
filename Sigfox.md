@@ -57,7 +57,7 @@ The default message structure is the following one :
    `"snr" : "{snr}"`        
 `}`          
 
-Each embraced information are evaluated, and replaced by the final value by the Sigfox website.
+Each embraced information are evaluated, and replaced with the final value by the Sigfox website.
 
 ## message SERVICE
 
