@@ -17,7 +17,7 @@ The first thing from your Sigfox account is to create callbacks:
 ![](images/Sigfox/newCallback1.png)
 
 Please choose the following parameters:                 
-Type : Data, uplink.        
+Type : DATA _or_ SERVICE, uplink.        
 Channel : URL.                   
 Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_        
 * name_server is the server name into Internet.
