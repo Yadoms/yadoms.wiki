@@ -8,7 +8,7 @@ It historizes messages received from callbacks create into the Sigfox backend po
 
 ## Configuration
 
-Into the callback page, create a new callback:
+Into the callback page, create a new callback, by clicking "new".
 
 ![](images/Sigfox/callbackPage.png)
 
@@ -20,8 +20,8 @@ Please choose the following parameters:
 Type : Data, uplink.
 Channel : URL.
 Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_
-    + name_server is the server name into Internet.
-    + xx : is the plugin number, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
+* name_server is the server name into Internet.
+* xx : is the plugin number, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
 HTTP Method : POST
 Content type : application/json
 The body will contain the json message to be sent to Yadoms. 
@@ -29,23 +29,23 @@ The body will contain the json message to be sent to Yadoms.
 ## message DATA
 
 The default message is the following one : 
-`{`
-   `"time" : "{time}",`
-   `"type" : "data",`
-   `"device" : "{device}",`
-   `"data" : "{data}",`
-   `"rssi" : "{rssi}",`
-   `"snr" : "{snr}"`
-`}`
+`{
+   "time" : "{time}",
+   "type" : "data",
+   "device" : "{device}",
+   "data" : "{data}",
+   "rssi" : "{rssi}",
+   "snr" : "{snr}"
+}`
 
 ## message SERVICE
 
 The message service, could provide for Yadoms the battery information. The default message is the following one : 
 
-`{`
-   `"type" : "service",`
-   `"device" : "{device}",`
-   `"battery" : "{batt}",`
-   `"rssi" : "{rssi}",`
-   `"snr" : "{snr}"`
-`}`
+`{
+   "type" : "service",
+   "device" : "{device}",
+   "battery" : "{batt}",
+   "rssi" : "{rssi}",
+   "snr" : "{snr}"
+}`
