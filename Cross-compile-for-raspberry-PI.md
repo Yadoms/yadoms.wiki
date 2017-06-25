@@ -317,8 +317,8 @@ Be sure to be in 'yadoms' folder.
 Type these lines to create the sources/CMakeListsUserConfig.txt file :
 
 ~~~~~~~~~~~~~~~
-echo 'set(BOOST_ROOT "'$PWD'/raspberry/boost_1_63_0")' > sources/CMakeListsUserConfig.txt
-echo 'set(POCO_ROOT "'$PWD'/raspberry/poco-1.7.7-all")' >> sources/CMakeListsUserConfig.txt
+echo 'set(BOOST_ROOT "'$PWD'/raspberry/boost_1_64_0")' > sources/CMakeListsUserConfig.txt
+echo 'set(POCO_ROOT "'$PWD'/raspberry/poco-1.7.8p2-all")' >> sources/CMakeListsUserConfig.txt
 echo 'set(SWIG_ROOT "'$PWD'/raspberry/swig-3.0.12")' >> sources/CMakeListsUserConfig.txt
 echo 'set(COTIRE_USE ON)' >> sources/CMakeListsUserConfig.txt
 echo 'set(COTIRE_USE_UNITY ON)' >> sources/CMakeListsUserConfig.txt
