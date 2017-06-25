@@ -416,7 +416,7 @@ Endly, go to the target to move shared files to /usr/local/lib
 
 ~~~~~~~~~~~~~~~
         ssh pi_login@pi_address
-        sudo mv lib_tmp /usr/local/lib
+        sudo mv lib_tmp/* /usr/local/lib
         rmdir lib_tmp
         exit
 ~~~~~~~~~~~~~~~
