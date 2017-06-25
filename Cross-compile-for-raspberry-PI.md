@@ -400,7 +400,7 @@ Second step  : copy shared files to target
 As /usr/local/lib needs root rights, use the lib_tmp folder in home
 
 ~~~~~~~~~~~~~~~
-        scp path/to/poco-1.7.8p2/lib/Linux/ARM/* pi_login@pi_address:/home/pi/lib_tmp
+        scp path/to/poco-1.7.8p2/lib/Linux/armv7l/* pi_login@pi_address:/home/pi/lib_tmp
         scp path/to/boost_1_64_0/stage/lib/* pi_login@pi_address:/home/pi/lib_tmp
 ~~~~~~~~~~~~~~~
 
