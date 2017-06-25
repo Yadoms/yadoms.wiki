@@ -379,6 +379,7 @@ Create these directories on target where to copy files:
 
 ~~~~~~~~~~~~~~~
         ssh pi_login@pi_address
+        mkdir /home/pi/dev
         mkdir /home/pi/dev/ccyadoms
         mkdir /home/pi/dev/ccyadoms/www
         mkdir /home/pi/lib_tmp
