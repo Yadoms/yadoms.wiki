@@ -4,6 +4,7 @@ This page explain how to cross compile Yadoms on a linux computer for the Raspbe
 This wiki page has been tested with :
 
 * Ubuntu 14.04 (64 bits)
+* Ubuntu 16.04 (64 bits)
 
 Before starting
 ==================================
@@ -70,21 +71,21 @@ GARANTIE; ni implicite pour le MARCHANDAGE ou pour un BUT PARTICULIER.
 
 
 
-Boost 1.63
+Boost 1.64
 ==================================
 Boost must be cross-compiled because the apt-get do not provide all requested libraries.
 
 Download boost and extract it
 
 ~~~~~~~~~~~~~~~
-        wget https://sourceforge.net/projects/boost/files/boost/1.63.0/boost_1_63_0.tar.bz2
-	tar xjf boost_1_63_0.tar.bz2
+        wget https://sourceforge.net/projects/boost/files/boost/1.64.0/boost_1_64_0.tar.bz2
+	tar xjf boost_1_64_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_63_0
+	cd boost_1_64_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
@@ -118,14 +119,14 @@ Download OpenSSL and extract it
 > Version 1.1.x is not working well
 
 ~~~~~~~~~~~~~~~
-        wget https://www.openssl.org/source/openssl-1.0.2k.tar.gz
-	tar xzf openssl-1.0.2k.tar.gz
+        wget https://www.openssl.org/source/openssl-1.0.2l.tar.gz
+	tar xzf openssl-1.0.2l.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build OpenSSL
 
 ~~~~~~~~~~~~~~~
-        cd openssl-1.0.2k
+        cd openssl-1.0.2l
         ./Configure --prefix=$HOME/raspberry/depsBuild/openssl os/compiler:arm-linux-gnueabihf
         make CC="arm-linux-gnueabihf-gcc" AR="arm-linux-gnueabihf-ar r" RANLIB="arm-linux-gnueabihf-ranlib"
         make install
@@ -137,14 +138,14 @@ Cross compile POCO
 Download POCO and extract it
 
 ~~~~~~~~~~~~~~~
-	wget http://pocoproject.org/releases/poco-1.7.7/poco-1.7.7-all.tar.gz
-	tar xzf poco-1.7.7-all.tar.gz
+	wget http://pocoproject.org/releases/poco-1.7.8/poco-1.7.8p2-all.tar.gz
+	tar xzf poco-1.7.8p2-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 In order to make it cross-compile, we need to define the RaspberryPI platform :
 
 ~~~~~~~~~~~~~~~
-	cd poco-1.7.7-all
+	cd poco-1.7.8p2-all
 	echo 'TOOL               = arm-linux-gnueabihf' > build/config/RaspberryPI
 	cat build/config/ARM-Linux >> build/config/RaspberryPI
 	echo 'STATICOPT_CC = -fPIC' >> build/config/RaspberryPI
@@ -170,10 +171,10 @@ For host
 -----------
 
 ~~~~~~~~~~~~~~~
-	wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
-	tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
-        mv protobuf-3.2.0 protobuf-3.2.0-host
-	cd protobuf-3.2.0-host
+	wget https://github.com/google/protobuf/releases/download/v3.3.1/protobuf-3.3.1.tar.gz
+	tar -vxzf ./protobuf-3.3.1.tar.gz
+        mv protobuf-3.3.1 protobuf-3.3.1-host
+	cd protobuf-3.3.1-host
 	mkdir build
 	cd build
 	cmake ../cmake
@@ -188,9 +189,9 @@ For target
 -----------------
 
 ~~~~~~~~~~~~~~~
-	wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
-	tar -vxzf ./protobuf-cpp-3.2.0.tar.gz
-	cd protobuf-3.2.0
+	wget https://github.com/google/protobuf/releases/download/v3.3.1/protobuf-3.3.1.tar.gz
+	tar -vxzf ./protobuf-3.3.1.tar.gz
+	cd protobuf-3.3.1
 	./autogen.sh
 	./configure --enable-shared=no --host=arm-linux CC=arm-linux-gnueabihf-gcc CXX=arm-linux-gnueabihf-g++ AR=arm-linux-gnueabihf-ar STRIP=arm-linux-gnueabihf-strip RANLIB=arm-linux-gnueabihf-ranlib --prefix=$HOME/raspberry/depsBuild/protobuf --with-protoc=protoc --with-pic
 	make
@@ -288,7 +289,13 @@ CMake
 	sudo apt-get install cmake
 ~~~~~~~~~~~~~~~
 
+Libudev (for Zwave)
+===============
 
+Retrieve libudev.h and libudev.so files from a target.
+Create a directory /path/toLibudev where you copy these files. 
+
+this directory path will be used for yadoms configuration file.
 
 Yadoms
 =====================================
@@ -328,6 +335,9 @@ echo 'set(PostgreSQL_ROOT ' >> sources/CMakeListsUserConfig.txt
 echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/interfaces/libpq"' >> sources/CMakeListsUserConfig.txt
 echo '       "'$PWD'/raspberry/postgresql-9.6.2/src/include")' >> sources/CMakeListsUserConfig.txt
 echo 'set(CC_RPI_ROOT "'$PWD'/raspberry/tools/arm-bcm2708/arm-rpi-4.9.3-linux-gnueabihf")' >> sources/CMakeListsUserConfig.txt
+echo 'set(LIBUDEV_ROOT "/path/toLibudev")' >> sources/CMakeListsUserConfig.txt
+echo 'set(UDEV_PATH_LIB "/path/toLibudev")' >> sources/CMakeListsUserConfig.txt
+echo 'set(UDEV_PATH_INCLUDES "/path/toLibudev")' >> sources/CMakeListsUserConfig.txt
 ~~~~~~~~~~~~~~~
 
 
@@ -390,9 +400,8 @@ Second step  : copy shared files to target
 As /usr/local/lib needs root rights, use the lib_tmp folder in home
 
 ~~~~~~~~~~~~~~~
-        scp plugins/libyadoms-shared.so pi_login@pi_address:/home/pi/lib_tmp
-        scp path/to/poco-1.6.0/lib/Linux/ARM/* pi_login@pi_address:/home/pi/lib_tmp
-        scp path/to/boost_1_58_0/stage/lib/* pi_login@pi_address:/home/pi/lib_tmp
+        scp path/to/poco-1.7.8p2/lib/Linux/ARM/* pi_login@pi_address:/home/pi/lib_tmp
+        scp path/to/boost_1_64_0/stage/lib/* pi_login@pi_address:/home/pi/lib_tmp
 ~~~~~~~~~~~~~~~
 
 
