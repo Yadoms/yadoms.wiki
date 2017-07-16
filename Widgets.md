@@ -20,7 +20,7 @@ User widgets are described below:
 
 [[numeric-display]]
 
-[[rain_gauge]]
+[[rain-gauge]]
 
 [[shutter]]
 
