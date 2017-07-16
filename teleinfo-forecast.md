@@ -8,6 +8,6 @@ This forecast would be :
 - white.
 - red.
 
-Each color is linked to a specific price into the contract.
+Each color is linked to a specific price into the contract. Below an example with the blue forecast.
 
 ![](images/teleInfoForecast.png)
