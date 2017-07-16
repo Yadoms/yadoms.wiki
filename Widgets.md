@@ -20,9 +20,13 @@ User widgets are described below:
 
 [[numeric-display]]
 
+[[rain-gauge]]
+
 [[shutter]]
 
 [[switch]]
+
+[[teleinfo-forecast]]
 
 [[thermometer]]
 
