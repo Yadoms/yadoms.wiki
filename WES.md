@@ -10,6 +10,6 @@ It historizes digital inputs, counters, and controls digital outputs and relays.
 
 The plugin configuration, is very simple, you just have to configure if you retrieve names from WES modules.
 
-[](images/WESPluginConfiguration.png)
+![](images/WESPluginConfiguration.png)
 
 After this step, you have to create each equipment you would like to manage through Yadoms.
