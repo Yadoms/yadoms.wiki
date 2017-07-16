@@ -6,6 +6,10 @@ This plugin manages the [WES module](https://www.cartelectronic.fr/index.php?id_
 
 It historizes digital inputs, counters, and controls digital outputs and relays.
 
-# Configuration : 
+# Plugin configuration : 
 
-The first configuration to be known is the IP Address and the port number to access the equipment :
+The plugin configuration, is very simple, you just have to configure if you retrieve names from WES modules.
+
+[](images/WESPluginConfiguration.png)
+
+After this step, you have to create each equipment you would like to manage through Yadoms.
