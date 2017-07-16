@@ -28,4 +28,4 @@ Enter now the name of your device, select "WES Module", complete the IP address 
 
 ![](images/WES/WESDeviceCreation.png)
 
-If the equipment is present into the network, it will be created with all data.
+If the equipment is present, it will be created with all data.
