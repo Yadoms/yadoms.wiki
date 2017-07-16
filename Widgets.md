@@ -26,6 +26,8 @@ User widgets are described below:
 
 [[switch]]
 
+[[teleinfo-forecast]]
+
 [[thermometer]]
 
 [[weather]]
