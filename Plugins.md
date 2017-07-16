@@ -28,4 +28,6 @@ All plugins are described below:
 
 [[WeatherUnderground]]
 
+[[WES]]
+
 [[Z-Wave]]
