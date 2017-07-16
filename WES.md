@@ -15,3 +15,11 @@ The plugin configuration, is very simple, you just have to configure if you retr
 After this step, you have to create each equipment you would like to manage through Yadoms.
 
 # Equipment creation
+
+Into "Devices" Page, click "Create a new device" :
+
+![](images/deviceCreation.png)
+
+Select "attached to plugin" and select the "WES plugin".
+
+![](images/WES/selectWESPlugin.png)
