@@ -24,7 +24,7 @@ Poco | X | 1.7.7-all (1.7.7 Complete edition) | 1.7.7-all (1.7.7 Complete editio
 Protobuf | X | 3.1.0 | 3.1.0
 Swig | | 3.0.5 | 3.0.7
 Python | | 2.7 | 2.7.12
-CMake | X | 3.5 | 3.7.1
+CMake | X | 3.9 | 3.9.1
 PostgreSQL | | 9.6 | 9.6
 
 # Options
