@@ -1,4 +1,4 @@
-# TeleInfo plugin
+# Linky plugin
 
 This plugin manages USB serial to the new French Linky counter. The configuration needs only the serial port where the module is plugged.
 
