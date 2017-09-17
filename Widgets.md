@@ -22,6 +22,10 @@ User widgets are described below:
 
 [[rain-gauge]]
 
+[[RGB-color-picker]]
+
+[[RGBW-color-picker]]
+
 [[shutter]]
 
 [[switch]]
@@ -29,6 +33,8 @@ User widgets are described below:
 [[teleinfo-forecast]]
 
 [[thermometer]]
+
+[[thermostat]]
 
 [[weather]]
 
