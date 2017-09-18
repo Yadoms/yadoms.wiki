@@ -157,7 +157,7 @@ PostgreSQL (optional)
 -----------
 
 ~~~~~~~~~~
-sudo apt-get install libpq-dev postgresql-server-dev-all
+sudo apt-get install libpq5 postgresql-server-dev-all
 ~~~~~~~~~~
 
 
