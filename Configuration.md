@@ -1,4 +1,4 @@
-#Configuration
+# Configuration
 
 Plugins and widget can be configured. To prevent developper to manage himself the configuration, a standard configuration process has been defined.
 You just have to define the configuration schema in the package.json file
@@ -10,7 +10,7 @@ This schema describe all parameters which can be configured in the configuration
 
 Somme kind of types of parameter are available for plugins and widget and some others are only for plugins or widgets.
 
-####Translated fields
+#### Translated fields
 
 There are two fields that are in every type of parameter and have to be translated. 
 
@@ -49,7 +49,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 }
 ```
 
-##Common Types
+## Common Types
 
 [[Integer|Configuration-Item-Integer]]
 
@@ -69,7 +69,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[List|Configuration-Item-List]]
 
-##Containers
+## Containers
 
 [[Section|Configuration-Item-Section]]
 
@@ -79,7 +79,7 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 
 
-##Binding
+## Binding
 
 Some configuration items or values are dynamic and depends on the instance of a plugin. So there is a mechanism that allow you to fill some fields of configurationSchema dynamically.
 You can bind functions of your plugin or system functions that provide dynamic content. this content is added to the configuration schema before applying it.
@@ -87,7 +87,7 @@ You can bind functions of your plugin or system functions that provide dynamic c
 For more information about binding see: [[json-binding]]
 
 
-##Full configuration example
+## Full configuration example
 
 This example illustrate a configuration which use most of configuration items
 
