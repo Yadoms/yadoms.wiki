@@ -28,6 +28,8 @@ User widgets are described below:
 
 [[shutter]]
 
+[[state-display]]
+
 [[switch]]
 
 [[teleinfo-forecast]]
@@ -37,6 +39,8 @@ User widgets are described below:
 [[thermostat]]
 
 [[weather]]
+
+[[wind]]
 
 System and development widgets are shown only in development mode. They are described below:
 
