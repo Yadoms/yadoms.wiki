@@ -29,7 +29,7 @@ PostgreSQL | | 9.6 | 9.6
 
 # Options
 
-Some parts of Yadoms code require some particular steps to be built. Fortunately, these parts are optional. It means that if a part is not built, associated functionality won't be available, but the rest of Yadoms will build and word.
+Some parts of Yadoms code require some particular steps to be built. Fortunately, these parts are optional. It means that if a part is not built, associated functionality won't be available, but the rest of Yadoms will build and work.
 These parts can be for example plugins, rules interpreter...
 Here is the list of parts requiring particular build steps.
 
