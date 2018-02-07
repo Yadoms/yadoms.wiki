@@ -47,7 +47,7 @@ OpenSSL must be installed before Poco.
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
-2. Build Poco (see above).
+2. Build Poco (see below).
 
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
