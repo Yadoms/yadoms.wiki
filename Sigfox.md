@@ -22,6 +22,8 @@ Plugin.2 => the plugin id is 2.
 
 In the plugin configuration, we could configure rssi levels (min/max) for the signal power and battery tension (min/max) for the battery level in Yadoms.
 
+We configuration also the open port to access by the Sigfox portal.
+
 ![](images/Sigfox/pluginConfiguration.png)
 
 ### Sigfox Portal
@@ -37,9 +39,8 @@ The first thing from your Sigfox account is to create callbacks:
 Please choose the following parameters:                 
 Type : DATA _or_ SERVICE, UPLINK.        
 Channel : URL.                   
-Enter the url pattern to your Yadoms server : _http://[name_server]/rest/plugin/xx/extraQuery/sigfox_        
+Enter the url pattern to your Yadoms server : _http://[name_server]/sigfox_        
 * name_server is the server name into Internet.
-* xx : is the plugin id, when created into Yadoms. This number could be retrieved from logs file, or the Yadoms console.
 
 HTTP Method : POST               
 Content type : application/json                 
