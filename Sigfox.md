@@ -22,7 +22,7 @@ Plugin.2 => the plugin id is 2.
 
 In the plugin configuration, we could configure rssi levels (min/max) for the signal power and battery tension (min/max) for the battery level in Yadoms.
 
-We configuration also the open port to access by the Sigfox portal.
+We configure also the port to be accessed by the Sigfox portal.
 
 ![](images/Sigfox/pluginConfiguration.png)
 
