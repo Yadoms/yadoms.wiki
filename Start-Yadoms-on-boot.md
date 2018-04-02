@@ -26,7 +26,7 @@ case "$1" in
         # Stop the ntp service
         sudo /etc/init.d/ntp stop
         # force the time synchronization
-        sudo ntpd -q -g
+        sudo ntpdate -s -t 20 fr.pool.ntp.org
         # restart the ntp service
         sudo /etc/init.d/ntp start
         # Executed commands launched with "start" parameter (during boot, so it take root rights)
