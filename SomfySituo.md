@@ -14,4 +14,5 @@ To use this adapter with another domotic tool, the protocol used between the ada
 
 ## The plugin
 
-TODO : add devices/keywords description
+The plugin detects the connected remote (Situo5 or Situo1) and creates as many devices as channels on the remote. Each device contains a Curtain keyword.
+The plugin provides also an extra command to pair a new physical device (blinds, gates...), like the prog button does.
