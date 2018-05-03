@@ -20,6 +20,8 @@ All plugins are described below:
 
 [[RfxLanXpl]]
 
+[[SomfySituo]]
+
 [[Sigfox]]
 
 [[SmsDialer]]
