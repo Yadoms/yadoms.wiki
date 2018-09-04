@@ -45,6 +45,8 @@ OpenSSL
 
 OpenSSL must be installed before Poco.
 
+**warning only OpenSSL v1.0.xxx is supported. 1.1.xxx are not**
+
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
 2. Build Poco (see below).
@@ -80,7 +82,7 @@ cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
-set(POCO_ROOT "D:/dev/poco-1.7.7-all")
+set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 ```
 
 
@@ -105,14 +107,14 @@ Tell Yadoms where to find Protobuf install folder into the Yadoms file "sources/
 
 
 ```
-set(PROTOBUF_ROOT "D:/dev/protobuf-3.1.0")
+set(PROTOBUF_ROOT "D:/dev/protobuf-3.6.1")
 ```
 
 
 Python (optional, needed by python script interpreter)
 -----------------------------
 
-1. Download the latest 2.7.x version of python (2.7.11 at the document redaction)
+1. Download the latest 2.7.x version of python *32bits only* (2.7.15 at the document redaction)
 https://www.python.org/downloads/
 
 2. Install python
@@ -126,7 +128,7 @@ set(PYTHON_ROOT "C:\Python27\")
 Swig (optional, needed by python script interpreter)
 -----------------------------
 
-1. Download the [last version of swig](http://sourceforge.net/projects/swig/files/swigwin/) (3.0.8 at the document redaction)
+1. Download the [last version of swig](http://sourceforge.net/projects/swig/files/swigwin/) (3.0.12 at the document redaction)
 
 2. Extract the package into a directory
 
