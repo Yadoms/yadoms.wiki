@@ -105,9 +105,9 @@ Extract downloaded package
     cd poco-1.6.1-all/
     mkdir cmake_build
     cd cmake_build
-    cmake ..
+    cmake -DPOCO_STATIC=ON ..
     make
-    cmake -DCMAKE_BUILD_TYPE=DEBUG ..
+    cmake -DPOCO_STATIC=ON -DCMAKE_BUILD_TYPE=DEBUG ..
     make
     mkdir -p ../lib/Darwin/x86_64
     cp lib/* ../lib/Darwin/x86_64/
