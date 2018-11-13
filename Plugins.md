@@ -1,10 +1,8 @@
 All plugins are described below:
 
-[[OneWire]]
+[[FakePlugin]] _A specific plugin to demonstrate plugin possibilities (useful just for developers)_
 
 [[EnOcean]]
-
-[[FakePlugin]]
 
 [[FreeMobileSMS]]
 
@@ -15,6 +13,8 @@ All plugins are described below:
 [[MailSender]]
 
 [[MegatecUps]]
+
+[[OneWire]]
 
 [[Piface2]]
 
