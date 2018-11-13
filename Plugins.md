@@ -2,6 +2,8 @@ All plugins are described below:
 
 [[OneWire]]
 
+[[EnOcean]]
+
 [[FakePlugin]]
 
 [[FreeMobileSMS]]
