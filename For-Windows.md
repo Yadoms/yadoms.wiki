@@ -60,6 +60,8 @@ set(OPENSSL_ROOT "C:/OpenSSL")
 Poco
 ----------------------
 
+### CMake method
+
 1. Go to http://pocoproject.org/ , download the complete edition and extract it.
 
 2. Go to the extracted folder, and build Poco solution files :
@@ -84,6 +86,23 @@ cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
 ```
 set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 ```
+
+### Alternative method (windows users)
+
+This build steps are preferred for Windows users. (really better support of yadoms cmake)
+
+1. Go to http://pocoproject.org/ , download the complete edition and extract it.
+
+2. Go to the extracted folder, and build Poco solution files :
+
+3. Edit buildwin.cmd and define OpenSSL root directory
+
+4. Edit build_vsXXX.cmd (build_vs150.cmd if using vs2017) and replace the line with this one
+
+```
+buildwin 150 build static_mt both Win32 nosamples notests
+```
+5. Run build_vsXXX.cmd
 
 
 Protobuf
