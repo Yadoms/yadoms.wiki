@@ -1,4 +1,4 @@
-> Tested with Ubuntu 17.04 (03/05/2017)
+> Tested with Ubuntu 19.04 (20/05/2019)
 
 Boost
 ==================================
@@ -9,24 +9,24 @@ Make sure you have g++ installed, and install dependencies
 	sudo apt-get install g++ libbz2-dev python-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_64_0.tar.bz2](https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.bz2)
+Download [boost_1_69_0.tar.bz2](https://dl.bintray.com/boostorg/release/1.69.0/source/boost_1_69_0.tar.bz2)
 Extract it
 
 ~~~~~~~~~~~~~~~
-	tar xvjf boost_1_64_0.tar.bz2
+	tar xvjf boost_1_69_0.tar.bz2
 ~~~~~~~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~~~~~~~
-	cd boost_1_64_0
+	cd boost_1_69_0
 	./bootstrap.sh
 ~~~~~~~~~~~~~~~
 
 Build boost
 
 ~~~~~~~~~~~~~~~
-   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system link=static runtime-link=static cxxflags=-fPIC
+   ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system --with-test link=static runtime-link=static cxxflags=-fPIC
 ~~~~~~~~~~~~~~~
 
 Poco
@@ -35,20 +35,20 @@ Poco
 1. Install prerequisites
 
 ~~~~~~~~~~~~~~~
-   sudo apt-get install libssl-dev libopencv-gpu-dev
+   sudo apt-get install openssl libssl-dev
 ~~~~~~~~~~~~~~~
 
 download and build poco (**complete edition**)
 2. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
 
 ~~~~~~~~~~~~~~~
-   tar xzf poco-1.7.8p2-all.tar.gz
+   tar xzf poco-1.9.0-all.tar.gz
 ~~~~~~~~~~~~~~~
 
 3. Open
 
 ~~~~~~~~~~~~~~~
-   cd poco-1.7.8p2-all/
+   cd poco-1.9.0-all/
 ~~~~~~~~~~~~~~~
 
 4. Configure
@@ -88,14 +88,14 @@ Download Protobuf on [[https://github.com/google/protobuf/releases]]
 Extract it
 
 ~~~~~~~~~~~~~~~
-    wget https://github.com/google/protobuf/releases/download/v3.3.0/protobuf-cpp-3.3.0.tar.gz 
-    tar xzf protobuf-cpp-3.3.0.tar.gz
+    wget https://github.com/google/protobuf/releases/download/v3.7.1/protobuf-cpp-3.7.1.tar.gz 
+    tar xzf protobuf-cpp-3.7.1.tar.gz
 ~~~~~~~~~~~~~~~
 
 Build Protobuf :
 
 ~~~~~~~~~~~~~~~
-   cd protobuf-3.3.0
+   cd protobuf-3.7.1
    ./autogen.sh
    ./configure --enable-shared=no --with-pic
    make
@@ -113,7 +113,7 @@ Check installation :
 should answer :
 
 ~~~~~~~~~~~~~~~
-    libprotoc 3.3.0
+    libprotoc 3.7.1
 ~~~~~~~~~~~~~~~
 
 
@@ -131,27 +131,13 @@ Install libudev (needed for ZWave plugin)
 SWIG
 =====
 
-To install swig 3 (apt-get give swig 2); you must install prerequisites.
+Install Swig 3
 
-PCRE
----------
+~~~~~~~~~~~~~~~
+	sudo apt-get install swig
+~~~~~~~~~~~~~~~
 
-~~~~~~~~~~
-sudo apt-get install libpcre3 libpcre3-dev
-~~~~~~~~~~
 
-SWIG
------------
-
-Download swig source tarball from http://www.swig.org/download.html
-
-~~~~~~~~~~
-tar xzf swig-3.0.12.tar.gz
-cd swig-3.0.12
-./configure
-make
-sudo make install
-~~~~~~~~~~
 
 PostgreSQL (optional)
 -----------
@@ -177,16 +163,13 @@ sudo apt-get install python-dev
 CMake
 =====================================
 
-We need CMake v3.x, which is not provided by apt-get depots.
-So download it and built it :
+Install CMake
 
 ~~~~~~~~~~~~~~~
-   wget https://cmake.org/files/v3.8/cmake-3.8.1.tar.gz
-   tar zxvf cmake-3.8.1.tar.gz
-   cd cmake-3.8.1
-   ./bootstrap && make
-   sudo make install
+	sudo apt-get install cmake
 ~~~~~~~~~~~~~~~
+
+
 
 Yadoms
 =====================================
@@ -202,7 +185,7 @@ Configure repo
 ---------------------------
 
 Create the sources/CMakeListsUserConfig.txt (from the CMakeListsUserConfig.sample.txt) and change paths (Boost, Poco, etc...) according to your configuration (don't forget to remove #). Example with Boost :
-set(BOOST_ROOT "/path/to/boost/boost_1_64_0")
+set(BOOST_ROOT "/path/to/boost/boost_1_69_0")
 
 Generate makefile
 ---------------------------
@@ -210,8 +193,7 @@ Generate makefile
 ~~~~~~~~~~~~~~~
 	cd yadoms/
 	cd trunk/
-	chmod +x cmake_linux.sh
-	./cmake_linux.sh
+	sh cmake_linux.sh
 ~~~~~~~~~~~~~~~
 
 Build Yadoms
@@ -222,7 +204,7 @@ Build Yadoms
 ~~~~~~~~~~~~~~~
 
 
-Alternatively, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator for two cores ( `-j3` for three cores,...)
+Alternatively, if you are using a multi cores CPU, you can increase the build speed by using `-j2` commutator (the number corresponds to the jobs running simultaneously)
 
 ~~~~~~~~~~~~~~~
         cd projects
