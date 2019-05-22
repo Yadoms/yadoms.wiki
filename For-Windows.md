@@ -1,8 +1,8 @@
 # Tools needed
 
-Tool  | Version
-------------- | -------------
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12) or 2015 (v14)
+Tool | Minimal version | Recommended version
+------------- | ------------- | -------------
+[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15)
 
 # Libraries needed
 
@@ -14,12 +14,6 @@ Protobuf | PROTOBUF_ROOT environment variable must point to Protobuf path.
 OpenSSL | OPENSSL_ROOT environment variable must point to OpenSSL path. 
 
 Refer to the [[How to build from sources]] page to get official versions of dependencies.
-
-
-CMake
---------------------
-
-For CMake versions before 3.9, override installed FindProtobuf.cmake file (located in {cmake_install_folder}/share/cmake-3.7/Modules) by [this one](https://gitlab.kitware.com/cmake/cmake/raw/master/Modules/FindProtobuf.cmake) .
 
 
 Boost
@@ -115,18 +109,16 @@ Unzip it and build :
 ```
 md vsprojects
 cd vsprojects
-cmake ..\cmake
+cmake ..\cmake -Dprotobuf_BUILD_TESTS=OFF
 cmake --build .
 cmake --build . --config Release
 ```
-
-note : you will have to specify potentially "-Dprotobuf_BUILD_TESTS=OFF" to the cmake command line if you have the error "Cannot find gmock directory".
 
 Tell Yadoms where to find Protobuf install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 
 ```
-set(PROTOBUF_ROOT "D:/dev/protobuf-3.6.1")
+set(PROTOBUF_ROOT "D:/dev/protobuf-3.7.1")
 ```
 
 
