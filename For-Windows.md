@@ -1,8 +1,8 @@
 # Tools needed
 
-Tool | Minimal version | Recommended version
-------------- | ------------- | -------------
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15)
+Tool | Minimal version | Recommended version | Testing 
+------------- | ------------- | ------------- | ------------- 
+[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15) | 2019 (v16)
 
 # Libraries needed
 
@@ -54,49 +54,28 @@ set(OPENSSL_ROOT "C:/OpenSSL")
 Poco
 ----------------------
 
-### CMake method
-
 1. Go to http://pocoproject.org/ , download the complete edition and extract it.
 
-2. Go to the extracted folder, and build Poco solution files :
+2. For Visual Studio 2019 and Windows 10, open a developer command prompt
+
+3. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
 
 ```
-cmake -DPOCO_STATIC=ON -DPOCO_MT=ON -DENABLE_MSVC_MP=ON .
+cmake -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_SEVENZIP=OFF -DENABLE_MONGODB=OFF -DENABLE_REDIS=OFF -DENABLE_DATA=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_DATA_MYSQL=OFF -DENABLE_DATA_ODBC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DPOCO_STATIC=ON  -DPOCO_MT=ON -DENABLE_MSVC_MP=ON -DFORCE_OPENSSL=ON -A Win32 .
 ```
 
-3. Open Poco.sln with VisualStudio and build Debug and Release configurations. Only these projects are needed :
+4. Build Debug and Release libraries
 
-* Crypto
-* Foundation
-* JSON
-* Net
-* NetSSL
-* Util
-* Xml
-* Zip
+```
+cmake --build .
+cmake --build . --config Release
+```
 
-4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+5. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
 set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 ```
-
-### Alternative method (windows users)
-
-This build steps are preferred for Windows users. (really better support of yadoms cmake)
-
-1. Go to http://pocoproject.org/ , download the complete edition and extract it.
-
-2. Go to the extracted folder, and build Poco solution files :
-
-3. Edit buildwin.cmd and define OpenSSL root directory
-
-4. Edit build_vsXXX.cmd (build_vs150.cmd if using vs2017) and replace the line with this one
-
-```
-buildwin 150 build static_mt both Win32 nosamples notests
-```
-5. Run build_vsXXX.cmd
 
 
 Protobuf
@@ -109,7 +88,7 @@ Unzip it and build :
 ```
 md vsprojects
 cd vsprojects
-cmake ..\cmake -Dprotobuf_BUILD_TESTS=OFF
+cmake ..\cmake -Dprotobuf_BUILD_TESTS=OFF  -A Win32
 cmake --build .
 cmake --build . --config Release
 ```
