@@ -81,7 +81,7 @@ set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 Protobuf
 ----------------------
 
-Download ProtoBuf sources here : [[https://github.com/google/protobuf/releases]]
+Download ProtoBufCpp sources here : [[https://github.com/google/protobuf/releases]]
 
 Unzip it and build :
 
