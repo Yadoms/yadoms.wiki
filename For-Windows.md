@@ -39,7 +39,7 @@ OpenSSL
 
 OpenSSL must be installed before Poco.
 
-**warning only OpenSSL v1.0.xxx is supported. 1.1.xxx are not**
+**warning only OpenSSL v1.0.xxx (32 bits) is supported. 1.1.xxx or 64 bits versions are not**
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
