@@ -10,6 +10,7 @@ To make a plugin be recognized by Yadoms, these files are required :
 
 * CMakeLists.txt : used to build your plugin
 * package.json : provide informations about your plugin to Yadoms. Also provide the configuration schema of your plugin (if it needs a serial port, custom options...)
+* changelog.md : contains plugin versions and changes
 * icon.png : the visual identity of your plugin
 
 To understand well how a plugin works, you can active developer mode (in `yadoms.ini` configuration file), to be able to create instances of development `dev-xxx` plugins (like `dev-fakePlugin`).
@@ -61,12 +62,16 @@ Let explain all fields :
 ```
     {
       "type": "fakePlugin",                       ==> The main plugin name. Should be the same as the plugin folder name. 
-      "version": "0.1",                           ==> Current plugin version
-      "releaseType": "beta",                      ==> The current release type. Can be "beta", "testing", "stable". Note that users can filter for updates with this parameter (can choose to use only stable releases for example).
+      "version": "@PLUGIN_VERSION@",              ==> Current plugin version, filled in changelog.md (don't change version here)
       "author": "yadoms-team",                    ==> You !
       "url": "https://github.com/Yadoms/yadoms/", ==> The URL where we can find your plugin, if you decide to share it.
       "credits": "",                              ==> Enter here all credits information (dependencies...)
       "supportedPlatforms": "all",                ==> Supported platforms
+      "dependencies": {                           ==> [Optional] Dependency list
+         "yadoms": {
+            "minimumVersion": "2.3.0-beta.1"
+         }
+      },
       "configurationSchema": {                    ==> The configuration schema.
          ...
       }
@@ -76,6 +81,9 @@ Let explain all fields :
 The credits field supports [mardown](https://en.wikipedia.org/wiki/Markdown).
 
 See [[this page|Configuration]] for the configurationSchema section (same as for widgets).
+
+# Changelog.md file
+Set here the version number, keep historic (descendant) of your plugin changes and describe the change.
 
 # Internationalize your plugin
 You can add a sub-directory called "locales" to manage labels translations.
