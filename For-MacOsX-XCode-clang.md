@@ -155,7 +155,9 @@ set(BOOST_ROOT "/path/to/boost/boost_1_55_0")
 	cd yadoms/trunk
 	sh cmake_macosx.sh
 ~~~~~~~~~~~~~~~
-select 'x' to build XCode project
+select 'x' to build XCode project.
+
+If you got an error like 'xcode-select: error: tool 'xcodebuild' requires Xcode...', see [the solution here](https://stackoverflow.com/a/17980786).
 
 ### Build Yadoms ###
 
