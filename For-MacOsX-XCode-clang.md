@@ -123,7 +123,7 @@ In case cmake is not defined in the path (line 4), you can use the full path whe
 Protobuf
 =============
 
-Download from github https://github.com/google/protobuf/releases/tag
+Download ProtoBufCpp from github https://github.com/google/protobuf/releases
 
 Extract, build and install it
 
