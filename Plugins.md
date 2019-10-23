@@ -14,6 +14,8 @@ All plugins are described below:
 
 [[MegatecUps]]
 
+[[OledEspEasy]]
+
 [[OneWire]]
 
 [[Piface2]]
