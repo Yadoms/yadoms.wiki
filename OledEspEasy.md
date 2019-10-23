@@ -47,7 +47,7 @@ See [LetsControlIt wiki](https://www.letscontrolit.com/wiki/index.php?title=ESPE
 
 # Configuration
 
-Connect the computer to the same Wifi network and go to its IP http://192.168.0.123 or whatever you have defined in previous step)
+Connect the computer to the same Wifi network and go to its IP http://192.168.0.123 or whatever you have defined in previous step.
 
 Go to device tab and add SSD Oled Plugin. This plugin allow to control the oled screen through an http api.
 
