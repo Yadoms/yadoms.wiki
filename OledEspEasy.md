@@ -27,14 +27,55 @@ For this demonstration I use simple wires to plugin shiled on mainboard, but you
 
 Install the ESPEasy firmware matching your board.
 
+See [LetsControlIt wiki](https://www.letscontrolit.com/wiki/index.php?title=ESPEasy#Get_started)
+
+### Flash firmware
+
+With lasat mega release of ESPEasy, uploading firmware is reaaly easy !
+
+Get the last firmware [here](https://github.com/letscontrolit/ESPEasy/releases), then extract it anywhere and run "ESP.Easy.Flasher.exe"
+(the mainboard must be connected to computer other usb)
+
+Just follow 4 steps :
+![](images/OledEspEasy/flash.png)
+
+-1 Select COM port
+-2 Choose the right firmware. For WemosD1Mini pro, just take "normal_ESP8266_4096.bin"
+-3 To simplify ESPEasy configuration you can fill Post flash action (wifi settings, static ip of board). If this step do not work, you must connect it manually and connect your computer to ESP_Easy_0 ssid, go to its ip 192.168.4.1 and fill configuration settings.
+-4 Finally click on "Flash ESP Easy FW"
+
 
 # Configuration
 
+Connect the computer to the same Wifi network and go to its IP http://192.168.0.123 or whatever you have defined in previous step)
+
+Go to device tab and add SSD Oled Plugin. This plugin allow to control the oled screen through an http api.
+
+Taht's all, nothing more is required on board !
+
 # Yadoms plugin
+
+Create a new plugin "OLED ESPEasy deported screen" 
+
+![](images/OledEspEasy/yadoms_plugin.png)
+
+and fill the IP of the board.
+
+![](images/OledEspEasy/plugin_config.png)
+
+And that's all for plugin configuration.
 
 ## Plugin usage
 
+The plugin provide 8 lines of writable text. Each one match one line on screen.
+
+The easiest way to make Yadoms use it as deported screen is to create a script.
+
 ## Sample Script
+
+A wrote a simple script with Blocky (automation rules) and every minutes, it display an outdoor temperature
+
+![](images/OledEspEasy/script.png)
 
 # Other wemos devices
 
