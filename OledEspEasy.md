@@ -49,7 +49,19 @@ See [LetsControlIt wiki](https://www.letscontrolit.com/wiki/index.php?title=ESPE
 
 Connect the computer to the same Wifi network and go to its IP http://192.168.0.123 or whatever you have defined in previous step.
 
+![](images/OledEspEasy/espeasy_config1.png)
+
 Go to device tab and add SSD Oled Plugin. This plugin allow to control the oled screen through an http api.
+
+![](images/OledEspEasy/espeasy_config2.png)
+![](images/OledEspEasy/espeasy_config3.png)
+
+Configure it to work on standard pins, and choose the good display size (64x48)
+![](images/OledEspEasy/espeasy_config4.png)
+
+Don't forget to submit
+![](images/OledEspEasy/espeasy_config5.png)
+
 
 That's all, nothing more is required on board !
 
