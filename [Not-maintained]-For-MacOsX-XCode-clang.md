@@ -1,3 +1,8 @@
+_This page is no more maintained but remains alive to give a working base._
+_If you wish to develop on MacOS, please let us know (by creating an issue) and we will make an effort to update this page._
+
+
+
 # Build with Clang / XCode #
 
 ## Prerequisites ##
