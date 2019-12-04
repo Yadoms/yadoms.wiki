@@ -11,7 +11,7 @@ To install the required Python module, 2 methods are available :
 In a console, type :
 
 ```bash
-   python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting requests
+   python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting requests html-testRunner
 ```
 
 ### Alternative method
@@ -34,7 +34,7 @@ Install the required Python module :
 ```bash
    sudo apt-get install python-setuptools
    sudo easy_install pip
-   sudo python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting requests
+   sudo python -m pip install selenium psutil pyvirtualdisplay unittest-xml-reporting requests html-testRunner
 ```
 
 
