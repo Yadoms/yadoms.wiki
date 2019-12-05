@@ -18,13 +18,14 @@ On each platform-specific above section, you will see how to build or link with 
 
 Library/Tool | Required | Minimal version | Recommended Version
 ------------- | ------------- | ------------- | -------------
-Boost  | X | 1.60 | 1.69
+Boost  | X | 1.60 | 1.70 (avoid 1.71 under Windows, serial ports won't work)
 OpenSSL | X | 1.1.0d | 1.1.0d
-Poco | X | 1.7.7-all (Complete edition) | 1.9.0-all (Complete edition)
+Poco | X | 1.7.7-all (Complete edition) | 1.9.4-all (Complete edition)
 Protobuf | X | 3.1.0 | 3.7.1
 Swig | | 3.0.5 | 3.0.8
-Python | | 2.7 | 2.7.12
-CMake | X | 3.9 | 3.14.3
+Python 2.7 | | 2.7 | 2.7.12
+Python 3.x | | 3.5 | 3.8
+CMake | X | 3.9 | 3.16.0
 PostgreSQL | | 9.6 | 9.6
 
 # Options
