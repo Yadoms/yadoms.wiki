@@ -2,7 +2,7 @@
 
 Tool | Minimal version | Recommended version | Testing 
 ------------- | ------------- | ------------- | ------------- 
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15) | 2019 (v16)
+[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15), 2019 (v16) | -
 
 # Libraries needed
 
@@ -39,7 +39,7 @@ OpenSSL
 
 OpenSSL must be installed before Poco.
 
-**warning only OpenSSL v1.1.xxx (32 bits) is supported**
+**warning only OpenSSL v1.x.y (32 bits) are supported (tested with 1.0.2s and 1.1.1d) **
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
