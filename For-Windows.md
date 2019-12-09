@@ -56,7 +56,7 @@ Poco
 
 1. Go to http://pocoproject.org/ , download the complete edition and extract it.
 
-2. For Visual Studio 2019 and Windows 10, open a developer command prompt
+2. For Visual Studio 2019 or Visual Studio 2017 and Windows 10, open a developer command prompt
 
 3. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
 
