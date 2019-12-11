@@ -46,13 +46,15 @@ Example of plugin with dependency check :
 # Declare your plugin
 To make your plugin usable by Yadoms, you have to provide some information :
 
-* The plugin description (name, description, version, author, credits, etc...)
+* The plugin description (name(*), description, version, author, credits, etc...)
 * The supported platforms ([see here for supported values](Plugin supported platforms))
 * The configuration schema
 * An icon
 
 The file package.json contains the plugin description and configuration schema (see above).
 The icon is the icon.png file.
+
+> (*) Name of plugin should be composed of 2 parts : The organization name/acronym followed by the gateway/device/service name (ex : FreeMobileSMS, LametricTime, SomfySituo...). Keep only one part if both are equals (ex Rfxcom, ZWave, EnOcean) or generic plugin (WebConnectionQuality, Weather, Sigfox...)
 
 # Package.json file
 
