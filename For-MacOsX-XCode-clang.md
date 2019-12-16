@@ -73,11 +73,11 @@ After installation, Brew display summary information
   /usr/local/Cellar/gammu/1.41.0: 275 files, 4.2M, built in 2 minutes 43 seconds
 ~~~~~~
 
-Please report the gammu path (here /usr/local/Cellar/gammu/1.36.5) to the CMakeUserConfig.txt
+Please report the gammu path (here /usr/local/Cellar/gammu/1.41.0) to the CMakeUserConfig.txt
 
 ~~~~~~
 set(GAMMU_USE_PKGCONFIG OFF)
-set(GAMMU_ROOT "/usr/local/Cellar/gammu/1.36.5")
+set(GAMMU_ROOT "/usr/local/Cellar/gammu/1.41.0")
 ~~~~~~
 
 
