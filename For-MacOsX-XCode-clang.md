@@ -157,8 +157,7 @@ select 'x' to build XCode project
 Open XCode and load the project file which is in yadoms/project directory
 
 In XCode, choose the scheme (= the target to build), and build
-
-<img width="1169" alt="" src=/images/xcode/Chooseen_Scheme.png>
+[[https://raw.githubusercontent.com/wiki/Yadoms/yadoms/images/xcode/Chooseen_Scheme.png]]
 
 Build and then run the current scheme
 
@@ -169,8 +168,8 @@ As you know, a plugin is a separated process of Yadoms. Traditional debugging (d
 
 2. Attach to Process by PID or Name as shown on the picture below
 
-<img width="1169" alt="" src=/images/xcode/AttachToProcess.png>
+[[https://raw.githubusercontent.com/wiki/Yadoms/yadoms/images/xcode/AttachToProcess.png]]
 
 3. Chose your plugin and hit Attach
 
-<img width="1169" alt="" src=/images/xcode/AttachedPluging.png>
+[[https://raw.githubusercontent.com/wiki/Yadoms/yadoms/images/xcode/AttachedPluging.png]]
