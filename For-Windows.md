@@ -118,7 +118,7 @@ set(PYTHON_ROOT "C:\Python27\")
 Swig (optional, needed by python script interpreter)
 -----------------------------
 
-1. Download the [last version of swig](http://sourceforge.net/projects/swig/files/swigwin/) (3.0.12 at the document redaction)
+1. Download the [last version of swig](http://sourceforge.net/projects/swig/files/swigwin/) (3.0.5 at the document redaction)
 
 2. Extract the package into a directory
 
