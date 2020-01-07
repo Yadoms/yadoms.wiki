@@ -8,6 +8,8 @@ All plugins are described below:
 
 [[IPX800]]
 
+[[LametricTime]]
+
 [[Linky]]
 
 [[MailSender]]
