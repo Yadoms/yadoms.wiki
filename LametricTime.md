@@ -39,7 +39,7 @@ You can find your device IP address easily by using Lametric Time mobile applica
 
 We wrote a simple script to send notification (The level of the battery) when the fakeSensor1 battery level becomes lower then 20%
 
-<div style="text-align:center"><img src="images/LametricTime/sample_script.png" /></div>
+<div style="text-align:center"><img src="images/LametricTime/sample_script.PNG" /></div>
 
 ## The plugin in action
 
