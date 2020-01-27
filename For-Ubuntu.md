@@ -117,6 +117,20 @@ should answer :
 ~~~~~~~~~~~~~~~
 
 
+libusb
+=====================================
+
+Install libusb
+Download libusb from [[https://github.com/libusb/libusb/releases]]
+
+
+~~~~~~~~~~~~~~~
+	./configure --prefix={libusb_unzipped_full_path}
+   make
+   make install
+~~~~~~~~~~~~~~~
+
+
 libudev
 =====================================
 
