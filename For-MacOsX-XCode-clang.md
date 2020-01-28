@@ -31,27 +31,25 @@ set(LIBUSB_ROOT "/usr/local/Cellar/libusb/1.0.23")
 
 1. First Method (recommended)
 
-[Download boost_1_69_0.tar.bz2](http://www.boost.org/)
+[Download boost_1_72_0.tar.bz2](http://www.boost.org/)
 
 Extract it
 
 ~~~~~~~~~
-tar xjf boost_1_69_0.tar.bz2
+tar xf boost_1_72_0.tar.bz2
 ~~~~~~~~~
 
 Create bootstrap
 
 ~~~~~~~~~
-cd boost_1_69_0
+cd boost_1_72_0
 ./bootstrap
 ~~~~~~~~~
 
 Build boost
 
-This step is different from other compilers
-
 ~~~~~~~~~
-./b2 install --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++" link=shared
+./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system --with-locale toolset=clang cxxflags="-stdlib=libc++ -fPIC" linkflags="-stdlib=libc++" link=static runtime-link=static
 ~~~~~~~~~
 
 2. Second Method
