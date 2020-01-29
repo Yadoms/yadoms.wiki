@@ -64,6 +64,21 @@ brew install boost
 brew install cmake
 ~~~~~~
 
+## Protobuf ##
+
+Download and extract the protobuf-cpp sources
+
+~~~~~~
+wget https://github.com/google/protobuf/releases/download/v3.11.1/protobuf-cpp-3.11.1.tar.gz 
+tar xf protobuf-cpp-3.11.1.tar.gz
+mkdir builds
+cd builds
+cmake -Dprotobuf_BUILD_TESTS=OFF ../cmake
+cmake -Dprotobuf_BUILD_TESTS=OFF --build .
+make install
+ldconfig
+~~~~~~
+
 ## Swig (for python and other script interpreters) ##
 ~~~~~~
 brew install pcre
