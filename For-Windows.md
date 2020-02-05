@@ -128,6 +128,21 @@ set(SWIG_ROOT "D:/dev/swigwin/")
 ```
 
 
+LibUsb (optional, needed by some plugins requiring USB support)
+-----------------------------
+
+1. Download the latest sources of libsub from https://github.com/libusb/libusb/releases
+
+2. Open the solution corresponding to your Visual Studio version libusb-1.0.23\msvc\libusb_xxxx.sln
+
+3. Build "libusb-1.0 (static)" project for Debug and Release configurations
+
+3. Tell Yadoms where to find libusb into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+```
+set(LIBUSB_ROOT "D:/dev/libusb/")
+```
+
+
 PostgreSQL (optional, if you want use PostgreSQL instead of SQLite as database engine)
 -----------------------------
 
