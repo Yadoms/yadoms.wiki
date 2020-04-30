@@ -54,18 +54,23 @@ set(OPENSSL_ROOT "C:/OpenSSL")
 Poco
 ----------------------
 
-> For now, Poco 1.10 and above are not supported. Please keep version 1.9.4.
-
 1. Go to http://pocoproject.org/ , download the complete edition and extract it.
 
 2. For Visual Studio 2019 or Visual Studio 2017 and Windows 10, open a developer command prompt
 
 3. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
 
+* Poco < 1.10.xx
+
 ```
 cmake -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_SEVENZIP=OFF -DENABLE_MONGODB=OFF -DENABLE_REDIS=OFF -DENABLE_DATA=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_DATA_MYSQL=OFF -DENABLE_DATA_ODBC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DPOCO_STATIC=ON  -DPOCO_MT=ON -DENABLE_MSVC_MP=ON -DFORCE_OPENSSL=ON -A Win32 .
 ```
 
+* Poco >= 1.10.xx
+
+```
+cmake . -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_SEVENZIP=OFF -DENABLE_MONGODB=OFF -DENABLE_REDIS=OFF -DENABLE_DATA=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_DATA_MYSQL=OFF -DENABLE_DATA_ODBC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DENABLE_JWT=OFF  -DBUILD_SHARED_LIBS=OFF -DPOCO_MT=ON -DFORCE_OPENSSL=ON -A Win32
+```
 
 4. Build Debug and Release libraries
 
