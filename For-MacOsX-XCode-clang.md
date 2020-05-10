@@ -77,7 +77,7 @@ cd builds
 cmake -Dprotobuf_BUILD_TESTS=OFF ../cmake
 cmake -Dprotobuf_BUILD_TESTS=OFF --build .
 make install
-ldconfig
+sudo update_dyld_shared_cache
 ~~~~~~
 
 ## Swig (for python and other script interpreters) ##
