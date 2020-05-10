@@ -71,6 +71,7 @@ Download and extract the protobuf-cpp sources
 ~~~~~~
 wget https://github.com/google/protobuf/releases/download/v3.11.1/protobuf-cpp-3.11.1.tar.gz 
 tar xf protobuf-cpp-3.11.1.tar.gz
+cd protobuf-cpp-3.11.1
 mkdir builds
 cd builds
 cmake -Dprotobuf_BUILD_TESTS=OFF ../cmake
