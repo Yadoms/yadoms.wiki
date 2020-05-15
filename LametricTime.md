@@ -38,14 +38,32 @@ You can find your device IP address easily by using Lametric Time mobile applica
 ## Sample Script
 
 We wrote a simple script to send notification (The level of the battery) when the fakeSensor1 battery level becomes lower then 20%
+ 
+<div style="text-align:center"><img src="images/LametricTime/sample-script.PNG" /></div>
 
-<div style="text-align:center"><img src="images/LametricTime/sample_script.PNG" /></div>
+you have the possibilty to add some of the available icons by setting IconType enumerator. 
+Available icons are listed bellow 
+## Available Icons
+| Enum Name            | Icons                                                                                               |              
+| :--------------------| :---------------------------------------------------------------------------------------------------------------------------:|              
+|  Email               | <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>              | 
+|  Battery100          | <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>         | 
+|  Battery80           | <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>          | 
+|  Battery60           | <div style="text-align:center"><img src="images/LametricTime/icons/battery60.png" /></div>          | 
+|  Battery40           | <div style="text-align:center"><img src="images/LametricTime/icons/battery40.png" /></div>          | 
+|  Battery20           | <div style="text-align:center"><img src="images/LametricTime/icons/battery20.png" /></div>          | 
+|  BatteryLowAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/battery20.png" /></div>          | 
+|  ThermometerLow      | <div style="text-align:center"><img src="images/LametricTime/icons/thermo_low.png" /></div>         | 
+|  ThermometerOutdoor  | <div style="text-align:center"><img src="images/LametricTime/icons/thermo_outdoor.png" /></div>     | 
+|  ThermometerAnimated | <div style="text-align:center"><img src="images/LametricTime/icons/thermo.animated.png" /></div>    |
+|  Sun                 | <div style="text-align:center"><img src="images/LametricTime/icons/Sun.png" /></div>                |
+|  CloudlySunAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/CloudlySun-animated.png" /></div>|
 
 ## The plugin in action
 
 When the notifications is sent, Lametric will display Yadoms_logo + YADOMS in the first frame :
-<div style="text-align:center"><img src="images/LametricTime/the_plugin_in_action1.jpg" /></div>
+<div style="text-align:center"><img src="images/LametricTime/yadoms.png" /></div>
 
 and in the second frame Yadoms_logo + customize text (Here is the FakeSensor1 battery level)
 
-<div style="text-align:center"><img src="images/LametricTime/the_plugin_in_action2.jpg" /></div>
+<div style="text-align:center"><img src="images/LametricTime/the_plugin_in_action2.png" /></div>
