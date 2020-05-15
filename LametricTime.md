@@ -62,8 +62,8 @@ Available icons are listed bellow
 ## The plugin in action
 
 When the notifications is sent, Lametric will display Yadoms_logo + YADOMS in the first frame :
-<div style="text-align:center"><img src="images/LametricTime/yadoms.png" /></div>
+<div style="text-align:center"><img src="images/LametricTime/yadoms.PNG" /></div>
 
 and in the second frame Yadoms_logo + customize text (Here is the FakeSensor1 battery level)
 
-<div style="text-align:center"><img src="images/LametricTime/the_plugin_in_action2.png" /></div>
+<div style="text-align:center"><img src="images/LametricTime/the_plugin_in_action2.PNG" /></div>
