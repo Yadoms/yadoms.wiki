@@ -1,5 +1,13 @@
 
-User tests are perform using [Selenium](http://www.seleniumhq.org/) and are written in Python (Python 2.7 must be installed).
+User tests are perform using [Selenium](http://www.seleniumhq.org/) and are written in Python .
+
+## Python
+
+Use of Python 3 is recommended.
+
+**Please note for Windows users : you must run Python 64 bits on a 64bits Windows**
+
+If you use Python32 to run test, you may have "access denied", "WindowsError 24",... and many others errors... And all tests fails very quickly (less than 1sec)
 
 # Install test framework
 
