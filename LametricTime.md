@@ -45,7 +45,7 @@ you have the possibilty to add some of the available icons by setting IconType e
 Available icons are listed bellow 
 ## Available Icons
 | Enum Name            | Icons                                                                                               |              
-| :--------------------| :---------------------------------------------------------------------------------------------------------------------------:|              
+| :--------------------| :--------------------------------------------------------------------------------------------------:|              
 |  Email               | <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>              | 
 |  Battery100          | <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>         | 
 |  Battery80           | <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>          | 
@@ -56,6 +56,8 @@ Available icons are listed bellow
 |  ThermometerLow      | <div style="text-align:center"><img src="images/LametricTime/icons/thermo_low.png" /></div>         | 
 |  ThermometerOutdoor  | <div style="text-align:center"><img src="images/LametricTime/icons/thermo_outdoor.png" /></div>     | 
 |  ThermometerAnimated | <div style="text-align:center"><img src="images/LametricTime/icons/thermo.animated.png" /></div>    |
+|  WaterDrop           | <div style="text-align:center"><img src="images/LametricTime/icons/waterDrop.png" /></div>          |
+|  WaterDropAnimated   | <div style="text-align:center"><img src="images/LametricTime/icons/waterdropanimated.png" /></div>  |
 |  Sun                 | <div style="text-align:center"><img src="images/LametricTime/icons/Sun.png" /></div>                |
 |  CloudlySunAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/CloudlySun-animated.png" /></div>|
 
