@@ -52,7 +52,7 @@ Available icons are listed bellow
 
 | Enum Name           |                                                Icons                                                 |
 | :------------------ | :--------------------------------------------------------------------------------------------------: |
-| Yadoms              |       <div style="text-align:center"><img src="images/LametricTime/icons/Yadoms.png" /></div>        |
+| Yadoms              |       <div style="text-align:center"><img src="images/LametricTime/icons/yadoms.png" /></div>        |
 | Email               |        <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>        |
 | Battery100          |     <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>      |
 | Battery80           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>      |
