@@ -53,6 +53,8 @@ Available icons are listed bellow
 | Enum Name           |                                                Icons                                                 |
 | :------------------ | :--------------------------------------------------------------------------------------------------: |
 | Yadoms              |       <div style="text-align:center"><img src="images/LametricTime/icons/yadoms.png" /></div>        |
+| Beer                |        <div style="text-align:center"><img src="images/LametricTime/icons/beer.png" /></div>         |
+| BeerAnimated        |    <div style="text-align:center"><img src="images/LametricTime/icons/beerAnimated.png" /></div>     |
 | Email               |        <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>        |
 | Battery100          |     <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>      |
 | Battery80           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>      |
