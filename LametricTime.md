@@ -50,25 +50,25 @@ Available icons are listed bellow
 
 ## Available Icons
 
-| Enum Name           |                                                Icons                                                 |
-| :------------------ | :--------------------------------------------------------------------------------------------------: |
-| Yadoms              |       <div style="text-align:center"><img src="images/LametricTime/icons/yadoms.png" /></div>        |
-| Beer                |        <div style="text-align:center"><img src="images/LametricTime/icons/beer.png" /></div>         |
-| BeerAnimated        |    <div style="text-align:center"><img src="images/LametricTime/icons/beerAnimated.png" /></div>     |
-| Email               |        <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>        |
-| Battery100          |     <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>      |
-| Battery80           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>      |
-| Battery60           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery60.png" /></div>      |
-| Battery40           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery40.png" /></div>      |
-| Battery20           |      <div style="text-align:center"><img src="images/LametricTime/icons/battery20.png" /></div>      |
-| BatteryLowAnimated  |      <div style="text-align:center"><img src="images/LametricTime/icons/battery20.png" /></div>      |
-| ThermometerLow      |     <div style="text-align:center"><img src="images/LametricTime/icons/thermo_low.png" /></div>      |
-| ThermometerOutdoor  |   <div style="text-align:center"><img src="images/LametricTime/icons/thermo_outdoor.png" /></div>    |
-| ThermometerAnimated |   <div style="text-align:center"><img src="images/LametricTime/icons/thermo.animated.png" /></div>   |
-| WaterDrop           |      <div style="text-align:center"><img src="images/LametricTime/icons/waterDrop.png" /></div>      |
-| WaterDropAnimated   |  <div style="text-align:center"><img src="images/LametricTime/icons/waterdropanimated.png" /></div>  |
-| Sun                 |         <div style="text-align:center"><img src="images/LametricTime/icons/Sun.png" /></div>         |
-| CloudlySunAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/CloudlySun-animated.png" /></div> |
+| Enum Name           |                                                                         Icons                                                                         |
+| :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------: |
+| Yadoms              |                                <div style="text-align:center"><img src="images/LametricTime/icons/yadoms.png" /></div>                                |
+| Beer                |                                 <div style="text-align:center"><img src="images/LametricTime/icons/beer.png" /></div>                                 |
+| BeerAnimated        |    <div style="text-align:center"><img src="images/LametricTime/icons/beerAnimated.gif" width="85" height="85" style="border-radius: 10%" /></div>    |
+| Email               |                                <div style="text-align:center"><img src="images/LametricTime/icons/email.png" /></div>                                 |
+| Battery100          |                              <div style="text-align:center"><img src="images/LametricTime/icons/battery100.png" /></div>                              |
+| Battery80           |                              <div style="text-align:center"><img src="images/LametricTime/icons/battery80.png" /></div>                               |
+| Battery60           |                              <div style="text-align:center"><img src="images/LametricTime/icons/battery60.png" /></div>                               |
+| Battery40           |                              <div style="text-align:center"><img src="images/LametricTime/icons/battery40.png" /></div>                               |
+| Battery20           |                              <div style="text-align:center"><img src="images/LametricTime/icons/battery20.png" /></div>                               |
+| BatteryLowAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/BatteryLowAnimated.gif" width="85" height="85" style="border-radius: 10%" /></div> |
+| ThermometerLow      |                              <div style="text-align:center"><img src="images/LametricTime/icons/thermo_low.png" /></div>                              |
+| ThermometerOutdoor  |                            <div style="text-align:center"><img src="images/LametricTime/icons/thermo_outdoor.png" /></div>                            |
+| ThermometerAnimated |  <div style="text-align:center"><img src="images/LametricTime/icons/thermo.animated.gif" width="85" height="85" style="border-radius: 10%" /></div>   |
+| WaterDrop           |                              <div style="text-align:center"><img src="images/LametricTime/icons/waterDrop.png" /></div>                               |
+| WaterDropAnimated   | <div style="text-align:center"><img src="images/LametricTime/icons/WaterDropAnimated.gif" width="85" height="85" style="border-radius: 10%" /></div>  |
+| Sun                 |                                 <div style="text-align:center"><img src="images/LametricTime/icons/Sun.png" /></div>                                  |
+| CloudlySunAnimated  | <div style="text-align:center"><img src="images/LametricTime/icons/CloudySunAnimated.gif" width="85" height="85" style="border-radius: 10%" /></div>  |
 
 ## The plugin in action
 
