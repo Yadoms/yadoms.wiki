@@ -1,7 +1,6 @@
 # Presentation
 
-This plugin allow to send notification to [Lametric Time](https://lametric.com/en-US/time/overview) devices, It manages only one device at a time (If you want to add another device you have to create a new one).
-
+This plugin allows to send notification to [Lametric Time](https://lametric.com/en-US/time/overview) devices.
 <div style="text-align:center"><img src="images/LametricTime/Device.png" /></div>
 
 # Configuration
@@ -23,7 +22,7 @@ You can switch between modes by hitting the combo box.
 
 1. Automatic pairing mode
 
-This mode use UPNP protocol to obtain Lametric Time IP address and fill automatically device information needed by this plugin.
+This mode use UPNP protocol to detect all connected devices automatically. Each device will be declared as follow : DeviceName + IP address.
 
 <div style="text-align:center"><img src="images/LametricTime/plugin_configuration_paring_mode_auto.PNG" /></div>
 
