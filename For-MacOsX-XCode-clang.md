@@ -14,19 +14,6 @@ install brew
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" < /dev/null 2> /dev/null
 ~~~~~~
 
-## Libusb ##
-Install Libusb using brew
-
-~~~~~~
-brew install libusb
-~~~~~~
-
-Define Libusb root in CmakeListsUserConfig.txt
-
-~~~~~~
-set(LIBUSB_ROOT "/usr/local/Cellar/libusb/1.0.23")
-~~~~~~
-
 ## Boost ##
 
 1. First Method (recommended)
