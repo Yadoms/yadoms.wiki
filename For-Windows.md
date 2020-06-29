@@ -160,7 +160,7 @@ cmake.exe -DWITH_EIGEN:BOOL="0" -DWITH_IMGCODEC_HDR:BOOL="0" -DBUILD_opencv_ts:B
 
 8. Tell Yadoms where to find OpenCV into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 ```
-set(OpenCV_DIR "C:/dev/opencv-<version>/build/install/x86/vc16/staticlib")
+set(OPENCV_ROOT "C:/dev/opencv-<version>/build/install/x86/vc16/staticlib")
 ```
 
 
