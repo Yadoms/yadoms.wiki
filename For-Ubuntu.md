@@ -116,16 +116,6 @@ should answer :
     libprotoc 3.7.1
 ~~~~~~~~~~~~~~~
 
-
-libusb (optional)
-=====================================
-
-LibUsb is optional, and only required by some plugins.
-
-Install libusb
-Download libusb from [[https://github.com/libusb/libusb/releases]]
-
-
 ~~~~~~~~~~~~~~~
    ./configure --prefix={libusb_unzipped_full_path}
    make
