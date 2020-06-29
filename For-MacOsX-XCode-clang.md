@@ -156,6 +156,11 @@ make -j8
 sudo make install
 ~~~~~~~~~~~~~~~
 
+Tell Yadoms where to find OpenCV into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding :
+~~~~~~~~~~~~~~~
+set(OPENCV_ROOT "/Users/yadoms/dev/opencv-<version>")
+~~~~~~~~~~~~~~~
+
 ## Yadoms ##
 
 ### Configure repository ###
