@@ -32,6 +32,8 @@ All plugins are described below:
 
 [[SmsDialer]]
 
+[[StreamDeck]]
+
 [[SystemInformation]]
 
 [[TeleInfo]]
