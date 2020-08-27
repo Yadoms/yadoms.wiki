@@ -1,7 +1,9 @@
 # Presentation
 
 This plugin allows to control all the device supported by yadoms, using [Stream Deck](https://www.elgato.com/fr/gaming/stream-deck) keys.
-<div style="text-align:center"><img src="images/StreamDeck/streamDeck.png" /></div>
+<p align="center">
+    <img src="images/StreamDeck/streamDeck.png" />
+</p>
 
 # Supported devices
 
@@ -53,39 +55,39 @@ Thank you [Timothy Edmund Crosley](https://github.com/timothycrosley)
 
 1. Create a new plugin "Stream Deck" : 
 
-<div style="text-align:center"><img src="images/StreamDeck/add_new_plugin.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/add_new_plugin.PNG" /></p>
 
 2. Select you device : 
 
-<div style="text-align:center"><img src="images/StreamDeck/plugin_conf.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/plugin_conf.PNG" /></p>
 
 Hit ok!
 
 3. Make sure that all keys are declared under Devices/Stream Deck
 
-<div style="text-align:center"><img src="images/StreamDeck/keys.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/keys.PNG" /></p>
 
 The Keys are enumerated from the top right corner as following :
 
-<div style="text-align:center"><img src="images/StreamDeck/keys_enum.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/keys_enum.PNG" /></p>
 
 4. Under Stream Deck plugin actions hit "create a key"
 
-<div style="text-align:center"><img src="images/StreamDeck/create_key.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/create_key.PNG" /></p>
 
-<div style="text-align:center"><img src="images/StreamDeck/create_key_2.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/create_key_2.PNG" /></p>
 
 - Choose your desired key;
 - Add custom text to be displayed bellow you icon;
 - Select your icon;
 
 In our example we choose key#0 with yadoms icon :
-<div style="text-align:center"><img src="images/StreamDeck/keys_in_actions.png" /></div>
+<p align="center"><img src="images/StreamDeck/keys_in_actions.png" /></p>
 
 ## Sample Script
 
 We wrote a simple script to set fakeController1 value to run when key#0 is pressed
 
-<div style="text-align:center"><img src="images/StreamDeck/script.PNG" /></div>
+<p align="center"><img src="images/StreamDeck/script.PNG" /></p>
 
 Know you can controll all supported devices using your Stream Deck !! ENJOY :dancers:
