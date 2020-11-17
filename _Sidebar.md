@@ -2,6 +2,7 @@
     * [[Windows Service]]
     * [[Start Yadoms on boot]]
     * [[Securize Yadoms with HTTPS|HTTPS-and-SSL-Certificates]]
+    * [[Docker with USB|Running-Yadoms-from-docker-compose-&-usb-sharing-device]]
 
 * [[Maintenance]]	
 	
