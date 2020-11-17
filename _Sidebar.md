@@ -4,6 +4,8 @@
     * [[Securize Yadoms with HTTPS|HTTPS-and-SSL-Certificates]]
     * [[Docker with USB|Running-Yadoms-from-docker-compose-with-usb-sharing-device]]
 
+* [[Plugins]]
+
 * [[Maintenance]]	
 	
 * [[How to build from sources]]
