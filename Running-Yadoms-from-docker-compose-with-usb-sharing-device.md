@@ -20,5 +20,4 @@ The docker image running Yadoms acts as an usb client, and then from any host th
 There are many tools for this which implements an usbip like system. 
 For my point of view I recommand to use [USB Redirector](https://www.incentivespro.com/usb-redirector.html). This is a good tool which provide a real GUI to manage device.
 
-
-
+![](images/usb_redirector.png)
