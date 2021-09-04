@@ -9,7 +9,7 @@ Make sure you have g++ installed, and install dependencies
 	sudo apt-get install g++ libbz2-dev python-dev python3-dev
 ~~~~~~~~~~~~~~~
 
-Download [boost_1_69_0.tar.bz2](https://boostorg.jfrog.io/native/main/release/1.69.0/source/boost_1_69_0.tar.gz)
+Download [boost_1_69_0.tar.bz2](https://boostorg.jfrog.io/native/main/release/1.69.0/source/boost_1_69_0.tar.bz2)
 Extract it
 
 ~~~~~~~~~~~~~~~
