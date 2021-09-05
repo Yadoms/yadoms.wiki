@@ -54,106 +54,29 @@ wget --no-verbose https://www.openssl.org/source/openssl-1.1.1k.tar.gz \
 Poco
 ==================================
 
-1. Install prerequisites
-
 ~~~~~~~~~~~~~~~
-sudo apt-get install openssl libssl-dev
-~~~~~~~~~~~~~~~
-
-download and build poco (**complete edition**)
-2. Go to http://pocoproject.org/ ,download the **complete edition** and extract it.
-
-~~~~~~~~~~~~~~~
-tar xzf poco-1.9.0-all.tar.gz
-~~~~~~~~~~~~~~~
-
-3. Open
-
-~~~~~~~~~~~~~~~
-cd poco-1.9.0-all/
-~~~~~~~~~~~~~~~
-
-4. Configure
-
-Edit build/config/Linux file, to set STATICOPT_CC and STATICOPT_CXX to -fPIC
-
-~~~~~~~~~~~~~~~
-STATICOPT_CC  =  -fPIC
-STATICOPT_CXX =  -fPIC
-~~~~~~~~~~~~~~~
-
-5. Build Poco
-
-~~~~~~~~~~~~~~~
-./configure --static --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --no-samples --no-tests --config=Linux
-   make
+wget --no-verbose https://pocoproject.org/releases/poco-1.9.4/poco-1.9.4-all.tar.gz \
+	&& tar xzf poco-1.9.4-all.tar.gz && cd poco-1.9.4-all \
+	&& echo 'STATICOPT_CC = -fPIC' >> build/config/Linux \
+	&& echo 'STATICOPT_CXX = -fPIC' >> build/config/Linux \
+	&& ./configure --static --config=Linux --no-samples --no-tests --omit=CppUnit,CppUnit/WinTestRunner,Data,Data/SQLite,Data/ODBCData/MySQL,MongoDB,PageCompiler,PageCompiler/File2Page --include-path=$HOME/dev/openssl/include --library-path=$HOME/dev/openssl/lib \
+	&& make \
+	&& cd .. \
+	&& find . -name obj -type d -print0 | xargs -0 rm -rf
 ~~~~~~~~~~~~~~~
 
 Protobuf
 ==================================
 
-Protobuf compiler can be already installed on the system, but its compilation is not suitable for Yadoms.
-To install newer version, we need first to uninstall the existing one :
-
 ~~~~~~~~~~~~~~~
-sudo apt-get purge libprotoc-dev protobuf-compiler
+wget --no-verbose https://github.com/google/protobuf/releases/download/v3.15.8/protobuf-cpp-3.15.8.tar.gz \
+	&& tar xzf protobuf-cpp-3.15.8.tar.gz && cd protobuf-3.15.8 \
+	&& ./autogen.sh \
+	&& ./configure --enable-shared=no --prefix=$HOME/dev/protobuf --with-pic \
+	&& make \
+	&& make install \
+	&& ldconfig 
 ~~~~~~~~~~~~~~~
-
-Next, install some prerequisites :
-
-~~~~~~~~~~~~~~~
-sudo apt-get install autoconf libtool
-~~~~~~~~~~~~~~~
-
-
-Download Protobuf on [[https://github.com/google/protobuf/releases]]
-Extract it
-
-~~~~~~~~~~~~~~~
-wget https://github.com/google/protobuf/releases/download/v3.7.1/protobuf-cpp-3.7.1.tar.gz 
-tar xzf protobuf-cpp-3.7.1.tar.gz
-~~~~~~~~~~~~~~~
-
-Build Protobuf :
-
-~~~~~~~~~~~~~~~
-cd protobuf-3.7.1
-./autogen.sh
-./configure --enable-shared=no --with-pic
-make
-sudo make install
-sudo ldconfig
-cd ..
-~~~~~~~~~~~~~~~
-
-Check installation :
-
-~~~~~~~~~~~~~~~
-protoc --version
-~~~~~~~~~~~~~~~
-
-should answer :
-
-~~~~~~~~~~~~~~~
-libprotoc 3.7.1
-~~~~~~~~~~~~~~~
-
-~~~~~~~~~~~~~~~
-./configure --prefix={libusb_unzipped_full_path}
-make
-make install
-~~~~~~~~~~~~~~~
-
-
-libudev
-=====================================
-
-Install libudev (needed for ZWave plugin)
-
-~~~~~~~~~~~~~~~
-sudo apt-get install libudev-dev
-~~~~~~~~~~~~~~~
-
 
 
 SWIG
