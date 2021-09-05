@@ -13,36 +13,43 @@ sudo apt-get install -y g++ libbz2-dev python-dev python3-dev wget build-essenti
 ~~~~~~~~~~~~~~~
 
 
+Create a `dev` folder where to put all yadoms dependencies
+
+
 Cmake
 ==================================
 ```
 wget --no-verbose https://github.com/Kitware/CMake/releases/download/v3.20.1/cmake-3.20.1.tar.gz \
 	&& tar xzf cmake-3.20.1.tar.gz && cd cmake-3.20.1 \
-	&& ./bootstrap && make && make install
+	&& ./bootstrap && make && sudo make install
 ```
 
 Boost
 ==================================
 
-Download [boost_1_69_0.tar.bz2](https://boostorg.jfrog.io/native/main/release/1.69.0/source/boost_1_69_0.tar.bz2)
-Extract it
-
 ~~~~~~~~~~~~~~~
-tar xvjf boost_1_69_0.tar.bz2
-~~~~~~~~~~~~~~~
-
-Create bootstrap
-
-~~~~~~~~~~~~~~~
-cd boost_1_69_0
-./bootstrap.sh
+wget --no-verbose https://boostorg.jfrog.io/artifactory/main/release/1.75.0/source/boost_1_75_0.tar.bz2 \
+	&& tar xjf boost_1_75_0.tar.bz2 && cd boost_1_75_0 \
+	&& ./bootstrap.sh \
+	&& ./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-locale --with-regex --with-test --with-thread --with-json --with-system link=static runtime-link=static --no-samples --no-tests cxxflags=-fPIC \
+	&& rm -Rf bin.v2 \
+	&& rm -Rf doc \
+	&& rm -Rf libs \
+	&& rm -Rf tools
 ~~~~~~~~~~~~~~~
 
-Build boost
+OpenSSL
+==================================
+Change <YOUR_PATH> by your path
+```
+wget --no-verbose https://www.openssl.org/source/openssl-1.1.1k.tar.gz \
+	&& tar xzf openssl-1.1.1k.tar.gz && cd openssl-1.1.1k \
+	&& ./Configure --prefix=<YOUR_PATH>/dev/openssl -fPIC linux-x86_64\
+	&& make \
+	&& make install
+```
 
-~~~~~~~~~~~~~~~
-./b2 --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system --with-test link=static runtime-link=static cxxflags=-fPIC
-~~~~~~~~~~~~~~~
+
 
 Poco
 ==================================
