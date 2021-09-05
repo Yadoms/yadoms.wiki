@@ -81,11 +81,17 @@ wget --no-verbose https://github.com/google/protobuf/releases/download/v3.15.8/p
 
 SWIG
 =====
-
-Install Swig 3
-
 ~~~~~~~~~~~~~~~
-sudo apt-get install swig
+wget --no-verbose http://prdownloads.sourceforge.net/swig/swig-4.0.2.tar.gz \
+	&& tar xzf swig-4.0.2.tar.gz \
+	&& cd swig-4.0.2 \
+	&& ./configure \
+	&& make \
+	&& make install \
+	&& cd .. \
+	&& rm -f swig-4.0.2/Source/Modules/*.o \
+	&& rm -Rf swig-4.0.2/Examples \
+	&& rm -Rf swig-4.0.2/Docs 
 ~~~~~~~~~~~~~~~
 
 
