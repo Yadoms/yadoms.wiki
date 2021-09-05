@@ -46,7 +46,7 @@ wget --no-verbose https://www.openssl.org/source/openssl-1.1.1k.tar.gz \
 	&& tar xzf openssl-1.1.1k.tar.gz && cd openssl-1.1.1k \
 	&& ./Configure --prefix=<YOUR_PATH>/dev/openssl -fPIC linux-x86_64\
 	&& make \
-	&& make install
+	&& sudo make install
 ```
 
 
@@ -74,8 +74,8 @@ wget --no-verbose https://github.com/google/protobuf/releases/download/v3.15.8/p
 	&& ./autogen.sh \
 	&& ./configure --enable-shared=no --prefix=$HOME/dev/protobuf --with-pic \
 	&& make \
-	&& make install \
-	&& ldconfig 
+	&& sudo make install \
+	&& sudo ldconfig 
 ~~~~~~~~~~~~~~~
 
 
