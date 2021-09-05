@@ -13,7 +13,7 @@ sudo apt-get install -y g++ libbz2-dev python-dev python3-dev wget build-essenti
 ~~~~~~~~~~~~~~~
 
 
-Create a `dev` folder where to put all yadoms dependencies
+Create a `dev` folder under `$HOME/dev` where you gonna put all yadoms dependencies
 
 
 Cmake
