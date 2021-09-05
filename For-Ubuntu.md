@@ -87,7 +87,7 @@ wget --no-verbose http://prdownloads.sourceforge.net/swig/swig-4.0.2.tar.gz \
 	&& cd swig-4.0.2 \
 	&& ./configure \
 	&& make \
-	&& make install \
+	&& sudo make install \
 	&& cd .. \
 	&& rm -f swig-4.0.2/Source/Modules/*.o \
 	&& rm -Rf swig-4.0.2/Examples \
