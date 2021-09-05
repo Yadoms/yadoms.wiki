@@ -1,13 +1,28 @@
-> Tested with Ubuntu 19.04 (20/05/2019)
+> Tested with Ubuntu 20.04 (05/09/2021)
+
+Make sure you have g++ installed, and install dependencies
+~~~~~~~~~~~~~~~
+sudo apt-get install -y g++ libbz2-dev python-dev python3-dev wget build-essential libssl-dev \
+	autoconf automake libtool curl make g++ unzip \
+	libpcre3 libpcre3-dev libpq5 \
+	postgresql-server-dev-all git rpm zip \
+	libreadline-dev libffi-dev build-essential \
+	libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev \
+	python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev \
+	libudev-dev usbutils
+~~~~~~~~~~~~~~~
+
+
+Cmake
+==================================
+```
+wget --no-verbose https://github.com/Kitware/CMake/releases/download/v3.20.1/cmake-3.20.1.tar.gz \
+	&& tar xzf cmake-3.20.1.tar.gz && cd cmake-3.20.1 \
+	&& ./bootstrap && make && make install
+```
 
 Boost
 ==================================
-
-Make sure you have g++ installed, and install dependencies
-
-~~~~~~~~~~~~~~~
-sudo apt-get install g++ libbz2-dev python-dev python3-dev
-~~~~~~~~~~~~~~~
 
 Download [boost_1_69_0.tar.bz2](https://boostorg.jfrog.io/native/main/release/1.69.0/source/boost_1_69_0.tar.bz2)
 Extract it
@@ -165,15 +180,6 @@ For python 2.x
 ~~~~~~~~~~
 sudo apt-get install python-dev
 ~~~~~~~~~~
-
-CMake
-=====================================
-
-Install CMake
-
-~~~~~~~~~~~~~~~
-sudo apt-get install cmake
-~~~~~~~~~~~~~~~
 
 OpenCV (Optional)
 ==================================
