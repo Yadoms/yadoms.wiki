@@ -103,8 +103,18 @@ PostgreSQL (optional)
 sudo apt-get install libpq5 postgresql-server-dev-all
 ~~~~~~~~~~
 
+Python 3
+================= 
+~~~~~~~~~~
+wget --no-verbose https://www.python.org/ftp/python/3.9.4/Python-3.9.4.tgz  > /dev/null\
+	&& tar xzf Python-3.9.4.tgz && rm Python-3.9.4.tgz  > /dev/null\
+	&& cd Python-3.9.4 \
+	&& ./configure --enable-shared --without-pymalloc --prefix=$HOME/dev/python3.9> /dev/null\
+	&& make > /dev/null\
+	&& sudo make install  > /dev/null
+~~~~~~~~~~
 
-Python
+Python 2
 =================
 
 On recent Ubuntu distro python is already installed. 
