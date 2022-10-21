@@ -46,7 +46,9 @@ This parameter permit set the default value of the checkbox that permit you to e
 If not set the default value is false.
 
 ```json
-"enableWithCheckBoxDefaultValue" : "false"
+"checkbox": {
+   "defaultValue": false
+}
 ```
 
 ## Example
