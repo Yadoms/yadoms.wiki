@@ -57,6 +57,8 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[String|Configuration-Item-String]]
 
+[[Time|Configuration-Item-Time]]
+
 [[Enumeration|Configuration-Item-Enumeration]]
 
 [[Boolean|Configuration-Item-Boolean]]
