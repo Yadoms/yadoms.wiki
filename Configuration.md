@@ -73,6 +73,8 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 
 [[Section|Configuration-Item-Section]]
 
+[[Checkbox section|Configuration-Item-Checkbox-Section]]
+
 [[Radio section|Configuration-Item-Radio-Section]]
 
 [[Combo section|Configuration-Item-Combo-Section]]

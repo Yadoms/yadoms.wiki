@@ -56,6 +56,7 @@
         * [[Device|Configuration-Item-Keyword]]
         * [[List|Configuration-Item-List]]
         * [[Section|Configuration-Item-Section]]
+        * [[Checkbox section|Configuration-Item-Checkbox-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
         * [[Combo section|Configuration-Item-Combo-Section]]
     * [[Coding tools]]
