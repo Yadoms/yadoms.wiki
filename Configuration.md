@@ -52,33 +52,22 @@ The description field supports [mardown](https://en.wikipedia.org/wiki/Markdown)
 ## Common Types
 
 [[Integer|Configuration-Item-Integer]]
-
 [[Decimal|Configuration-Item-Decimal]]
-
 [[String|Configuration-Item-String]]
-
 [[Time|Configuration-Item-Time]]
-
 [[Enumeration|Configuration-Item-Enumeration]]
-
 [[Boolean|Configuration-Item-Boolean]]
-
 [[Color|Configuration-Item-Color]]
-
 [[Icon|Configuration-Icon-picker]]
-
 [[Keyword|Configuration-Item-Keyword]]
-
 [[List|Configuration-Item-List]]
 
 ## Containers
 
 [[Section|Configuration-Item-Section]]
-
 [[Checkbox section|Configuration-Item-Checkbox-Section]]
-
+[[Multiselect section|Configuration-Item-Multiselect-Section]]
 [[Radio section|Configuration-Item-Radio-Section]]
-
 [[Combo section|Configuration-Item-Combo-Section]]
 
 

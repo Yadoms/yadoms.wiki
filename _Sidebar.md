@@ -57,9 +57,10 @@
         * [[List|Configuration-Item-List]]
         * [[Section|Configuration-Item-Section]]
         * [[Checkbox section|Configuration-Item-Checkbox-Section]]
+        * [[Multiselect section|Configuration-Item-Multiselect-Section]]
         * [[Radio section|Configuration-Item-Radio-Section]]
         * [[Combo section|Configuration-Item-Combo-Section]]
-    * [[Coding tools]]
+        * [[Coding tools]]
         * [[Enhanced enumerations]]
 
 
