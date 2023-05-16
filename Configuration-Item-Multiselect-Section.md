@@ -1,4 +1,4 @@
-# Multiselect sections
+# MultiSelect sections
 
 This type allows user to create a list of optional items.
 Each item can be enable/disable.
@@ -7,10 +7,10 @@ Each item can be enable/disable.
 ## Non optionnal fields
 
 ### Type descriptor
-This field define the type as a multiselect section
+This field define the type as a multiSelect section
 
 ```json
-"type" : "multiselectSection"
+"type" : "multiSelectSection"
 ```
 
 ### Content
@@ -19,7 +19,7 @@ The content section contains an item.
 
 ```json
 "Protocols": {
-  "type": "multiselectSection",
+  "type": "multiSelectSection",
   "content": {
     "AE Blyss": { }
   }
@@ -39,7 +39,7 @@ The enable/disable state of each item can be provided by the `defautValue` tag (
 
 ```json
 "Protocols": {
-  "type": "multiselectSection",
+  "type": "multiSelectSection",
   "content": {
     "AE Blyss": {
       "defaultValue": true,
