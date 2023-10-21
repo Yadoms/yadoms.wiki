@@ -1,16 +1,10 @@
 > Tested with Ubuntu 20.04 (05/09/2021)
 
 Make sure you have g++ installed, and install dependencies
-~~~~~~~~~~~~~~~
-sudo apt-get install -y g++ libbz2-dev python-dev python3-dev wget build-essential libssl-dev \
-	autoconf automake libtool curl make g++ unzip \
-	libpcre3 libpcre3-dev libpq5 \
-	postgresql-server-dev-all git rpm zip \
-	libreadline-dev libffi-dev build-essential \
-	libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev \
-	python-numpy libtbb2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev \
-	libudev-dev usbutils
-~~~~~~~~~~~~~~~
+
+```sh
+sudo apt-get install -y g++ libbz2-dev python3-dev wget build-essential libssl-dev autoconf automake libtool curl make g++ unzip libpcre3 libpcre3-dev libpq5 postgresql-server-dev-all git rpm zip libreadline-dev libffi-dev build-essential libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev libtbbmalloc2 libtbb-dev libjpeg-dev libpng-dev libtiff-dev libudev-dev usbutils
+```
 
 
 Create a `dev` folder under `$HOME/dev` where you gonna put all yadoms dependencies
