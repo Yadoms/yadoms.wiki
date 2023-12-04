@@ -21,7 +21,9 @@ The content section contains an item.
 "Protocols": {
   "type": "multiSelectSection",
   "content": {
-    "AE Blyss": { }
+    "AE Blyss": {
+      "type": "bool"
+    }
   }
 }
 ```
@@ -42,7 +44,8 @@ The enable/disable state of each item can be provided by the `defautValue` tag (
   "type": "multiSelectSection",
   "content": {
     "AE Blyss": {
-      "defaultValue": true,
+      "type": "bool",
+      "defaultValue": true
     }
   }
 }
