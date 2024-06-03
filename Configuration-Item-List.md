@@ -1,8 +1,8 @@
 # List
 
-This type allows the user to make list of items. This item can be a simple type or a container. 
-the user can add / delete / modify each item in the list.
-The developper can allow item to be duplicated, and limit the minimal and maximal quantity of items.
+This type allows the user to make list of items of same type. The item type can be a simple type or a container. 
+the user can add / delete / modify each item instance in the list.
+The developper can allow item instance to be duplicated, and can limit the minimal and maximal quantity of item instances.
 
 ## Non optionnal fields
 
