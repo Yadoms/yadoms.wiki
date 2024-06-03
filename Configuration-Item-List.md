@@ -1,6 +1,6 @@
 # List
 
-This type allow user to make list of item. This item can be a simple type or a container. 
+This type allows the user to make list of items. This item can be a simple type or a container. 
 the user can add / delete / modify each item in the list.
 The developper can allow item to be duplicated, and limit the minimal and maximal quantity of items.
 
