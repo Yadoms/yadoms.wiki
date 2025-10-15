@@ -22,7 +22,7 @@ Boost
 Go to [boost.org](http://www.boost.org), download boost and extract it.
 
 ```
-bootstrap.bat & b2.exe --with-atomic --with-chrono --with-date_time --with-filesystem --with-regex --with-thread --with-system --with-locale --with-test link=static runtime-link=static
+bootstrap.bat & b2.exe --with-atomic --with-chrono --with-date_time --with-filesystem --with-locale --with-process --with-regex --with-system --with-test --with-thread link=static runtime-link=static
 ```
 
 Output libraries should be found in stage folder.
