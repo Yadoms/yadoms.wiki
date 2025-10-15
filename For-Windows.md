@@ -22,7 +22,7 @@ Boost
 Go to [boost.org](http://www.boost.org), download boost and extract it.
 
 ```
-bootstrap.bat & b2.exe --with-atomic --with-chrono --with-date_time --with-filesystem --with-locale --with-process --with-regex --with-system --with-test --with-thread link=static runtime-link=static
+bootstrap.bat & b2.exe --with-atomic --with-chrono --with-date_time --with-filesystem --with-locale --with-process --with-regex --with-system --with-test --with-thread link=static runtime-link=static --prefix=D:/dev/boost install
 ```
 
 Output libraries should be found in stage folder.
@@ -31,7 +31,7 @@ Then, our cmake needs to know the BOOST_ROOT folder.
 There are two ways to do it:
 
 1. Either : create the BOOST_ROOT environment variable 
-2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : set(BOOST_ROOT "D:/dev/boost_x_yy_z")
+2. Or : edit/add the file "sources/CMakeListsUserConfig.txt" by adding such a line : set(BOOST_ROOT "D:/dev/boost")
 
 OpenSSL
 ---------------------
