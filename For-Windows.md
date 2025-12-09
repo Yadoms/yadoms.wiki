@@ -87,7 +87,7 @@ Unzip it and build :
 ```
 md vsprojects
 cd vsprojects
-cmake ..\cmake -Dprotobuf_BUILD_TESTS=OFF  -A Win32
+cmake .. -Dprotobuf_BUILD_TESTS=OFF  -A Win32
 cmake --build .
 cmake --build . --config Release
 ```
