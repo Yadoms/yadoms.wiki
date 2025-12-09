@@ -2,7 +2,7 @@
 
 Tool | Minimal version | Recommended version | Testing 
 ------------- | ------------- | ------------- | ------------- 
-[Microsoft Visual Studio](http://www.visualstudio.com/)  | 2013 (v12)  |  2017 (v15), 2019 (v16) | -
+[Microsoft Visual Studio](http://www.visualstudio.com/)  |  2017 (v15), 2019 (v16) | 2022 (v17) | -
 
 # Libraries needed
 
