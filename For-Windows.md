@@ -80,7 +80,7 @@ set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 Protobuf
 ----------------------
 
-Download protoc-**.*-win32.zip sources here : [[https://github.com/google/protobuf/releases]]
+Download protobuf-**.*.zip sources here : [[https://github.com/google/protobuf/releases]]
 
 Unzip it and build :
 
