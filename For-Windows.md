@@ -80,16 +80,16 @@ set(POCO_ROOT "D:/dev/poco-1.9.0-all")
 Protobuf
 ----------------------
 
-Download ProtoBufCpp sources here : [[https://github.com/google/protobuf/releases]]
+Download protoc-**.*-win32.zip sources here : [[https://github.com/google/protobuf/releases]]
 
 Unzip it and build :
 
 ```
-md vsprojects
-cd vsprojects
-cmake .. -Dprotobuf_BUILD_TESTS=OFF  -A Win32
-cmake --build .
-cmake --build . --config Release
+cmake -S . -B build -DBUILD_SHARED_LIBS=OFF -Dprotobuf_DISABLE_RTTI=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=../protobuf -A Win32
+cmake --build build
+cmake --build build --config Release
+cmake --install build
+cmake --install build --config Release
 ```
 
 Tell Yadoms where to find Protobuf install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
