@@ -38,7 +38,7 @@ OpenSSL
 
 OpenSSL must be installed before Poco.
 
-**warning only OpenSSL v1.x.y (32 bits) are supported (tested with 1.0.2s and 1.1.1d) **
+** Tested version is 3.6.0 - 32 bits **
 
 1. Install OpenSSL (full version) available here : https://slproweb.com/products/Win32OpenSSL.html .
 
@@ -53,7 +53,7 @@ set(OPENSSL_ROOT "C:/OpenSSL")
 Poco
 ----------------------
 
-1. Go to http://pocoproject.org/ , download the complete edition and extract it.
+1. Go to http://pocoproject.org/, download the complete edition and extract it.
 
 2. For Visual Studio 2019 or Visual Studio 2017 and Windows 10, open a developer command prompt
 
