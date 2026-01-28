@@ -47,7 +47,7 @@ OpenSSL must be installed before Poco.
 3. Tell Yadoms where to find OpenSSL setting install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
-set(OPENSSL_ROOT "C:/OpenSSL")
+set(OPENSSL_ROOT "<path_to>/OpenSSL-Win32")
 ```
 
 Poco
@@ -60,7 +60,7 @@ Poco
 3. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
 
 ```
-cmake -S . -B build -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_JSON=OFF -DENABLE_MONGODB=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_REDIS=OFF -DENABLE_PROMETHEUS=OFF -DENABLE_PDF=OFF -DENABLE_SEVENZIP=OFF -DENABLE_CPPPARSER=OFF -DENABLE_POCODOC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DENABLE_ACTIVERECORD=OFF -DENABLE_ACTIVERECORD_COMPILER=OFF -DBUILD_SHARED_LIBS=OFF -DPOCO_MT=ON -A Win32 -DCMAKE_INSTALL_PREFIX=../poco
+cmake -S . -B build -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_JSON=OFF -DENABLE_MONGODB=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_REDIS=OFF -DENABLE_PROMETHEUS=OFF -DENABLE_PDF=OFF -DENABLE_SEVENZIP=OFF -DENABLE_CPPPARSER=OFF -DENABLE_POCODOC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DENABLE_ACTIVERECORD=OFF -DENABLE_ACTIVERECORD_COMPILER=OFF -DBUILD_SHARED_LIBS=OFF -DPOCO_MT=ON -A Win32 -DCMAKE_INSTALL_PREFIX=D:/dev/poco
 ```
 
 4. Build Debug and Release libraries
@@ -75,7 +75,7 @@ cmake --install build --config Release
 5. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
-set(POCO_ROOT "D:/dev/poco-1.9.0-all")
+set(POCO_ROOT "D:/dev/poco")
 ```
 
 
@@ -87,7 +87,7 @@ Download protobuf-**.*.zip sources here : [[https://github.com/google/protobuf/r
 Unzip it and build :
 
 ```
-cmake -S . -B build -DBUILD_SHARED_LIBS=OFF -Dprotobuf_DISABLE_RTTI=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=../protobuf -A Win32
+cmake -S . -B build -DBUILD_SHARED_LIBS=OFF -Dprotobuf_DISABLE_RTTI=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=D:/dev/protobuf -A Win32
 cmake --build build -j %NUMBER_OF_PROCESSORS%
 cmake --build build --config Release -j %NUMBER_OF_PROCESSORS%
 cmake --install build
@@ -98,7 +98,7 @@ Tell Yadoms where to find Protobuf install folder into the Yadoms file "sources/
 
 
 ```
-set(PROTOBUF_ROOT "D:/dev/protobuf-3.7.1")
+set(PROTOBUF_ROOT "D:/dev/protobuf")
 ```
 
 
@@ -153,7 +153,7 @@ cmake.exe -DWITH_EIGEN:BOOL="0" -DWITH_IMGCODEC_HDR:BOOL="0" -DBUILD_opencv_ts:B
 
 8. Tell Yadoms where to find OpenCV into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 ```
-set(OPENCV_ROOT "C:/dev/opencv-<version>/build/install")
+set(OPENCV_ROOT "D:/dev/opencv-<version>/build/install")
 ```
 
 
