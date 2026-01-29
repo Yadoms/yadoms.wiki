@@ -66,9 +66,9 @@ cmake -S . -B build -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_JSON=
 4. Build Debug and Release libraries
 
 ```
-cmake --build build -j %NUMBER_OF_PROCESSORS%
+cmake --build build --config Debug -j %NUMBER_OF_PROCESSORS%
 cmake --build build --config Release -j %NUMBER_OF_PROCESSORS%
-cmake --install build
+cmake --install build --config Debug
 cmake --install build --config Release
 ```
 
