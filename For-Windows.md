@@ -53,7 +53,7 @@ set(OPENSSL_ROOT "<path_to>/OpenSSL-Win32")
 Poco
 ----------------------
 
-1. Go to http://pocoproject.org/, download the complete edition and extract it.
+1. Download the [Poco Complete edition (-all)](https://pocoproject.org/releases/) and extract it.
 
 2. For Visual Studio 2019 or Visual Studio 2017 and Windows 10, open a developer command prompt
 
