@@ -88,9 +88,9 @@ Unzip it and build :
 
 ```
 cmake -S . -B build -DBUILD_SHARED_LIBS=OFF -Dprotobuf_DISABLE_RTTI=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=D:/dev/protobuf -A Win32
-cmake --build build -j %NUMBER_OF_PROCESSORS%
+cmake --build build --config Debug -j %NUMBER_OF_PROCESSORS%
 cmake --build build --config Release -j %NUMBER_OF_PROCESSORS%
-cmake --install build
+cmake --install build --config Debug
 cmake --install build --config Release
 ```
 
