@@ -82,6 +82,21 @@ set(POCO_ROOT "D:/dev/poco")
 Protobuf
 ----------------------
 
+Download [protobuf-cpp-3.15.8.zip](https://github.com/protocolbuffers/protobuf/releases/download/v3.15.8/protobuf-cpp-3.15.8.zip)
+
+Unzip it and build :
+
+```
+cmake -S cmake -B prj -DBUILD_SHARED_LIBS=OFF -Dprotobuf_DISABLE_RTTI=ON -Dprotobuf_BUILD_TESTS=OFF -DCMAKE_INSTALL_PREFIX=D:/dev/protobuf -A Win32
+cmake --build prj --config Debug -j %NUMBER_OF_PROCESSORS%
+cmake --install prj --config Debug
+cmake --build prj --config Release -j %NUMBER_OF_PROCESSORS%
+cmake --install prj --config Release
+```
+
+
+# TODO ménage
+
 Download protobuf-**.*.zip sources here : [[https://github.com/google/protobuf/releases]]
 
 Unzip it and build :
