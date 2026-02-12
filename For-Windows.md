@@ -55,15 +55,13 @@ Poco
 
 1. Download the [Poco Complete edition (-all)](https://pocoproject.org/releases/) and extract it.
 
-2. For Visual Studio 2019 or Visual Studio 2017 and Windows 10, open a developer command prompt
-
-3. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
+2. Go to the extracted folder, and build Poco solution files (**dont forget to indicate Openssl path**):
 
 ```
 cmake -S . -B build -DOPENSSL_ROOT_DIR="<path_to_>/OpenSSL-Win32" -DENABLE_JSON=OFF -DENABLE_MONGODB=OFF -DENABLE_DATA_SQLITE=OFF -DENABLE_REDIS=OFF -DENABLE_PROMETHEUS=OFF -DENABLE_PDF=OFF -DENABLE_SEVENZIP=OFF -DENABLE_CPPPARSER=OFF -DENABLE_POCODOC=OFF -DENABLE_PAGECOMPILER=OFF -DENABLE_PAGECOMPILER_FILE2PAGE=OFF -DENABLE_ACTIVERECORD=OFF -DENABLE_ACTIVERECORD_COMPILER=OFF -DBUILD_SHARED_LIBS=OFF -DPOCO_MT=ON -A Win32 -DCMAKE_INSTALL_PREFIX=D:/dev/poco
 ```
 
-4. Build Debug and Release libraries
+3. Build Debug and Release libraries
 
 ```
 cmake --build build --config Debug -j %NUMBER_OF_PROCESSORS%
@@ -72,7 +70,7 @@ cmake --install build --config Debug
 cmake --install build --config Release
 ```
 
-5. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
+4. Tell Yadoms where to find Poco install folder into the Yadoms file "sources/CMakeListsUserConfig.txt", by adding such a line :
 
 ```
 set(POCO_ROOT "D:/dev/poco")
